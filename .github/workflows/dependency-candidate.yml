@@ -1,0 +1,48 @@
+name: Resolve and verify website dependency candidate
+on:
+  push:
+    branches: [security/dependency-remediation]
+    paths: [.github/workflows/dependency-candidate.yml]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Fetch and verify the audit scanner
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/osv-scanner" https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  $RUNNER_TEMP/osv-scanner" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+      - name: Baseline and dependency updates
+        run: |
+          scan() {
+            local rc=0
+            "$RUNNER_TEMP/osv-scanner" scan source --format json --lockfile package-lock.json > "$RUNNER_TEMP/$1.json" || rc=$?
+            test "$rc" -le 1
+            jq -ce --arg phase "$1" '[.results[]?.packages[]? | {package: .package.name, version: .package.version, ids: [.vulnerabilities[]?.id]} | select(.ids|length > 0)] | {phase: $phase, matches: .}' "$RUNNER_TEMP/$1.json"
+          }
+          scan BASELINE
+          npm pkg set 'dependencies.react-router-dom=^7.18.5' 'devDependencies.vite=^7.3.7'
+          npm update react-router-dom vite postcss nanoid --package-lock-only --ignore-scripts --no-audit --no-fund
+          scan CANDIDATE
+          npm ls --package-lock-only react-router react-router-dom vite postcss nanoid
+          printf 'PLUMA_MANIFEST '
+          base64 -w0 package.json
+          printf '\n'
+          gzip -n -c package-lock.json | base64 -w 240 | sed 's/^/PLUMA_LOCK /'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_CALCOM_LINK: pluma-massage-studio
+          VITE_CALCOM_LINK_60: pluma-massage-studio/60m-massage
+          VITE_CALCOM_LINK_90: pluma-massage-studio/90-massage
+          VITE_CALCOM_LINK_120: pluma-massage-studio/120m-massage
