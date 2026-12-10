@@ -31,7 +31,7 @@ jobs:
           }
           scan BASELINE
           npm pkg set 'dependencies.react-router-dom=^7.18.5' 'devDependencies.vite=^7.3.7'
-          npm update react-router-dom vite postcss nanoid --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm update react-router-dom vite postcss nanoid browserslist baseline-browser-mapping esbuild --package-lock-only --ignore-scripts --no-audit --no-fund
           scan CANDIDATE
           npm ls --package-lock-only react-router react-router-dom vite postcss nanoid
           printf 'PLUMA_MANIFEST '
@@ -46,3 +46,31 @@ jobs:
           VITE_CALCOM_LINK_60: pluma-massage-studio/60m-massage
           VITE_CALCOM_LINK_90: pluma-massage-studio/90-massage
           VITE_CALCOM_LINK_120: pluma-massage-studio/120m-massage
+      - name: Smoke-test navigation and Cal.com entry point in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright@1.57.0
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium
+          npm run preview -- --host 127.0.0.1 --port 4173 > "$RUNNER_TEMP/pluma-preview.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ -o /dev/null && break; sleep 1; done
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require(process.env.RUNNER_TEMP + '/browser/node_modules/playwright');
+          (async () => {
+            const browser = await chromium.launch({ args: ['--no-sandbox'] });
+            try {
+              const page = await browser.newPage({ locale: 'en-GB' });
+              await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+              await page.locator('a[href="/pricing"]:visible').first().click();
+              await page.waitForURL('**/pricing');
+              await page.locator('.ph-book:visible').click();
+              await page.getByRole('dialog').waitFor();
+              await page.goto('http://127.0.0.1:4173/book', { waitUntil: 'domcontentloaded' });
+              assert.equal(await page.locator('input[name="booking-duration"]').count(), 3);
+              const iframe = page.locator('iframe[src*="cal.com"]').first();
+              await iframe.waitFor({state:'attached'});
+              assert.match(await iframe.getAttribute('src'), /pluma-massage-studio/);
+              console.log('PLUMA_SMOKE pricing navigation, Cal.com dialog, booking durations and iframe target passed');
+            } finally { await browser.close(); }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
