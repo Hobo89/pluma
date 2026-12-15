@@ -766,7 +766,12 @@ export const translations = {
           "Please do not send health information through the booking form or by email. Ordinary booking does not provide a lawful condition for processing health data. If a separate intake process is introduced, it will have its own explanation and safeguards.",
         marketingTitle: "Marketing",
         marketingBody:
-          "Booking does not subscribe you to anything. pluma does not currently send marketing messages.",
+          "You can opt in to useful booking and card updates, Pluma offers and gift ideas, or both. We use your verified email address to send the updates you choose, with up to two optional emails a month in total. Booking, making a purchase or receiving a gift does not subscribe you.",
+        marketingChoices:
+          "We keep a record of what you chose, when and where you chose it, the notice you saw and any later withdrawal. You can change your choices or withdraw consent at any time using the unsubscribe link in any optional email or by writing to {email}. You will still receive essential messages about your bookings and purchases.",
+        giftRecipientTitle: "When someone sends you a gift",
+        giftRecipientBody:
+          "The person who arranged your gift may give Pluma your name and contact details. We use the details they provide to deliver the gift and help you use it. If you want optional Pluma updates, you can choose them yourself.",
         rightsTitle: "Your rights",
         rightsBody:
           "You can request access, rectification, erasure, restriction, portability or object to processing by emailing {email}. You can also complain to the Spanish Data Protection Agency (AEPD).",
@@ -1610,7 +1615,12 @@ export const translations = {
           "Por favor, no envíes información médica a través del formulario de reserva ni por correo. Una reserva ordinaria no aporta una condición lícita para tratar datos de salud. Si se introduce un proceso específico, tendrá su propia explicación y garantías.",
         marketingTitle: "Comunicaciones comerciales",
         marketingBody:
-          "Reservar no te suscribe a nada. pluma no envía actualmente comunicaciones comerciales.",
+          "Puedes elegir recibir novedades para reservar y usar tu tarjeta, ofertas e ideas para regalar de Pluma, o ambas opciones. Usamos tu correo electrónico verificado para enviarte las novedades que elijas, con un máximo de dos correos opcionales al mes en total. Reservar, hacer una compra o recibir un regalo no te suscribe.",
+        marketingChoices:
+          "Guardamos un registro de tus preferencias, de cuándo y dónde las elegiste, del aviso que viste y de cualquier retirada posterior. Puedes cambiar tus preferencias o retirar el consentimiento en cualquier momento mediante el enlace de baja de cualquier correo opcional o escribiendo a {email}. Seguirás recibiendo los mensajes necesarios sobre tus reservas y compras.",
+        giftRecipientTitle: "Cuando alguien te envía un regalo",
+        giftRecipientBody:
+          "La persona que hizo el regalo puede facilitar a Pluma tu nombre y tus datos de contacto. Usamos los datos que nos facilita para entregarte el regalo y ayudarte a utilizarlo. Si quieres recibir novedades de Pluma, puedes elegirlas tú.",
         rightsTitle: "Tus derechos",
         rightsBody:
           "Puedes solicitar acceso, rectificación, supresión, limitación, portabilidad u oponerte al tratamiento escribiendo a {email}. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).",
