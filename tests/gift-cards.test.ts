@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { rateFor, voucherRateFor } from "../src/config/pricing.ts";
-import { giftCardDesigns, tallyEmbedSrc } from "../src/config/giftCards.ts";
+import { giftCardDesigns, tallyEmbedSrc, tallyPublicSrc } from "../src/config/giftCards.ts";
 import { translations } from "../src/i18n/translations.ts";
 import { translations as heroCopy } from "../src/pluma-hero/hero.js";
 
@@ -53,9 +53,10 @@ describe("gift card catalogue", () => {
     );
   });
 
-  it("prefills only an allowlisted design id", () => {
-    const src = new URL(tallyEmbedSrc("Coral"));
-    assert.equal(src.searchParams.get("design_id"), "Coral");
+  it("opens the voucher form without a preselected design", () => {
+    const src = new URL(tallyEmbedSrc());
+    assert.equal(src.searchParams.has("design_id"), false);
+    assert.equal(tallyPublicSrc(), "https://tally.so/r/rD529L");
     assert.equal(src.searchParams.get("hideTitle"), "1");
     assert.equal(src.searchParams.get("dynamicHeight"), "1");
     assert.equal(src.pathname, "/embed/rD529L");
@@ -86,7 +87,7 @@ describe("gift card english copy", () => {
     for (const heading of headings) {
       assert.equal(heading.endsWith("."), false, heading);
     }
-    assert.equal(gift.heroCta, "Choose your card");
+    assert.equal(gift.heroCta, "Request a card");
     assert.equal(gift.benefits.rhythm.body.endsWith("."), true);
   });
 });

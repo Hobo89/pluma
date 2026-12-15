@@ -38,8 +38,6 @@ export const giftCardDesigns = [
 
 export type GiftDesignId = (typeof giftCardDesigns)[number]["designId"];
 
-export const defaultGiftDesign: GiftDesignId = "Forest";
-
 const CARD_WIDTH = 752;
 const CARD_HEIGHT = 552;
 
@@ -51,29 +49,21 @@ export function giftCardImage(file: string) {
   };
 }
 
-export function isGiftDesignId(value: string): value is GiftDesignId {
-  return giftCardDesigns.some((design) => design.designId === value);
-}
-
 export function giftDesignById(id: GiftDesignId) {
   const design = giftCardDesigns.find((entry) => entry.designId === id);
   if (!design) throw new Error(`Unknown gift card design: ${id}`);
   return design;
 }
 
-/** Official embed URL. `design_id` is an inbound preset, not the saved answer. */
-export function tallyEmbedSrc(designId: GiftDesignId) {
+export function tallyEmbedSrc() {
   const url = new URL(`https://tally.so/embed/${TALLY_FORM_ID}`);
   url.searchParams.set("alignLeft", "1");
   url.searchParams.set("hideTitle", "1");
   url.searchParams.set("transparentBackground", "1");
   url.searchParams.set("dynamicHeight", "1");
-  url.searchParams.set("design_id", designId);
   return url.toString();
 }
 
-export function tallyPublicSrc(designId: GiftDesignId) {
-  const url = new URL(`https://tally.so/r/${TALLY_FORM_ID}`);
-  url.searchParams.set("design_id", designId);
-  return url.toString();
+export function tallyPublicSrc() {
+  return `https://tally.so/r/${TALLY_FORM_ID}`;
 }
