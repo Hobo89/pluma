@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { calConfigured, calDirectUrl, calTargetFor } from "../config/cal";
+import { site } from "../config/site";
 import type { PricingDuration } from "../config/pricing";
 import { useLanguage } from "../context/LanguageContext";
 import { track } from "../lib/analytics";
@@ -18,6 +19,7 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
 
   const [status, setStatus] = useState<Status>("loading");
   const [attempt, setAttempt] = useState(0);
+  const [bookedEmbed, setBookedEmbed] = useState<string>();
   const containerRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<Status>("loading");
 
@@ -83,6 +85,7 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
 
     const onBooked = () => {
       if (cancelled) return;
+      setBookedEmbed(embedKey);
       track({
         name: "booking_confirmed",
         language,
@@ -189,6 +192,13 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
             initConfig={initConfig}
           />
         </div>
+      ) : null}
+      {bookedEmbed === embedKey ? (
+        <p className="psl-copy" role="status">
+          <a className="psl-textlink" href={`${site.clientUpdatesUrl}?from=booking&lang=${locale}`} target="_blank" rel="noopener noreferrer">
+            {t("legal.emailPreferences")}
+          </a>
+        </p>
       ) : null}
     </div>
   );
