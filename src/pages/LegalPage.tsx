@@ -125,6 +125,12 @@ function PrivacyBody() {
       </Section>
       <Section title={t(`${k}.marketingTitle`)}>
         <p className="psl-copy">{t(`${k}.marketingBody`)}</p>
+        <p className="psl-copy">
+          {t(`${k}.marketingChoices`, { email: site.email })}
+        </p>
+      </Section>
+      <Section title={t(`${k}.giftRecipientTitle`)}>
+        <p className="psl-copy">{t(`${k}.giftRecipientBody`)}</p>
       </Section>
       <Section title={t(`${k}.transfersTitle`)}>
         <PendingNote label={t("legalPages.pendingItem")}>
