@@ -712,6 +712,7 @@ export const translations = {
     legal: {
       notice: "Legal notice",
       privacy: "Privacy policy",
+      emailPreferences: "Pluma email preferences",
       cookies: "Cookie policy",
       terms: "Booking terms",
       bonoTerms: "Voucher Terms",
@@ -1561,6 +1562,7 @@ export const translations = {
     legal: {
       notice: "Aviso legal",
       privacy: "Política de privacidad",
+      emailPreferences: "Preferencias de correo de Pluma",
       cookies: "Política de cookies",
       terms: "Condiciones de reserva",
       bonoTerms: "Condiciones de los bonos",
