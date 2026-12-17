@@ -769,8 +769,7 @@ function Review({
     <div>
       <img className="vflow-thumb" src={cardSrc(path.design)} alt={DESIGNS[path.design]} />
       <Group title={kind === "gift" ? t("Gift voucher", "Bono regalo") : t("My pass", "Mi bono")} onEdit={() => onEdit(0)} editLabel={t("Edit", "Editar")}>
-        {summaryLine(kind, path, price, language)}
-        {price.saved > 0 ? `\n${t("You save", "Ahorras")} ${formatPrice(price.saved, language)}` : ""}
+        {`${summaryLine(kind, path, price, language)}${price.saved > 0 ? `\n${t("You save", "Ahorras")} ${formatPrice(price.saved, language)}` : ""}`}
       </Group>
       <Group title={t("Design", "Diseño")} onEdit={() => onEdit(1)} editLabel={t("Edit", "Editar")}>
         {[DESIGNS[path.design], form.words.trim(), colors.join(", ")].filter(Boolean).join("\n")}
