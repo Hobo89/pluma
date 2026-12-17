@@ -56,10 +56,27 @@ describe("gift card catalogue", () => {
   it("opens the voucher form without a preselected design", () => {
     const src = new URL(tallyEmbedSrc());
     assert.equal(src.searchParams.has("design_id"), false);
-    assert.equal(tallyPublicSrc(), "https://tally.so/r/rD529L");
+    assert.equal(tallyPublicSrc(), "https://tally.so/r/rD529L?pluma_lang=en");
+    assert.equal(src.searchParams.get("pluma_lang"), "en");
     assert.equal(src.searchParams.get("hideTitle"), "1");
     assert.equal(src.searchParams.get("dynamicHeight"), "1");
     assert.equal(src.pathname, "/embed/rD529L");
+  });
+
+  it("passes the selected language to the same embed and public form", () => {
+    for (const language of ["en", "es"] as const) {
+      const embed = new URL(tallyEmbedSrc(language));
+      const direct = new URL(tallyPublicSrc(language));
+      assert.equal(embed.pathname, "/embed/rD529L");
+      assert.equal(direct.pathname, "/r/rD529L");
+      assert.equal(embed.searchParams.get("pluma_lang"), language);
+      assert.equal(direct.searchParams.get("pluma_lang"), language);
+      for (const flag of ["alignLeft", "hideTitle", "transparentBackground", "dynamicHeight"]) {
+        assert.equal(embed.searchParams.get(flag), "1");
+      }
+      assert.equal(embed.searchParams.has("design_id"), false);
+      assert.equal(direct.searchParams.has("design_id"), false);
+    }
   });
 });
 
