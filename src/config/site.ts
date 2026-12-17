@@ -1,6 +1,7 @@
 export const site = {
   businessName: "pluma",
   origin: "https://pluma.life",
+  clientUpdatesUrl: "https://pluma-wallet-studio-pilot.pluma-life.workers.dev/client-updates",
   logos: {
     fullColor: "/assets/images/pluma-logo-full-color.png",
     fullWhite: "/assets/images/pluma-logo-full-white.png",

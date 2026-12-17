@@ -15,7 +15,7 @@ const legalLinks = [
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <footer className="psl-footer psl-container psl-container--wide">
@@ -67,6 +67,9 @@ export function Footer() {
               {t(key)}
             </Link>
           ))}
+          <a href={`${site.clientUpdatesUrl}?lang=${language}`}>
+            {t("legal.emailPreferences")}
+          </a>
         </nav>
       </div>
 

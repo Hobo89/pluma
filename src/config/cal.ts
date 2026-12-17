@@ -65,6 +65,10 @@ export type CalTarget = {
 };
 
 export function calTargetFor(duration?: PricingDuration): CalTarget | null {
+  const flexible = calSlug(import.meta.env.VITE_PLUMA_FLEX_REGULAR);
+  if (flexible) {
+    return {link: flexible, params: duration ? {duration: String(duration)} : {}, durationMatched: !!duration};
+  }
   const specific = duration ? perDuration[duration] : undefined;
 
   if (specific) {

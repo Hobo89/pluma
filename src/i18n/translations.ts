@@ -362,7 +362,7 @@ export const translations = {
       heroTitle: "Regular touch heals",
       heroLine1: "Make self-care part of your rhythm.",
       heroLine2: "Each session built on the last.",
-      heroCta: "Choose your card",
+      heroCta: "Request a card",
       heroOffer: "For you or a gift · From €45 · Save with 5 or 10 sessions",
       cardAlt: "{design} Pluma card",
       benefitsLabel: "Benefits",
@@ -381,19 +381,11 @@ export const translations = {
         },
       },
       personalizeTitle: "Personalize your card",
-      designCaption: "Your design, whether it’s for you or a gift.",
-      designLegend: "Choose a card design",
-      formSteps: "Choose your voucher → Choose your design → Add your details",
-      continueDesign: "Continue with this design",
-      designLocked:
-        "To change the design, use the design question in the form. Choosing again here would reload it and clear your answers.",
-      formWaiting: "Continue with a design and the request form opens here.",
       formFrameTitle: "Send voucher request",
-      formLoading: "Loading the form…",
-      formError: "The form didn’t load.",
       formOpen: "Open the form in a new tab",
+      formOpenFresh: "Start a new form in English (new tab)",
       formLanguage:
-        "This request form is in English. A Spanish form is not available.",
+        "The form includes Spanish guidance; some controls retain their English labels.",
       unpublishedTitle: "The request form isn’t available yet",
       unpublishedBody:
         "The voucher form is still an unpublished draft, so a request cannot be sent from this page. Nothing here is a confirmed order.",
@@ -721,6 +713,7 @@ export const translations = {
     legal: {
       notice: "Legal notice",
       privacy: "Privacy policy",
+      emailPreferences: "Pluma email preferences",
       cookies: "Cookie policy",
       terms: "Booking terms",
       bonoTerms: "Voucher Terms",
@@ -775,7 +768,12 @@ export const translations = {
           "Please do not send health information through the booking form or by email. Ordinary booking does not provide a lawful condition for processing health data. If a separate intake process is introduced, it will have its own explanation and safeguards.",
         marketingTitle: "Marketing",
         marketingBody:
-          "Booking does not subscribe you to anything. pluma does not currently send marketing messages.",
+          "You can opt in to useful booking and card updates, Pluma offers and gift ideas, or both. We use your verified email address to send the updates you choose, with up to two optional emails a month in total. Booking, making a purchase or receiving a gift does not subscribe you.",
+        marketingChoices:
+          "We keep a record of what you chose, when and where you chose it, the notice you saw and any later withdrawal. You can change your choices or withdraw consent at any time using the unsubscribe link in any optional email or by writing to {email}. You will still receive essential messages about your bookings and purchases.",
+        giftRecipientTitle: "When someone sends you a gift",
+        giftRecipientBody:
+          "The person who arranged your gift may give Pluma your name and contact details. We use the details they provide to deliver the gift and help you use it. If you want optional Pluma updates, you can choose them yourself.",
         rightsTitle: "Your rights",
         rightsBody:
           "You can request access, rectification, erasure, restriction, portability or object to processing by emailing {email}. You can also complain to the Spanish Data Protection Agency (AEPD).",
@@ -1214,7 +1212,7 @@ export const translations = {
       heroTitle: "El tacto regular sana",
       heroLine1: "Haz del cuidado personal parte de tu ritmo.",
       heroLine2: "Cada sesión parte de la anterior.",
-      heroCta: "Elige tu tarjeta",
+      heroCta: "Solicita una tarjeta",
       heroOffer: "Para ti o para regalar · Desde 45 € · Ahorra con 5 o 10 sesiones",
       cardAlt: "Tarjeta Pluma {design}",
       benefitsLabel: "Beneficios",
@@ -1233,19 +1231,11 @@ export const translations = {
         },
       },
       personalizeTitle: "Personaliza tu tarjeta",
-      designCaption: "Tu diseño, tanto si es para ti como si es un regalo.",
-      designLegend: "Elige un diseño de tarjeta",
-      formSteps: "Elige tu bono → Elige tu diseño → Añade tus datos",
-      continueDesign: "Continuar con este diseño",
-      designLocked:
-        "Para cambiar el diseño, usa la pregunta del formulario. Elegir otro aquí lo recargaría y borraría tus respuestas.",
-      formWaiting: "Continúa con un diseño y el formulario de solicitud se abre aquí.",
       formFrameTitle: "Enviar solicitud de bono",
-      formLoading: "Cargando el formulario…",
-      formError: "El formulario no se ha cargado.",
       formOpen: "Abrir el formulario en una pestaña nueva",
+      formOpenFresh: "Empezar un nuevo formulario en español (nueva pestaña)",
       formLanguage:
-        "Este formulario de solicitud está en inglés. No hay un formulario en español.",
+        "El formulario incluye indicaciones en español. Algunas opciones y botones conservan el texto en inglés.",
       unpublishedTitle: "El formulario de solicitud aún no está disponible",
       unpublishedBody:
         "El formulario del bono sigue siendo un borrador sin publicar, así que desde esta página no se puede enviar una solicitud. Nada de lo que ves aquí es un pedido confirmado.",
@@ -1574,6 +1564,7 @@ export const translations = {
     legal: {
       notice: "Aviso legal",
       privacy: "Política de privacidad",
+      emailPreferences: "Preferencias de correo de Pluma",
       cookies: "Política de cookies",
       terms: "Condiciones de reserva",
       bonoTerms: "Condiciones de los bonos",
@@ -1628,7 +1619,12 @@ export const translations = {
           "Por favor, no envíes información médica a través del formulario de reserva ni por correo. Una reserva ordinaria no aporta una condición lícita para tratar datos de salud. Si se introduce un proceso específico, tendrá su propia explicación y garantías.",
         marketingTitle: "Comunicaciones comerciales",
         marketingBody:
-          "Reservar no te suscribe a nada. pluma no envía actualmente comunicaciones comerciales.",
+          "Puedes elegir recibir novedades para reservar y usar tu tarjeta, ofertas e ideas para regalar de Pluma, o ambas opciones. Usamos tu correo electrónico verificado para enviarte las novedades que elijas, con un máximo de dos correos opcionales al mes en total. Reservar, hacer una compra o recibir un regalo no te suscribe.",
+        marketingChoices:
+          "Guardamos un registro de tus preferencias, de cuándo y dónde las elegiste, del aviso que viste y de cualquier retirada posterior. Puedes cambiar tus preferencias o retirar el consentimiento en cualquier momento mediante el enlace de baja de cualquier correo opcional o escribiendo a {email}. Seguirás recibiendo los mensajes necesarios sobre tus reservas y compras.",
+        giftRecipientTitle: "Cuando alguien te envía un regalo",
+        giftRecipientBody:
+          "La persona que hizo el regalo puede facilitar a Pluma tu nombre y tus datos de contacto. Usamos los datos que nos facilita para entregarte el regalo y ayudarte a utilizarlo. Si quieres recibir novedades de Pluma, puedes elegirlas tú.",
         rightsTitle: "Tus derechos",
         rightsBody:
           "Puedes solicitar acceso, rectificación, supresión, limitación, portabilidad u oponerte al tratamiento escribiendo a {email}. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).",
