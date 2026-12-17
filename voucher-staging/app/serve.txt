@@ -1,0 +1,10 @@
+export function serve(path){
+  const item=files[path==='/'?'/index.html':path]
+  if(!item)return new Response(null,{status:404})
+  const [type,data]=item
+  const binary=type==='image/webp'||type==='font/woff2'
+  const body=binary?Uint8Array.from(atob(data),c=>c.charCodeAt(0)):data
+  return new Response(body,{headers:{'Content-Type':type+(type.startsWith('text/')||type==='image/svg+xml'?'; charset=utf-8':''),
+    'Cache-Control':'no-store','X-Robots-Tag':'noindex','Referrer-Policy':'strict-origin-when-cross-origin',
+    'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://challenges.cloudflare.com; media-src https://pluma.life; img-src 'self' https://pluma.life data:; connect-src 'self' https://challenges.cloudflare.com; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"}})
+}

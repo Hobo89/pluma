@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pluma · Voucher preview</title>
+<style>
+@font-face{font-family:Parkinsans;src:url(media/parkinsans.woff2);font-weight:300 800}
+@font-face{font-family:Instrument;src:url(media/instrument-sans.woff2);font-weight:400 700}
+*{box-sizing:border-box}body{max-width:570px;padding:0 20px 24px;margin:auto;background:#fbfaf5;color:#2b2823;font:16px/1.45 Instrument,Arial}header,.row,.sum,.tabs,.pills,nav{display:flex;align-items:center;justify-content:space-between}
+button{color:inherit;border:0;background:transparent;font:inherit;cursor:pointer;min-height:44px;padding:0}button:focus-visible,label:has(:focus-visible){outline:3px solid #944300;outline-offset:3px}header{height:64px}header img{width:93px;margin-left:-9px}nav button{width:44px;font-size:14px;color:#62584f}nav button[aria-pressed=true]{color:#2b2823;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.tabs{background:#f4efe7;padding:4px;border-radius:26px;margin:2px 0 16px}.tabs button{flex:1;font-weight:500;transition:background .18s;border-radius:24px}.tabs [aria-pressed=true]{background:#fffefb;box-shadow:0 2px 6px #4827001a}.tabs [aria-pressed=true]:before{content:'✓  '}
+.media{aspect-ratio:350/221;border-radius:26px;overflow:hidden;background:#eee7dd;position:relative}
+.scene,video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene{opacity:0;transition:opacity .32s ease}.scene.active{opacity:1}.fan{position:absolute;inset:0;animation:breathe 9s ease-in-out infinite}.paused .fan{animation-play-state:paused}
+@keyframes breathe{0%,100%{transform:none}44%{transform:translateY(-3px) rotate(.3deg)}}
+.fan img{position:absolute;width:53.4%;top:23%;left:23.3%;border-radius:4%;box-shadow:1px 9px 16px #21190540;transform:rotate(5deg) translateY(11%)}.fan img:first-child{transform:translate(17%,-8%) rotate(15deg)}.fan img:nth-child(2){transform:translate(-17%,-7%) rotate(-13deg)}#self .fan img:first-child{transform:translate(12%,-10%) rotate(13deg)}#self .fan img:last-child{transform:translate(-10%,10%) rotate(-9deg)}
+#pause{position:absolute;bottom:10px;right:10px;background:#fffefbe8;width:44px;height:44px;border-radius:50%;font-weight:600}
+h1{font:400 31px/1.18 Parkinsans;letter-spacing:-1.3px;margin:20px 0 6px}p{margin:0 0 18px;font-size:16px;color:#595650}.pills{gap:7px;margin:7px 0 13px}.pills label{flex:1;border:1px solid #b8afa3;text-align:center;border-radius:25px;padding:10px 0;font-size:15px;cursor:pointer;min-height:44px;transition:background .16s}.pills input{opacity:0;position:absolute;width:1px}.pills label:has(:checked){border-color:#b84400;box-shadow:inset 0 0 0 .5px #b84400;background:#fff0df;font-weight:600}.row{font-size:15px;font-weight:600}.row small{font-size:14px;color:#99400b;font-weight:500}.sum{border-top:1px solid #d8cec0;padding:13px 0;font-size:17px;font-variant-numeric:tabular-nums;gap:6px}.sum strong{font:400 22px Parkinsans;white-space:nowrap}#cta{background:#c24b00;color:white;text-align:center;border-radius:35px;font-weight:500;min-height:50px;width:100%;transition:background .18s,transform .15s}#cta:active{transform:scale(.99)}.hint,footer{margin-top:9px;font-size:14px;text-align:center;color:#595650}footer{margin-top:30px}
+#sample{margin:12px auto;width:65%;display:block;border-radius:12px;box-shadow:0 7px 24px #3a240c21}#swatches{display:flex;gap:8px}#swatches img{width:100%;display:block;border-radius:6px}#swatches button{flex:1}#swatches [aria-pressed=true] img{outline:2px solid #b84400;outline-offset:2px}#back{text-decoration:underline}#art{text-align:center}#art h1{margin-top:5px}
+@media(min-width:900px){body{max-width:1180px;padding:16px 48px}main{display:grid;grid-template-columns:1.15fr 1fr;gap:0 6%;margin-top:42px;align-items:start}.tabs,#controls,#art{grid-column:2}.media{grid-column:1;grid-row:1/3;aspect-ratio:auto;height:100%;min-height:500px}h1{font-size:44px;margin:12px 0}#controls p:first-of-type{font-size:18px}}
+@media(hover:hover) and (pointer:fine){#cta:hover{background:#b84400}.pills label:hover{border-color:#b84400}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style><link rel="stylesheet" href="flow.css">
+<body><header><img src="logo.svg" alt="Pluma"><nav><button id="en">EN</button><button id="es">ES</button></nav></header>
+<main><div class="tabs"><button id="me"></button><button id="them"></button></div>
+<div class="media"><div class="scene" id="gift"><video muted playsinline loop preload="none" poster="media/hero-water-mobile-poster.jpg" src="media/hero-water-mobile.mp4"></video><div class="fan"><img src="../app/public/card4.webp" alt=""><img src="../app/public/card3.webp" alt=""><img src="../app/public/card0.webp" alt=""></div></div>
+<div class="scene" id="self"><video muted playsinline loop preload="none" poster="media/hero-trees-mobile-poster.jpg" src="media/hero-trees-mobile.mp4"></video><div class="fan"><img src="../app/public/card1.webp" alt=""><img src="../app/public/card2.webp" alt=""></div></div><button id="pause"></button></div>
+<div id="controls"><h1 id="title"></h1><p id="copy"></p><div class="row"><span id="sessions"></span><small id="discount"></small></div><div class="pills" id="counts" role="group" aria-labelledby="sessions"></div><div class="row" id="time"></div><div class="pills" id="times" role="group" aria-labelledby="time"></div><div class="sum" role="status" aria-atomic="true"><span id="summary"></span><strong id="amount"></strong></div><button id="cta"></button><p class="hint" id="note"></p></div>
+<aside class="side" hidden><img id="still" alt=""><span></span><small></small></aside><div id="art" hidden></div></main><footer></footer>
+<script>
+const packages = [
+  {count:1, discount:0, prices:{60:4500,90:6500,120:8500}},
+  {count:5, discount:10, prices:{60:20250,90:29250}},
+  {count:10, discount:15, prices:{60:38250,90:55250}}
+]
+function quote(kind,count,minutes) {
+  const item=packages.find(x=>x.count===count)
+  if (!item || !['gift','self'].includes(kind) || (kind==='self' && count===1) ||
+      !Number.isInteger(minutes) || !Object.hasOwn(item.prices,minutes)) return null
+  const cents=item.prices[minutes]
+  return {cents, saved:packages[0].prices[minutes]*count-cents, discount:item.discount}
+}
+const euro=(n,lang)=>new Intl.NumberFormat(lang==='es'?'es-ES':'en-IE',
+  {style:'currency',currency:'EUR',minimumFractionDigits:n%100?2:0}).format(n/100)
+const designs=['Fire Sea','Palm Fire','Tree Light','Purple Flower','Fiery Hill']
+const palette=['Red','Orange','Yellow','Blue','Purple','Brown']
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)'),states={gift:{count:1,minutes:60,card:0},self:{count:5,minutes:60,card:2}}
+let lang='en',kind=location.hash==='#self'?'self':'gift',pause=reduce.matches,visible=true
+const t=(a,b)=>lang==='en'?a:b
+function sync(){
+ const off=pause||document.hidden||!visible||!$('#art').hidden
+ document.body.classList.toggle('paused',off)
+ for(const scene of document.querySelectorAll('.scene')){
+   const v=scene.querySelector('video'),active=scene.id===kind
+   scene.classList.toggle('active',active)
+   if(!active||off)v.pause()
+   else if(v.paused)v.play().catch(()=>{if(scene.id===kind&&v.paused&&!document.hidden&&visible&&$('#art').hidden){pause=true;sync()}})
+ }
+ $('#pause').hidden=!$('#art').hidden
+ $('#pause').textContent=pause?'▶':'Ⅱ'
+ $('#pause').ariaLabel=pause?t('Play motion','Reproducir movimiento'):t('Pause motion','Pausar movimiento')
+}
+function rates(){
+ const o=states[kind],q=quote(kind,o.count,o.minutes)
+ const radios=(name,list)=>list.map(v=>'<label><input type="radio" name="'+name+'" value="'+v+'" '+(o[name]===v?'checked':'')+'>'+v+(name==='minutes'?' min':'')+'</label>').join('')
+ $('#counts').innerHTML=radios('count',kind==='gift'?[1,5,10]:[5,10])
+ $('#times').innerHTML=radios('minutes',Object.keys(packages.find(x=>x.count===o.count).prices).map(Number))
+ $('#discount').textContent=q.saved?t('Save ','Ahorra ')+q.discount+'%':''
+ $('#summary').textContent=o.count+' × '+o.minutes+' min'+(q.saved?t(' · Save ',' · Ahorras ')+euro(q.saved,lang):'')
+ $('#amount').textContent=euro(q.cents,lang)
+}
+function render(){
+ document.documentElement.lang=lang
+ const gift=kind==='gift'
+ $('#me').textContent=t('For me','Para mí');$('#them').textContent=t('It’s a gift','Es un regalo')
+ for(const [id,active] of Object.entries({me:!gift,them:gift,en:lang==='en',es:lang==='es'}))$('#'+id).ariaPressed=String(active)
+ $('#title').textContent=gift?t('Give a massage','Regala un masaje'):t('Time for you','Tiempo para ti')
+ $('#copy').textContent=gift?t('From €45 at my home studio in Valencia.','Desde 45 € en mi estudio en casa en Valencia.'):t('Save 10% on five massages or 15% on ten at my home studio in Valencia.','Ahorra un 10 % en cinco masajes o un 15 % en diez en mi estudio en casa en Valencia.')
+ $('#sessions').textContent=t('Sessions','Sesiones');$('#time').textContent=t('Time per session','Duración por sesión')
+ $('#cta').textContent=(gift?t('Personalise their card','Personalizar la tarjeta'):t('Personalise my pass','Personalizar mi bono'))+'  →'
+ $('#note').textContent=t('No payment now. I’ll email you within one business day.','No pagas ahora. Te escribiré en un día laborable.')
+ $('footer').textContent=t('Offline preview · No data sent','Vista previa sin conexión · No se envían datos')
+ rates();sync()
+}
+$('#pause').onclick=()=>{pause=!pause;sync()}
+$('#en').onclick=()=>{language('en')};$('#es').onclick=()=>{language('es')}
+$('#me').onclick=()=>{kind='self';render()};$('#them').onclick=()=>{kind='gift';render()}
+$('#controls').onchange=e=>{
+ const o=states[kind],k=e.target.name
+ o[k]=Number(e.target.value)
+ if(!quote(kind,o.count,o.minutes))o.minutes=60
+ rates();tint($('#amount'));$('input[name='+k+']:checked').focus({preventScroll:true})
+}
+document.addEventListener('visibilitychange',sync)
+reduce.onchange=()=>{if(reduce.matches)pause=true;sync()}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe($('.media'))
+</script><script src="flow.js"></script></body></html>

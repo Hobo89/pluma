@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="https://pluma.life/favicon.ico"><title>Massage vouchers in Valencia · Pluma</title>
+<link rel="stylesheet" href="form.css">
+<header>
+<a href="https://pluma.life"><img src="logo.svg" alt="Pluma home"></a>
+<nav aria-label="Language">
+<button type="button" id="lang-en" aria-pressed="true">EN</button>
+<button type="button" id="lang-es" aria-pressed="false">ES</button>
+</nav>
+</header>
+<main>
+<section id="home">
+<p id="banner"></p>
+<div class="tabs" id="who" role="group"></div>
+<div class="scene">
+<video class="self" muted playsinline loop preload="none" poster="https://pluma.life/pluma-hero/assets/hero-trees-mobile-poster.jpg" src="https://pluma.life/pluma-hero/assets/hero-trees-mobile.mp4"></video>
+<video class="gift" muted playsinline loop preload="none" poster="https://pluma.life/pluma-hero/assets/hero-water-mobile-poster.jpg" src="https://pluma.life/pluma-hero/assets/hero-water-mobile.mp4"></video>
+<div class="cards gift"><img class="card" src="card4.webp" alt=""><img class="card" src="card3.webp" alt=""><img class="card" src="card0.webp" alt=""></div>
+<div class="cards self"><img class="card" src="card1.webp" alt=""><img class="card" src="card2.webp" alt=""></div>
+<button id="pause" type="button" aria-label="Pause motion"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
+</div>
+<div class="copy" id="intro"></div>
+<div class="rates" id="rates"></div>
+</section>
+<div id="flow" hidden>
+<aside class="side"><img id="still" alt=""><span id="side-kind"></span><small id="side-total"></small></aside>
+<form id="journey"><div class="top"><button type="button" id="back"></button><span id="step"></span></div><h2 id="heading" tabindex="-1"></h2><div id="body"></div><div id="challenge"></div><p role="alert" id="error"></p><button class="cta" id="next"></button></form>
+</div>
+<footer></footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>
