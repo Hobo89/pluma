@@ -1,3 +1,5 @@
+import type { Language } from "../i18n/translations";
+
 /**
  * Gift card and passes.
  *
@@ -55,15 +57,18 @@ export function giftDesignById(id: GiftDesignId) {
   return design;
 }
 
-export function tallyEmbedSrc() {
+export function tallyEmbedSrc(language: Language = "en") {
   const url = new URL(`https://tally.so/embed/${TALLY_FORM_ID}`);
   url.searchParams.set("alignLeft", "1");
   url.searchParams.set("hideTitle", "1");
   url.searchParams.set("transparentBackground", "1");
   url.searchParams.set("dynamicHeight", "1");
+  url.searchParams.set("pluma_lang", language === "es" ? "es" : "en");
   return url.toString();
 }
 
-export function tallyPublicSrc() {
-  return `https://tally.so/r/${TALLY_FORM_ID}`;
+export function tallyPublicSrc(language: Language = "en") {
+  const url = new URL(`https://tally.so/r/${TALLY_FORM_ID}`);
+  url.searchParams.set("pluma_lang", language === "es" ? "es" : "en");
+  return url.toString();
 }

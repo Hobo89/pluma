@@ -383,8 +383,9 @@ export const translations = {
       personalizeTitle: "Personalize your card",
       formFrameTitle: "Send voucher request",
       formOpen: "Open the form in a new tab",
+      formOpenFresh: "Start a new form in English (new tab)",
       formLanguage:
-        "This request form is in English. A Spanish form is not available.",
+        "The form includes Spanish guidance; some controls retain their English labels.",
       unpublishedTitle: "The request form isn’t available yet",
       unpublishedBody:
         "The voucher form is still an unpublished draft, so a request cannot be sent from this page. Nothing here is a confirmed order.",
@@ -1232,8 +1233,9 @@ export const translations = {
       personalizeTitle: "Personaliza tu tarjeta",
       formFrameTitle: "Enviar solicitud de bono",
       formOpen: "Abrir el formulario en una pestaña nueva",
+      formOpenFresh: "Empezar un nuevo formulario en español (nueva pestaña)",
       formLanguage:
-        "Este formulario de solicitud está en inglés. No hay un formulario en español.",
+        "El formulario incluye indicaciones en español. Algunas opciones y botones conservan el texto en inglés.",
       unpublishedTitle: "El formulario de solicitud aún no está disponible",
       unpublishedBody:
         "El formulario del bono sigue siendo un borrador sin publicar, así que desde esta página no se puede enviar una solicitud. Nada de lo que ves aquí es un pedido confirmado.",

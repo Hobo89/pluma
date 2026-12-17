@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { TALLY_FORM_PUBLISHED, tallyEmbedSrc, tallyPublicSrc } from "../../config/giftCards";
 import { useLanguage } from "../../context/LanguageContext";
@@ -12,6 +12,8 @@ const TALLY_LOADER = "https://tally.so/widgets/embed.js";
 export function GiftPersonalize() {
   const { t, language } = useLanguage();
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const [formLanguage] = useState(language);
+  const embedSrc = tallyEmbedSrc(formLanguage);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -29,7 +31,7 @@ export function GiftPersonalize() {
 
     function loadForm() {
       tallyWindow.Tally?.loadEmbeds();
-      if (frame && !frame.hasAttribute("src")) frame.src = tallyEmbedSrc();
+      if (frame && !frame.hasAttribute("src")) frame.src = embedSrc;
     }
 
     script.addEventListener("load", loadForm);
@@ -41,7 +43,7 @@ export function GiftPersonalize() {
       script.removeEventListener("error", loadForm);
       script.remove();
     };
-  }, []);
+  }, [embedSrc]);
 
   return (
     <section
@@ -56,20 +58,20 @@ export function GiftPersonalize() {
       <div className="psl-gift-form">
         {TALLY_FORM_PUBLISHED ? (
           <>
-            {language === "es" && (
+            {formLanguage === "es" && language === "es" && (
               <p className="psl-copy psl-copy--small">{t("gift.formLanguage")}</p>
             )}
             <a
               className="psl-textlink"
-              href={tallyPublicSrc()}
+              href={tallyPublicSrc(language)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t("gift.formOpen")}
+              {t(language === formLanguage ? "gift.formOpen" : "gift.formOpenFresh")}
             </a>
             <iframe
               ref={frameRef}
-              data-tally-src={tallyEmbedSrc()}
+              data-tally-src={embedSrc}
               title={t("gift.formFrameTitle")}
               width="100%"
               height="560"
