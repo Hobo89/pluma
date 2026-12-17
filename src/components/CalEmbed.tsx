@@ -26,7 +26,7 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
   const target = useMemo(() => calTargetFor(duration), [duration]);
   const locale = language === "es" ? "es" : "en";
   const calLink = target?.link ?? "";
-  const embedKey = `${calLink}-${locale}-${attempt}`;
+  const embedKey = `${calLink}-${duration ?? "default"}-${locale}-${attempt}`;
 
   // Stable objects for @calcom/embed-react — a fresh `config`/`initConfig`
   // each render re-runs its init effect and can wipe in-iframe navigation

@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
+          VITE_PLUMA_FLEX_REGULAR: pluma-massage-studio/60m-massage
           VITE_CALCOM_LINK: pluma-massage-studio
           VITE_CALCOM_LINK_60: pluma-massage-studio/60m-massage
           VITE_CALCOM_LINK_90: pluma-massage-studio/90-massage
