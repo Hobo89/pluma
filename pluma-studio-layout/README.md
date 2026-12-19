@@ -1,14 +1,6 @@
-# Pluma studio layout
+# Pluma studio layout (retired)
 
-A portable visual system for pluma.life — white editorial wellness pages with Parkinsans headings, Instrument Sans body text, lime pill actions, and forest-green footer panels.
-
-## Start here
-
-1. Open `preview.html` in a browser to explore the palette, typography, components, and layout patterns.
-2. Import `src/styles/tokens.css`, `src/styles/pluma-studio.css`, and `src/styles/pluma-studio-overrides.css` in your app entry point.
-3. Wrap pages in `class="psl"`. All component classes use the `psl-` prefix.
-4. Read `DESIGN-SYSTEM.md` for the full section sequence and responsive map.
-5. Use `CURSOR-PROMPT.md` as the implementation brief for Cursor.
+**Retired — historical reference only.** The forest-green/lime layout kit is superseded by the current orange-accented, lowercase `pluma` brand identity. Do not use this kit for new work. Follow the current brand guidelines.
 
 ## Files
 
