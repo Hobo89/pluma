@@ -68,7 +68,7 @@ export const readinessBlockers: Record<ReadinessFlag, string> = {
 };
 
 /**
- * The retreats page is still being written. The dev server shows it.
+ * The retreats page. The dev server shows it.
  * A production build publishes it only when `VITE_READY_RETREATS` is true.
  */
 export const retreatsReady =
