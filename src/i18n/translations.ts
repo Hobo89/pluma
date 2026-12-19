@@ -37,9 +37,14 @@ export const translations = {
             "Choose one massage or a five- or ten-session pass, for yourself or as a gift. Payment is arranged after the request.",
         },
         events: {
-          title: "Retreats · pluma",
+          title: "Massage for retreats and villa stays · pluma",
           description:
-            "Private massage for art and well-being retreats and villa stays across the Valencian region. Request a proposal from Stephen.",
+            "Private massage for art and wellbeing retreats and villa stays across the Valencian region. Request a proposal from Stephen.",
+        },
+        retreatTerms: {
+          title: "Retreat cancellation and refunds · pluma",
+          description:
+            "Deposit, balance and cancellation terms for Pluma retreat and villa massage bookings.",
         },
         notice: {
           title: "Legal notice · pluma",
@@ -235,39 +240,54 @@ export const translations = {
       bonoLink: "See gifts & passes",
     },
     booking: {
-      title: "Choose a time.",
+      title: "book your massage",
       description:
-        "Pick a session length, then a time that works. Everything shown is in Valencia time.",
+        "Choose any available time. My studio is a three-minute walk from Central Market, Valencia.",
       selected: "Selected",
       changeDuration: "Change length",
       timezone: "All times are Valencia local time (Europe/Madrid).",
+      intro:
+        "Choose any available time. My studio is a three-minute walk from Central Market, Valencia.",
+      access: "Third floor, stairs only.",
       inPerson:
-        "Your session is in person at my home studio in the Old Town, a five-minute walk from the Central Market. I’ll send the full address and arrival details with your confirmation.",
+        "Your session is in person at my home studio in the Old Town, a three-minute walk from the Central Market. I’ll send the full address and arrival details with your confirmation.",
       iframeTitle: "Book a massage with Stephen",
       dialogTitle: "book your massage",
       close: "close booking",
       closeDone: "close",
       dialogWelcome:
-        "Choose your session and any time that suits you. My home studio is a three-minute walk from Central Market, Valencia.",
+        "Choose any available time. My studio is a three-minute walk from Central Market, Valencia.",
       dialogAccess: "Third floor, stairs only.",
+      confirmation:
+        "Your confirmation and exact address will arrive from hello@cal.com. Check spam if needed.",
       dialogConfirmation:
         "Your confirmation and exact address will arrive from hello@cal.com. Check spam if needed.",
       bookingInfo: "booking information",
+      phoneDisclosure: "Why I ask for your number",
+      phonePurpose:
+        "Only for your appointment, including last-minute changes, delays or missed appointments. Never for marketing.",
       dialogPhone:
-        "Your phone number is only for appointment updates, including last-minute changes or if you’re running late. Never for marketing.",
+        "Only for your appointment, including last-minute changes, delays or missed appointments. Never for marketing.",
+      wallet:
+        "Saved your pass or gift card? Open it in your wallet and tap Book. Verify your details if prompted.",
       dialogWallet:
-        "Have a digital massage pass or gift card? Open it in your wallet and tap Book. Your saved details can be filled in after verification.",
+        "Saved your pass or gift card? Open it in your wallet and tap Book. Verify your details if prompted.",
       walletLink: "gifts & passes",
       mapAction: "view studio area",
       mapTitle: "Map of the Pluma studio area near Central Market, Valencia Old Town",
+      payAtStudio: "Pay at the studio.",
+      bonoRestriction: "Bono: 60/90 min only.",
+      moreInfo: "session details, privacy and terms",
       practicalNote:
         "Please use this field for practical preferences only. Do not include medical or health information.",
       loading: "Loading the calendar…",
       timeoutTitle: "The calendar is being stubborn",
       timeoutBody:
-        "Open it in a new tab, or email me at stephen@pluma.life and we’ll find a time.",
+        "Open it in a new tab, or email me at {email} and we’ll find a time.",
+      calendarLanguage:
+        "The calendar follows your browser language. If it opens in another language, you can still choose a time and confirm.",
       openCalendar: "Open the calendar in a new tab",
-      emailFallback: "Email Stephen",
+      emailFallback: "Email {email}",
       retry: "Try again",
       privacyNotice:
         "I’ll receive your name, email, and appointment details so I can arrange your visit. Please keep the booking note practical and don’t include medical or health information.",
@@ -527,109 +547,80 @@ export const translations = {
     },
     events: {
       hero: {
-        title: "Great events made even greater with Pluma.",
+        region: "Valencian region",
+        title: "Massage for retreats and villa stays",
         support:
-          "A private massage experience, planned easily for your guests.",
+          "I bring everything to your venue and fit sessions around your programme, with private massages tailored to each guest.",
+        facts: "With Stephen · 3+ guests · 60, 90 or 120 minutes each",
         roomAlt:
           "The massage room at Pluma, with the treatment table, towels and candlelight",
         poolAlt: "Stephen arriving with a massage table beside a pool",
         handsAlt: "A head resting in Stephen’s hands during a massage",
       },
-      benefits: {
-        label: "For your guests",
-        atmosphere: {
-          title: "Studio atmosphere",
-          body: "The quiet of the studio, brought to your room.",
+      planning: {
+        title: "What to plan for",
+        space: {
+          title: "Your space",
+          body: "A private, ventilated room at least 1.5 × 2.8 m. I bring the table, linens and oils.",
         },
-        touch: {
-          title: "Engaging",
-          body: "My touch does wonders for clients' wellbeing. I also particularly care about engaging with individual attendees and the wider group, making me seamlessly part of your atmosphere.",
+        quote: {
+          title: "Your quote",
+          body: "One price for the group, including travel. A 25% deposit reserves your date, fully refundable at least 14 days before. The balance is due seven days before.",
         },
-        personal: {
-          title: "Personalized massages",
-          body: "Each guest, in their own time, around your plans.",
+        schedule: {
+          title: "Your schedule",
+          body: "Choose 60, 90 or 120 minutes per guest. We’ll fit individual sessions around meals, workshops and downtime.",
         },
-      },
-      words: {
-        title: "In their words.",
+        policy: "Cancellation and refund policy",
       },
       organiser: {
         kind: "From the organiser",
-        role: "event organizer for",
+        name: "Anna Michalska",
+        role: "Artist and teacher organising women’s art and wellbeing retreats in the UK, Spain and Italy.",
         quote:
-          "I organised an international art and wellbeing retreat in Valencia. Stephen provided holistic massage treatments for some of the retreat participants, which were greatly appreciated. His contribution complemented the retreat's focus on wellbeing and self-care, enhancing the holistic and restorative atmosphere I sought to cultivate.",
-      },
-      clients: {
-        label: "Pluma studio clients",
-        note: "Studio-client reviews. These visits were at the studio, not at a retreat or villa.",
-      },
-      carousel: {
-        count: "{current} / {total}",
-        announced: "{name}, client testimonial {current} of {total}",
-      },
-      host: {
-        name: "With Stephen",
-        meta: "3+ guests · 60 or 90 minutes each",
-        photoAlt: "Stephen",
-      },
-      answers: {
-        experience: {
-          title: "What will our guests experience?",
-          body: "Time to unwind with Stephen. Individual massages, arranged around your group and programme.",
-        },
-        arrange: {
-          title: "What do we need to arrange?",
-          body: "Just a private, ventilated indoor room, at least 1.5 × 2.8 m. I bring the table, linens, oils and the rest.",
-        },
-        cost: {
-          title: "What will it cost?",
-          body: "One proposal for your group, including travel. A deposit reserves your date; the balance is due seven days before.",
-        },
+          "“Stephen provided holistic massage treatments for some of the retreat participants, which were greatly appreciated.”",
+        photoAlt: "Anna Michalska, retreat organiser",
+        instagram: "Instagram @annamichalskaart",
+        facebook: "Facebook @annamichalskaartist",
+        website: "Website and retreats – Anna Michalska",
       },
       request: {
-        title: "Bring Pluma to your stay.",
-        body: "Tell me your plans. I’ll take care of the details.",
-        button: "Request a proposal",
+        title: "Tell me about your retreat",
+        body: "A rough date and a town are enough to start.",
+        button: "request a proposal",
         micro: "No commitment to enquire.",
         region: "Available across the Valencian region.",
       },
       form: {
-        title: "Tell me about your stay.",
-        intro: "A few details to shape your proposal.",
-        close: "Close enquiry form",
+        title: "Tell me about your retreat",
+        intro: "A rough date and a town are enough to start.",
+        close: "close form",
         name: "Your name",
         namePlaceholder: "First and last name",
         email: "Email",
         emailPlaceholder: "you@example.com",
-        where: "Where?",
+        where: "Venue or town",
         wherePlaceholder: "Venue, town or area",
-        when: "When?",
-        whenPlaceholder: "Dates or ‘not sure yet’",
-        guests: "How many guests?",
-        guestsPlaceholder: "Three or more",
-        gathering: "Type of gathering",
+        when: "Dates or “undecided”",
+        whenPlaceholder: "Approximate dates or undecided",
+        guests: "Number of guests (3+)",
+        guestsPlaceholder: "3 or more",
         optional: "Optional",
-        gatheringEmpty: "Choose if you know",
-        gatherings: {
-          retreat: "Art or well-being retreat",
-          villa: "Private villa stay",
-          office: "Office event — coming soon",
-          other: "Other gathering",
-        },
-        plans: "A little about your plans",
-        plansPlaceholder:
-          "What are you bringing people together for? Tell me how you’d like massage to fit in.",
-        submit: "Request my proposal",
-        deposit: "A deposit secures your date once the proposal is agreed.",
-        preview: "Preview only — enquiries aren’t sent yet",
-        notSent: "Nothing was sent. This form is still a preview.",
+        plans: "Anything to plan around? (optional)",
+        plansPlaceholder: "Meals, workshops, downtime or anything else I should know",
+        submit: "open email draft",
+        deposit: "A 25% deposit reserves the date once the proposal is agreed.",
+        emailDraft:
+          "This opens an email draft to {email}. You still need to send it.",
+        emailOpened:
+          "Your email app should now have a draft to {email}. Send it when you are ready. Nothing has been delivered yet.",
+        sending: "Preparing your enquiry…",
         errors: {
           name: "Enter your name.",
           email: "Enter a valid email address.",
-          location: "Say where you’ll be.",
-          when: "Add dates, or write “not sure yet”.",
+          location: "Add a venue or town.",
+          when: "Add dates, or write “undecided”.",
           guests: "Enter at least 3 guests.",
-          plans: "Tell me a little about your plans.",
         },
       },
       home: {
@@ -729,6 +720,7 @@ export const translations = {
       cookies: "Cookie policy",
       terms: "Booking terms",
       bonoTerms: "Voucher Terms",
+      retreatTerms: "Retreat cancellation",
     },
     legalPages: {
       pendingBanner:
@@ -841,6 +833,42 @@ export const translations = {
         englishLink: "Read the terms in English",
         version: "Version 1.1 — 15 September 2026",
       },
+      retreatTerms: {
+        title: "Retreat cancellation and refunds",
+        draftBanner:
+          "Draft for review. The 25% deposit and 14-day full refund are confirmed. Late-cancellation ceilings and the remaining legal points still need owner review before these terms are treated as final.",
+        intro:
+          "These terms apply to retreat and villa massage bookings quoted as one group price. Studio appointments and voucher cards keep their own terms.",
+        summary:
+          "A 25% deposit reserves your date. The balance is due seven days before the event. If you cancel 14 days or more before your event, I refund everything paid. From 7 to 13 days before, I may retain up to 25% of the agreed price. Within six days, the maximum is 50%. I reduce the charge to the reasonable loss after savings and replacement bookings, and refund the rest. If I cancel, you can choose a full refund or another mutually agreed date. Your statutory rights apply.",
+        quoteTitle: "Quote",
+        quoteBody:
+          "Each retreat or villa booking is one agreed price for the group, including travel.",
+        depositTitle: "Deposit and balance",
+        depositBody:
+          "A 25% deposit of the agreed total reserves the date and is credited to the total. The remaining balance is due seven days before the event.",
+        cancelTitle: "If you cancel",
+        cancelBody:
+          "Notice is counted in calendar days before the event, in the venue’s local time. If you cancel 14 days or more before the event, I refund all amounts paid. From 7 to 13 days before, I may retain up to 25% of the agreed total. From the event day back through six days before, I may retain up to 50% of the agreed total.",
+        fairnessTitle: "Fairness of late charges",
+        fairnessBody:
+          "Late charges are ceilings. I reduce them to the reasonable, evidenced loss after avoided costs and replacement booking income, and I return any surplus paid. Caps are calculated against the agreed total. Deposits and balance payments count towards any permitted charge.",
+        exampleTitle: "Example",
+        exampleBody:
+          "For a €600 group quote, the deposit is €150. The maximum cancellation charge at ten days is €150, and at three days €300. I retain less if the actual reasonable loss is lower, and I refund any surplus promptly.",
+        hostCancelTitle: "If I cancel",
+        hostCancelBody:
+          "If I cancel, you can choose a full refund of payments or a mutually agreed replacement date.",
+        changesTitle: "Changes",
+        changesBody:
+          "I offer a one-time date change when availability and reasonable costs permit. In exceptional circumstances we can discuss a fair reschedule or refund.",
+        withdrawalTitle: "Statutory rights",
+        withdrawalBody:
+          "Mandatory consumer rights still apply, including any applicable distance-contract withdrawal rights. Cancellation relative to the event date is separate from statutory withdrawal after the contract is formed.",
+        reviewTitle: "Still under review",
+        reviewBody:
+          "Who contracts and pays, genuine costs, notice handling, rescheduling practice and consumer-withdrawal applicability remain open for owner and legal review before these terms are activated as final.",
+      },
     },
     notFound: {
       title: "This page does not exist",
@@ -895,9 +923,14 @@ export const translations = {
             "Elige un masaje o un bono de cinco o diez sesiones, para ti o para regalar. El pago se organiza después de la solicitud.",
         },
         events: {
-          title: "Retiros · pluma",
+          title: "Masajes para retiros y estancias en villas · pluma",
           description:
             "Masaje privado para retiros de arte y bienestar y estancias en villa por la Comunitat Valenciana. Pide una propuesta a Stephen.",
+        },
+        retreatTerms: {
+          title: "Cancelación y reembolso de retiros · pluma",
+          description:
+            "Señal, resto y condiciones de cancelación para reservas de masaje en retiros y villas de Pluma.",
         },
         notice: {
           title: "Aviso legal · pluma",
@@ -1096,41 +1129,56 @@ export const translations = {
       bonoLink: "Ver regalos y bonos",
     },
     booking: {
-      title: "Elige una hora.",
+      title: "reserva tu masaje",
       description:
-        "Elige la duración de la sesión y después una hora que te venga bien. Todos los horarios están en hora de Valencia.",
+        "Elige la hora que mejor te venga. Mi estudio está a tres minutos a pie del Mercado Central de Valencia.",
       selected: "Seleccionado",
       changeDuration: "Cambiar duración",
       timezone:
         "Todos los horarios corresponden a la hora local de Valencia (Europe/Madrid).",
+      intro:
+        "Elige la hora que mejor te venga. Mi estudio está a tres minutos a pie del Mercado Central de Valencia.",
+      access: "Tercer piso, solo escaleras.",
       inPerson:
-        "La sesión es presencial en mi estudio en el casco antiguo, a cinco minutos a pie del Mercado Central. Recibirás la dirección completa y las indicaciones de llegada con la confirmación.",
+        "La sesión es presencial en mi estudio en el casco antiguo, a tres minutos a pie del Mercado Central. Recibirás la dirección completa y las indicaciones de llegada con la confirmación.",
       iframeTitle: "Reservar un masaje con Stephen",
       dialogTitle: "reserva tu masaje",
       close: "cerrar reserva",
       closeDone: "cerrar",
       dialogWelcome:
-        "Elige tu sesión y la hora que mejor te venga. Mi estudio está a tres minutos a pie del Mercado Central de Valencia.",
-      dialogAccess: "Tercer piso, acceso solo por escaleras.",
+        "Elige la hora que mejor te venga. Mi estudio está a tres minutos a pie del Mercado Central de Valencia.",
+      dialogAccess: "Tercer piso, solo escaleras.",
+      confirmation:
+        "Recibirás la confirmación y la dirección exacta desde hello@cal.com. Revisa el correo no deseado si hace falta.",
       dialogConfirmation:
         "Recibirás la confirmación y la dirección exacta desde hello@cal.com. Revisa el correo no deseado si hace falta.",
       bookingInfo: "información de la reserva",
+      phoneDisclosure: "Por qué te pido el teléfono",
+      phonePurpose:
+        "Solo para tu cita, incluidos cambios de última hora, retrasos o ausencias. Nunca para publicidad.",
       dialogPhone:
-        "Tu teléfono se usará solo para tu cita, incluidos cambios de última hora o si llegas tarde. Nunca para publicidad.",
+        "Solo para tu cita, incluidos cambios de última hora, retrasos o ausencias. Nunca para publicidad.",
+      wallet:
+        "¿Guardaste tu bono o tarjeta regalo? Abre el pase en tu cartera y pulsa Reservar. Verifica tus datos si se te pide.",
       dialogWallet:
-        "¿Tienes un bono o una tarjeta regalo digital? Abre tu pase en tu cartera y pulsa Reservar. Tus datos guardados se pueden rellenar tras la verificación.",
+        "¿Guardaste tu bono o tarjeta regalo? Abre el pase en tu cartera y pulsa Reservar. Verifica tus datos si se te pide.",
       walletLink: "regalos y bonos",
       mapAction: "ver zona del estudio",
       mapTitle:
         "Mapa de la zona del estudio de Pluma cerca del Mercado Central, casco antiguo de Valencia",
+      payAtStudio: "Pago en el estudio.",
+      bonoRestriction: "Bono: solo 60/90 min.",
+      moreInfo: "detalles de la sesión, privacidad y condiciones",
       practicalNote:
         "Utiliza este campo solo para preferencias prácticas. No incluyas información médica ni de salud.",
       loading: "Cargando el calendario…",
       timeoutTitle: "El calendario está un poco rebelde",
       timeoutBody:
-        "Ábrelo en una pestaña nueva o escríbeme a stephen@pluma.life y encontraremos una hora.",
+        "Ábrelo en una pestaña nueva o escríbeme a {email} y encontraremos una hora.",
+      calendarLanguage:
+        "El calendario sigue el idioma de tu navegador. Si se abre en otro idioma, igual puedes elegir una hora y confirmar.",
       openCalendar: "Abrir el calendario en una pestaña nueva",
-      emailFallback: "Escribir a Stephen",
+      emailFallback: "Escribir a {email}",
       retry: "Reintentar",
       privacyNotice:
         "Recibiré tu nombre, email y los datos de la cita para organizar tu visita. Utiliza el campo de notas solo para cuestiones prácticas y no incluyas información médica o de salud.",
@@ -1391,109 +1439,80 @@ export const translations = {
     },
     events: {
       hero: {
-        title: "Grandes eventos, aún mejores con Pluma.",
+        region: "Comunitat Valenciana",
+        title: "Masajes para retiros y estancias en villas",
         support:
-          "Una experiencia de masaje privado, fácil de organizar para tus invitados.",
+          "Lo llevo todo a tu espacio y adapto las sesiones a vuestro programa, con masajes privados y personalizados para cada invitado.",
+        facts: "Con Stephen · Desde 3 personas · 60, 90 o 120 minutos por persona",
         roomAlt:
           "La sala de masaje de Pluma, con la camilla, las toallas y la luz de las velas",
         poolAlt: "Stephen llega con una camilla de masaje junto a una piscina",
         handsAlt: "Una cabeza descansa entre las manos de Stephen durante un masaje",
       },
-      benefits: {
-        label: "Para tus invitados",
-        atmosphere: {
-          title: "Ambiente de estudio",
-          body: "La calma del estudio, llevada a vuestra sala.",
+      planning: {
+        title: "Cómo organizarlo",
+        space: {
+          title: "El espacio",
+          body: "Una sala privada y ventilada de al menos 1,5 × 2,8 m. Yo llevo la camilla, la ropa de masaje y los aceites.",
         },
-        touch: {
-          title: "Cercanía",
-          body: "Mi tacto hace maravillas por el bienestar de quienes asisten. También me importa especialmente conectar con cada persona y con el grupo, para integrarme con naturalidad en vuestra atmósfera.",
+        quote: {
+          title: "El presupuesto",
+          body: "Un precio para todo el grupo, con desplazamiento incluido. Una señal del 25% reserva la fecha y se devuelve íntegramente si cancelas con 14 días o más de antelación. El resto se abona siete días antes.",
         },
-        personal: {
-          title: "Masajes personalizados",
-          body: "Cada invitado, a su tiempo, alrededor de vuestros planes.",
+        schedule: {
+          title: "Los horarios",
+          body: "Elige 60, 90 o 120 minutos por persona. Organizamos las sesiones entre comidas, talleres y ratos libres.",
         },
-      },
-      words: {
-        title: "En sus palabras.",
+        policy: "Política de cancelación y reembolso",
       },
       organiser: {
         kind: "De quien organiza",
-        role: "organizadora del evento para",
+        name: "Anna Michalska",
+        role: "Artista y profesora que organiza retiros de arte y bienestar para mujeres en Reino Unido, España e Italia.",
         quote:
-          "Organicé un retiro internacional de arte y bienestar en Valencia. Stephen ofreció tratamientos de masaje holístico a algunos participantes, que fueron muy apreciados. Su contribución complementó el enfoque del retiro en el bienestar y el autocuidado, y realzó el ambiente holístico y reparador que buscaba cultivar.",
-      },
-      clients: {
-        label: "Clientes del estudio Pluma",
-        note: "Reseñas de clientes del estudio. Estas visitas fueron en el estudio, no en un retiro ni en una villa.",
-      },
-      carousel: {
-        count: "{current} / {total}",
-        announced: "{name}, testimonio de cliente {current} de {total}",
-      },
-      host: {
-        name: "Con Stephen",
-        meta: "3 o más invitados · 60 o 90 minutos cada uno",
-        photoAlt: "Stephen",
-      },
-      answers: {
-        experience: {
-          title: "¿Qué van a vivir los invitados?",
-          body: "Un tiempo para soltar con Stephen. Masajes individuales, organizados alrededor del grupo y del programa.",
-        },
-        arrange: {
-          title: "¿Qué tenéis que preparar?",
-          body: "Solo una sala interior, privada y ventilada, de al menos 1,5 × 2,8 m. Yo llevo la camilla, la ropa de camilla, los aceites y lo demás.",
-        },
-        cost: {
-          title: "¿Cuánto cuesta?",
-          body: "Una propuesta para el grupo, desplazamiento incluido. Una señal reserva la fecha; el resto se paga siete días antes.",
-        },
+          "«Stephen ofreció tratamientos de masaje holístico a algunos participantes, que fueron muy apreciados.»",
+        photoAlt: "Anna Michalska, organizadora de retiros",
+        instagram: "Instagram @annamichalskaart",
+        facebook: "Facebook @annamichalskaartist",
+        website: "Web y retiros – Anna Michalska",
       },
       request: {
-        title: "Lleva Pluma a vuestra estancia.",
-        body: "Cuéntame los planes. Yo me ocupo de los detalles.",
-        button: "Pedir una propuesta",
+        title: "Cuéntame cómo será tu retiro",
+        body: "Para empezar, basta con una fecha aproximada y la localidad.",
+        button: "pedir una propuesta",
         micro: "Consultar no compromete a nada.",
         region: "Disponible en la Comunitat Valenciana.",
       },
       form: {
-        title: "Cuéntame vuestra estancia.",
-        intro: "Unos datos para preparar la propuesta.",
-        close: "Cerrar el formulario",
+        title: "Cuéntame cómo será tu retiro",
+        intro: "Para empezar, basta con una fecha aproximada y la localidad.",
+        close: "cerrar formulario",
         name: "Tu nombre",
         namePlaceholder: "Nombre y apellidos",
-        email: "Email",
+        email: "Correo electrónico",
         emailPlaceholder: "tu@ejemplo.com",
-        where: "¿Dónde?",
+        where: "Lugar o localidad",
         wherePlaceholder: "Lugar, pueblo o zona",
-        when: "¿Cuándo?",
-        whenPlaceholder: "Fechas o «aún no lo sé»",
-        guests: "¿Cuántos invitados?",
-        guestsPlaceholder: "Tres o más",
-        gathering: "Tipo de encuentro",
+        when: "Fechas o «por decidir»",
+        whenPlaceholder: "Fechas aproximadas o por decidir",
+        guests: "Número de personas (mínimo 3)",
+        guestsPlaceholder: "3 o más",
         optional: "Opcional",
-        gatheringEmpty: "Elige si ya lo sabes",
-        gatherings: {
-          retreat: "Retiro de arte o bienestar",
-          villa: "Estancia en villa privada",
-          office: "Evento de oficina — próximamente",
-          other: "Otro encuentro",
-        },
-        plans: "Un poco sobre los planes",
-        plansPlaceholder:
-          "¿Para qué estáis reuniendo a la gente? Cuéntame cómo te gustaría que encajara el masaje.",
-        submit: "Pedir mi propuesta",
-        deposit: "Una señal asegura la fecha cuando la propuesta está acordada.",
-        preview: "Solo vista previa — las consultas todavía no se envían",
-        notSent: "No se ha enviado nada. Este formulario sigue en vista previa.",
+        plans: "¿Algo que deba tener en cuenta? (opcional)",
+        plansPlaceholder: "Comidas, talleres, ratos libres o cualquier otra cosa",
+        submit: "abrir borrador de correo",
+        deposit: "Una señal del 25% reserva la fecha cuando la propuesta está acordada.",
+        emailDraft:
+          "Esto abre un borrador de correo a {email}. Todavía tienes que enviarlo.",
+        emailOpened:
+          "Tu aplicación de correo debería tener ahora un borrador para {email}. Envíalo cuando quieras. Todavía no se ha entregado nada.",
+        sending: "Preparando tu consulta…",
         errors: {
           name: "Escribe tu nombre.",
           email: "Escribe un email válido.",
-          location: "Indica dónde estaréis.",
-          when: "Añade fechas, o escribe «aún no lo sé».",
-          guests: "Indica al menos 3 invitados.",
-          plans: "Cuéntame un poco los planes.",
+          location: "Indica el lugar o la localidad.",
+          when: "Añade fechas, o escribe «por decidir».",
+          guests: "Indica al menos 3 personas.",
         },
       },
       home: {
@@ -1593,6 +1612,7 @@ export const translations = {
       cookies: "Política de cookies",
       terms: "Condiciones de reserva",
       bonoTerms: "Condiciones de los bonos",
+      retreatTerms: "Cancelación de retiros",
     },
     legalPages: {
       pendingBanner:
@@ -1704,6 +1724,42 @@ export const translations = {
           "La versión en español de estas condiciones todavía no ha sido revisada. Hasta entonces, rigen las Voucher Terms en inglés.",
         englishLink: "Leer las condiciones en inglés",
         version: "Versión 1.1 — 15 de septiembre de 2026",
+      },
+      retreatTerms: {
+        title: "Cancelación y reembolso de retiros",
+        draftBanner:
+          "Borrador para revisión. La señal del 25% y el reembolso íntegro con 14 días están confirmados. Los topes de cancelación tardía y los puntos legales restantes aún necesitan revisión del titular antes de tratar estas condiciones como definitivas.",
+        intro:
+          "Estas condiciones se aplican a las reservas de masaje en retiros y villas presupuestadas como un precio de grupo. Las citas del estudio y los bonos conservan sus propias condiciones.",
+        summary:
+          "Una señal del 25% reserva la fecha. El resto se abona siete días antes del evento. Si cancelas con 14 días o más de antelación, te devuelvo todo lo abonado. Entre 7 y 13 días antes, podría retener hasta el 25% del precio acordado. Con seis días o menos, el máximo sería el 50%. Ajustaré el importe a la pérdida razonable tras descontar los gastos ahorrados y las reservas sustitutorias, y te devolveré el resto. Si cancelo yo, puedes elegir un reembolso íntegro u otra fecha acordada. Se respetan tus derechos legales.",
+        quoteTitle: "Presupuesto",
+        quoteBody:
+          "Cada reserva de retiro o villa es un precio acordado para el grupo, con desplazamiento incluido.",
+        depositTitle: "Señal y resto",
+        depositBody:
+          "Una señal del 25% del total acordado reserva la fecha y se descuenta del total. El resto se abona siete días antes del evento.",
+        cancelTitle: "Si cancelas",
+        cancelBody:
+          "El aviso se cuenta en días naturales antes del evento, en la hora local del lugar. Si cancelas con 14 días o más de antelación, te devuelvo todo lo abonado. Entre 7 y 13 días antes, podría retener hasta el 25% del total acordado. Desde el día del evento hasta seis días antes, podría retener hasta el 50% del total acordado.",
+        fairnessTitle: "Equidad de los cargos tardíos",
+        fairnessBody:
+          "Los cargos por cancelación tardía son topes. Los reduzco a la pérdida razonable y acreditada tras descontar los gastos ahorrados y los ingresos de una reserva sustitutoria, y devuelvo cualquier excedente abonado. Los topes se calculan sobre el total acordado. La señal y el resto cuentan para cualquier cargo permitido.",
+        exampleTitle: "Ejemplo",
+        exampleBody:
+          "Para un presupuesto de grupo de 600 €, la señal es de 150 €. El cargo máximo a diez días es de 150 €, y a tres días de 300 €. Retengo menos si la pérdida razonable real es inferior, y devuelvo cualquier excedente con prontitud.",
+        hostCancelTitle: "Si cancelo yo",
+        hostCancelBody:
+          "Si cancelo, puedes elegir un reembolso íntegro de lo abonado u otra fecha acordada.",
+        changesTitle: "Cambios",
+        changesBody:
+          "Ofrezco un cambio de fecha por una sola vez cuando la disponibilidad y los costes razonables lo permiten. En circunstancias excepcionales podemos hablar de un aplazamiento o un reembolso justos.",
+        withdrawalTitle: "Derechos legales",
+        withdrawalBody:
+          "Se respetan los derechos imperativos de las personas consumidoras, incluido cualquier derecho de desistimiento aplicable en contratos a distancia. La cancelación respecto a la fecha del evento es distinta del desistimiento legal después de celebrar el contrato.",
+        reviewTitle: "Todavía en revisión",
+        reviewBody:
+          "Quién contrata y paga, los costes reales, la gestión del aviso, la práctica de aplazamiento y la aplicación del desistimiento siguen abiertos a revisión del titular y jurídica antes de activar estas condiciones como definitivas.",
       },
     },
     notFound: {

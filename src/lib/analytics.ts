@@ -32,13 +32,19 @@ export type AnalyticsEvent =
       language: Language;
       duration?: PricingDuration;
     }
-  | { name: "booking_widget_loaded"; language: Language; duration?: PricingDuration }
+  | {
+      name: "booking_widget_loaded";
+      language: Language;
+      /** Duration requested by the entry link or CTA, not a later in-calendar change. */
+      entryDuration?: PricingDuration;
+    }
   | {
       name: "booking_widget_failed";
       reason: "timeout" | "embed_error" | "not_configured";
     }
   | {
       name: "booking_confirmed";
+      /** Confirmed length from the provider start/end times, when available. */
       duration?: PricingDuration;
       language?: Language;
     }

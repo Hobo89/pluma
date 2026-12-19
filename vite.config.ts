@@ -37,6 +37,7 @@ const ROUTES = [
   { path: "/cookies", meta: "cookies", priority: "0.2" },
   { path: "/condiciones-reserva", meta: "terms", priority: "0.3" },
   { path: "/condiciones-bonos", meta: "bonoTerms", priority: "0.3" },
+  { path: "/condiciones-retiro", meta: "retreatTerms", priority: "0.3" },
 ] as const;
 
 type PageMeta = { title: string; description: string };

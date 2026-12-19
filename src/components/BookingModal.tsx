@@ -9,11 +9,10 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Link } from "react-router-dom";
 import type { PricingDuration } from "../config/pricing";
-import { studioMapEmbedUrl } from "../config/site";
 import { useLanguage } from "../context/LanguageContext";
 import { registerBookingOpener } from "../lib/openCalBookingModal";
+import { BookingAftercare, BookingIntro, BookingPriceNote } from "./BookingSupport";
 import { CalEmbed } from "./CalEmbed";
 
 type BookingRequest = {
@@ -34,7 +33,6 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
   const { t, language } = useLanguage();
   const [request, setRequest] = useState<BookingRequest | null>(null);
   const [booked, setBooked] = useState(false);
-  const [mapOpen, setMapOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
@@ -48,14 +46,12 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
         ? document.activeElement
         : null;
     setBooked(false);
-    setMapOpen(false);
     setRequest({ duration });
   }, []);
 
   const closeBooking = useCallback(() => {
     setRequest(null);
     setBooked(false);
-    setMapOpen(false);
   }, []);
 
   useEffect(() => {
@@ -139,12 +135,8 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
             </div>
             <div className="psl-booking-dialog__body">
               <div className="psl-booking-dialog__intro">
-                <p className="psl-copy psl-copy--small psl-booking-dialog__note">
-                  {t("booking.dialogWelcome")}
-                </p>
-                <p className="psl-copy psl-copy--small psl-booking-dialog__access">
-                  {t("booking.dialogAccess")}
-                </p>
+                <BookingIntro />
+                <BookingPriceNote />
               </div>
               <div className="psl-booking-dialog__embed">
                 <CalEmbed
@@ -152,53 +144,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
                   onBooked={() => setBooked(true)}
                 />
               </div>
-              <div className="psl-booking-dialog__after">
-                <p className="psl-copy psl-copy--small psl-booking-dialog__note">
-                  {t("booking.dialogConfirmation")}
-                </p>
-                <details className="psl-booking-dialog__info">
-                  <summary className="psl-textlink">
-                    {t("booking.bookingInfo")}
-                  </summary>
-                  <p className="psl-copy psl-copy--small psl-booking-dialog__note">
-                    {t("booking.dialogPhone")}
-                  </p>
-                </details>
-                <p className="psl-copy psl-copy--small psl-booking-dialog__note">
-                  {t("booking.dialogWallet")}
-                </p>
-                <Link
-                  to="/member-card"
-                  className="psl-textlink"
-                  onClick={closeBooking}
-                >
-                  {t("booking.walletLink")}
-                </Link>
-                <details
-                  className="psl-booking-dialog__map-disclosure"
-                  open={mapOpen}
-                  onToggle={(event) => {
-                    setMapOpen(event.currentTarget.open);
-                  }}
-                >
-                  <summary className="psl-textlink">
-                    {t("booking.mapAction")}
-                  </summary>
-                  {mapOpen ? (
-                    <div className="psl-booking-dialog__map">
-                      <iframe
-                        title={t("booking.mapTitle")}
-                        src={studioMapEmbedUrl(language)}
-                        width="100%"
-                        height="240"
-                        loading="lazy"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                      />
-                    </div>
-                  ) : null}
-                </details>
-              </div>
+              <BookingAftercare />
             </div>
           </div>
         ) : null}

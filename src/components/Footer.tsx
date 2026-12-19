@@ -1,7 +1,8 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { site } from "../config/site";
 import { useLanguage } from "../context/LanguageContext";
 import { BookingAction } from "./BookingAction";
+import { RetreatProposalAction } from "./RetreatProposalAction";
 import { retreatsReady } from "../config/readiness";
 import { Logo } from "./Logo";
 
@@ -11,11 +12,14 @@ const legalLinks = [
   { to: "/cookies", key: "legal.cookies" },
   { to: "/condiciones-reserva", key: "legal.terms" },
   { to: "/condiciones-bonos", key: "legal.bonoTerms" },
+  { to: "/condiciones-retiro", key: "legal.retreatTerms" },
 ] as const;
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { t, language } = useLanguage();
+  const location = useLocation();
+  const onRetreats = location.pathname.replace(/\/+$/, "") === "/retreats";
 
   return (
     <footer className="psl-footer psl-container psl-container--wide">
@@ -57,16 +61,22 @@ export function Footer() {
           ) : null}
           <Link to="/pricing">{t("nav.pricing")}</Link>
           <Link to="/member-card">{t("nav.bonos")}</Link>
-          <BookingAction
-            label={t("nav.book")}
-            placement="footer_nav"
-            className="psl-footer__book"
-          />
-          {legalLinks.map(({ to, key }) => (
-            <Link key={to} to={to}>
-              {t(key)}
-            </Link>
-          ))}
+          {onRetreats ? (
+            <RetreatProposalAction className="psl-footer__book" />
+          ) : (
+            <BookingAction
+              label={t("nav.book")}
+              placement="footer_nav"
+              className="psl-footer__book"
+            />
+          )}
+          {legalLinks
+            .filter(({ to }) => retreatsReady || to !== "/condiciones-retiro")
+            .map(({ to, key }) => (
+              <Link key={to} to={to}>
+                {t(key)}
+              </Link>
+            ))}
           <a href={`${site.clientUpdatesUrl}?lang=${language}`}>
             {t("legal.emailPreferences")}
           </a>

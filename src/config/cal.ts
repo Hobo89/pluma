@@ -92,7 +92,13 @@ export const calConfigured = calPublicEvent.length > 0;
 /** Isolated namespace for the floating popup button (separate from the inline embed). */
 export const calFloatingNamespace = "secret";
 
-/** Public URL for the "open the calendar directly" fallback. */
+/**
+ * Public URL for the "open the calendar directly" fallback.
+ *
+ * Duration is preserved. Cal.com currently chooses the booking-page language
+ * from the visitor's browser; a documented locale query parameter is not
+ * available, so this URL does not claim to force English or Spanish.
+ */
 export function calDirectUrl(target: CalTarget): string {
   const query = new URLSearchParams(target.params).toString();
   return `https://cal.com/${target.link}${query ? `?${query}` : ""}`;

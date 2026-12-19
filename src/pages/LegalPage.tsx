@@ -14,7 +14,8 @@ export type LegalPageId =
   | "privacy"
   | "cookies"
   | "terms"
-  | "bonoTerms";
+  | "bonoTerms"
+  | "retreatTerms";
 
 type LegalPageProps = { page: LegalPageId };
 
@@ -209,6 +210,48 @@ function TermsBody() {
   );
 }
 
+function RetreatTermsBody() {
+  const { t } = useLanguage();
+  const k = "legalPages.retreatTerms";
+
+  return (
+    <>
+      <p className="psl-legal__draft" role="note">
+        {t(`${k}.draftBanner`)}
+      </p>
+      <p className="psl-copy">{t(`${k}.intro`)}</p>
+      <p className="psl-copy">{t(`${k}.summary`)}</p>
+      <Section title={t(`${k}.quoteTitle`)}>
+        <p className="psl-copy">{t(`${k}.quoteBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.depositTitle`)}>
+        <p className="psl-copy">{t(`${k}.depositBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.cancelTitle`)}>
+        <p className="psl-copy">{t(`${k}.cancelBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.fairnessTitle`)}>
+        <p className="psl-copy">{t(`${k}.fairnessBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.exampleTitle`)}>
+        <p className="psl-copy">{t(`${k}.exampleBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.hostCancelTitle`)}>
+        <p className="psl-copy">{t(`${k}.hostCancelBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.changesTitle`)}>
+        <p className="psl-copy">{t(`${k}.changesBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.withdrawalTitle`)}>
+        <p className="psl-copy">{t(`${k}.withdrawalBody`)}</p>
+      </Section>
+      <Section title={t(`${k}.reviewTitle`)}>
+        <p className="psl-copy">{t(`${k}.reviewBody`)}</p>
+      </Section>
+    </>
+  );
+}
+
 function BonoTermsEnglish() {
   const { t } = useLanguage();
 
@@ -299,6 +342,7 @@ const bodies: Record<LegalPageId, () => ReactNode> = {
   cookies: CookiesBody,
   terms: TermsBody,
   bonoTerms: BonoTermsBody,
+  retreatTerms: RetreatTermsBody,
 };
 
 export function LegalPage({ page }: LegalPageProps) {
@@ -309,7 +353,7 @@ export function LegalPage({ page }: LegalPageProps) {
     <PageContainer>
       <PageMeta page={page} />
       <h1 className="psl-title">{t(`legalPages.${page}.title`)}</h1>
-      {page === "bonoTerms" ? null : (
+      {page === "bonoTerms" || page === "retreatTerms" ? null : (
         <p className="psl-legal__banner" role="note">
           {t("legalPages.pendingBanner")}
         </p>

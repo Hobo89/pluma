@@ -230,10 +230,19 @@ html[data-ph-hero-phase="intro"] .ph-nav {
   touch-action: manipulation;
 }
 .ph-nav--site .ph-book {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  pointer-events: auto;
   font-family: var(--psl-font-body, "Instrument Sans", Arial, Helvetica, sans-serif);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
+}
+body:has(dialog.psl-booking-dialog[open]) .ph-nav--site,
+body:has(dialog.psl-booking-dialog[open]) .ph-home {
+  visibility: hidden;
+  pointer-events: none;
 }
 .ph-nav--site a:focus-visible,
 .ph-nav--site button:focus-visible {

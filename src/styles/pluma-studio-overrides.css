@@ -2032,6 +2032,56 @@ button.psl-button {
   background: var(--psl-surface);
 }
 
+.psl-page:has(.psl-booking-page) {
+  padding-block-start: var(--psl-space-8);
+}
+
+.psl-booking-page {
+  display: grid;
+  gap: var(--psl-space-2);
+}
+
+.psl-booking-page .psl-page-title {
+  margin-bottom: var(--psl-space-2);
+}
+
+@media (max-width: 767px) {
+  .psl-booking-page .psl-page-title {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .psl-booking-page .psl-booking-embed {
+    margin-top: var(--psl-space-3);
+  }
+}
+
+.psl-booking-page .psl-booking-embed {
+  margin-top: var(--psl-space-4);
+}
+
+.psl-booking-page .psl-booking-aftercare,
+.psl-booking-page .psl-booking-more {
+  margin-top: var(--psl-space-6);
+}
+
+.psl-booking-intro,
+.psl-booking-aftercare,
+.psl-booking-more__body {
+  display: grid;
+  gap: var(--psl-space-2);
+  justify-items: start;
+}
+
+.psl-booking-price-note {
+  max-width: none;
+}
+
+.psl-booking-more summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* Pricing page */
 .psl-pricing-section {
   margin-top: var(--psl-space-12);
@@ -4188,6 +4238,10 @@ html.dark
   overscroll-behavior: contain;
 }
 
+.psl-booking-dialog .psl-booking-aftercare {
+  margin-top: var(--psl-space-2);
+}
+
 .psl-booking-dialog__note,
 .psl-booking-dialog__access {
   max-width: none;
@@ -4256,29 +4310,48 @@ html.dark
   height: auto !important;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 767px) {
   .psl-booking-dialog {
-    width: calc(100vw - 0.75rem);
-    max-height: calc(
-      100dvh - 0.75rem - env(safe-area-inset-top, 0px) -
-        env(safe-area-inset-bottom, 0px)
-    );
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .psl-booking-dialog__panel {
-    max-height: calc(
-      100dvh - 0.75rem - env(safe-area-inset-top, 0px) -
-        env(safe-area-inset-bottom, 0px)
-    );
+    max-height: 100dvh;
   }
 
-  .psl-booking-dialog__chrome,
+  .psl-booking-dialog__chrome {
+    padding:
+      calc(var(--psl-space-3) + env(safe-area-inset-top, 0px))
+      calc(12px + env(safe-area-inset-right, 0px))
+      var(--psl-space-3)
+      calc(12px + env(safe-area-inset-left, 0px));
+  }
+
   .psl-booking-dialog__body {
-    padding-inline: var(--psl-space-4);
+    padding:
+      var(--psl-space-3)
+      calc(12px + env(safe-area-inset-right, 0px))
+      calc(var(--psl-space-4) + env(safe-area-inset-bottom, 0px))
+      calc(12px + env(safe-area-inset-left, 0px));
   }
 
   .psl-booking-dialog__title {
     font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .psl-booking-dialog__chrome,
+  .psl-booking-dialog__body {
+    padding-inline:
+      calc(8px + env(safe-area-inset-left, 0px))
+      calc(8px + env(safe-area-inset-right, 0px));
   }
 }
 

@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { BookingAction } from "./BookingAction";
+import { RetreatProposalAction } from "./RetreatProposalAction";
 import { retreatsReady } from "../config/readiness";
 
 const ASSET_BASE = "/pluma-hero/assets/";
@@ -255,7 +256,11 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
             </button>
           ))}
         </div>
-        <BookingAction label={t("sticky.label")} placement="header" className="ph-book" />
+        {location.pathname.replace(/\/+$/, "") === "/retreats" ? (
+          <RetreatProposalAction className="ph-book" />
+        ) : (
+          <BookingAction label={t("sticky.label")} placement="header" className="ph-book" />
+        )}
         <button
           ref={menuRef}
           className="ph-menu"

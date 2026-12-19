@@ -1,13 +1,15 @@
-import { useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { TestimonialCard } from "../components/TestimonialCard";
-import { TestimonialStrip } from "../components/Testimonials";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
+import { Link } from "react-router-dom";
 import { BlurUpImage } from "../components/BlurUpImage";
 import { PageMeta } from "../components/PageMeta";
-import {
-  eventBentoTestimonialIds,
-  eventClientTestimonials,
-  testimonialById,
-} from "../content/testimonials";
+import { site } from "../config/site";
 import { useLanguage } from "../context/LanguageContext";
 import {
   eventEnquiryErrors,
@@ -15,7 +17,7 @@ import {
   type EventEnquiryField,
   type EventEnquiryInput,
 } from "../lib/eventEnquiry";
-import { useScrollFill } from "../lib/useScrollFill";
+import { registerRetreatEnquiryOpener } from "../lib/retreatEnquiryOpen";
 
 const EMPTY: EventEnquiryInput = {
   name: "",
@@ -27,58 +29,43 @@ const EMPTY: EventEnquiryInput = {
   plans: "",
 };
 
-const HERO = {
-  room: {
-    src: "/assets/images/events/massage-room.jpg",
-    width: 576,
-    height: 1024,
-    altKey: "events.hero.roomAlt",
+const SOCIALS = [
+  {
+    href: "https://www.instagram.com/annamichalskaart/",
+    labelKey: "events.organiser.instagram",
+    Icon: InstagramIcon,
   },
-  pool: {
-    src: "/assets/images/events/poolside.jpg",
-    width: 788,
-    height: 1400,
-    altKey: "events.hero.poolAlt",
+  {
+    href: "https://www.facebook.com/annamichalskaartist/",
+    labelKey: "events.organiser.facebook",
+    Icon: FacebookIcon,
   },
-  hands: {
-    src: "/assets/images/events/head-in-hands.webp",
-    width: 1920,
-    height: 895,
-    altKey: "events.hero.handsAlt",
+  {
+    href: "https://www.michalska.co.uk/",
+    labelKey: "events.organiser.website",
+    Icon: WebsiteIcon,
   },
-} as const;
-
-const GATHERINGS = ["retreat", "villa", "office", "other"] as const;
-
-const BENEFITS = [
-  { id: "atmosphere", Icon: StudioIcon },
-  { id: "touch", Icon: TouchIcon },
-  { id: "personal", Icon: PersonalIcon },
 ] as const;
 
 export function EventsPage() {
   const { t, language } = useLanguage();
-  const clients = useMemo(() => eventClientTestimonials(), []);
-  const featured = useMemo(
-    () => eventBentoTestimonialIds.map((id) => testimonialById(id)),
-    [],
-  );
-  const galleryRef = useScrollFill<HTMLDivElement>({
-    property: "--psl-events-arrive",
-    start: 0.5,
-    end: 0.14,
-  });
   const formId = useId();
   const nameRef = useRef<HTMLInputElement>(null);
-  const openRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const submittingRef = useRef(false);
   const [formOpen, setFormOpen] = useState(false);
   const [values, setValues] = useState<EventEnquiryInput>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<EventEnquiryField, string>>>(
     {},
   );
-  const [notSent, setNotSent] = useState(false);
+  const [draftOpened, setDraftOpened] = useState(false);
 
-  const openForm = () => {
+  const openForm = (opener?: HTMLElement | null) => {
+    restoreFocusRef.current =
+      opener ??
+      (document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null);
     setFormOpen(true);
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
       .matches
@@ -95,9 +82,17 @@ export function EventsPage() {
 
   const closeForm = () => {
     setFormOpen(false);
-    setNotSent(false);
-    openRef.current?.focus();
+    restoreFocusRef.current?.focus({ preventScroll: true });
+    restoreFocusRef.current = null;
   };
+
+  const openFormRef = useRef(openForm);
+  openFormRef.current = openForm;
+
+  useEffect(() => {
+    registerRetreatEnquiryOpener((opener) => openFormRef.current(opener));
+    return () => registerRetreatEnquiryOpener(null);
+  }, []);
 
   const update = (field: EventEnquiryField, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -107,178 +102,149 @@ export function EventsPage() {
       delete next[field];
       return next;
     });
-    setNotSent(false);
+    setDraftOpened(false);
+    submittingRef.current = false;
   };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingRef.current) return;
+
     const nextErrors = eventEnquiryErrors(values);
     setErrors(nextErrors);
     const firstInvalid = (
-      ["name", "email", "location", "when", "guests", "plans"] as const
+      ["name", "email", "location", "when", "guests"] as const
     ).find((field) => nextErrors[field]);
     if (firstInvalid) {
-      setNotSent(false);
       document.getElementById(`events-${firstInvalid}`)?.focus();
       return;
     }
 
-    const result = submitEventEnquiry(values);
-    if (!result.delivered) setNotSent(true);
+    submittingRef.current = true;
+    const result = submitEventEnquiry(values, language);
+    window.location.href = result.mailto;
+    setDraftOpened(true);
   };
 
   return (
     <div className="psl-page psl-container psl-events">
       <PageMeta page="events" />
 
-      <header className="psl-events__intro">
-        <h1 className="psl-display psl-events__title">{t("events.hero.title")}</h1>
-        <p className="psl-copy psl-events__support">{t("events.hero.support")}</p>
-      </header>
-
-      <figure className="psl-events__hero">
-        <div ref={galleryRef} className="psl-events__gallery">
-          {(
-            [
-              ["room", "psl-events__shot--room"],
-              ["pool", "psl-events__shot--pool"],
-              ["hands", "psl-events__shot--hands"],
-            ] as const
-          ).map(([key, className]) => {
-            const image = HERO[key];
-            return (
-              <div key={key} className={`psl-events__shot ${className}`}>
-                <BlurUpImage
-                  src={image.src}
-                  alt={t(image.altKey)}
-                  width={image.width}
-                  height={image.height}
-                  fill
-                  eager
-                  sizes="(max-width: 660px) 46vw, 32vw"
-                />
-              </div>
-            );
-          })}
-        </div>
-      </figure>
-
-      <section className="psl-events__benefits" aria-label={t("events.benefits.label")}>
-        {BENEFITS.map(({ id, Icon }) => (
-          <article key={id} className="psl-events__benefit">
-            <span className="psl-events__benefit-icon">
-              <Icon />
-            </span>
-            <h2>{t(`events.benefits.${id}.title`)}</h2>
-            <p>{t(`events.benefits.${id}.body`)}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="psl-events__words" aria-labelledby="events-words">
-        <div>
-          <h2 id="events-words" className="psl-title psl-events__section-title">
-            {t("events.words.title")}
-          </h2>
-          <div className="psl-events__bento">
-            <div className="psl-events__bento-organiser">
-              <TestimonialCard
-                variant="hero"
-                attribution="organizer"
-                roleLabel={t("events.organiser.role")}
-                id="anna-michalska"
-                name="Anna"
-                quote={t("events.organiser.quote")}
-                locale={language}
-                image="/testimonials/organiser.jpg"
-                imageSize={{ width: 1028, height: 1216 }}
-                face={{ left: 0.36, top: 0.16, right: 0.74, bottom: 0.5 }}
-                flags={[{ type: "emoji", glyph: "🇬🇧" }]}
-                countriesKey="uk"
-                areas={[]}
-                objectPosition="center 8%"
-                quoteFontSize={19}
-                business="Anna Michalska art"
-                socials={[
-                  {
-                    href: "https://www.instagram.com/annamichalskaart/",
-                    label: "Instagram",
-                  },
-                ]}
-              />
-            </div>
-            {featured.map((item) => (
-              <div
-                key={item.id}
-                className={`psl-events__bento-client psl-events__bento-client--${item.id}`}
-              >
-                <TestimonialCard {...item} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="psl-events__clients">
-          <h3 id="events-studio-clients" className="psl-events__clients-label">
-            {t("events.clients.label")}
-          </h3>
-          <p className="psl-events__note">{t("events.clients.note")}</p>
-          <TestimonialStrip
-            items={clients}
-            labelledBy="events-studio-clients"
-          />
-        </div>
-      </section>
-
-      <section className="psl-events__practical">
-        <div>
-          <div className="psl-events__host">
-            <BlurUpImage
-              className="psl-events__avatar"
-              src="/assets/images/stephen-portrait.jpg"
-              alt={t("events.host.photoAlt")}
-              width={763}
-              height={1024}
-              fill
-              sizes="48px"
-            />
-            <div>
-              <p className="psl-events__host-name">{t("events.host.name")}</p>
-              <p className="psl-events__host-meta">{t("events.host.meta")}</p>
-            </div>
-          </div>
-          <div className="psl-events__answers">
-            <article className="psl-events__answer">
-              <h2>{t("events.answers.experience.title")}</h2>
-              <p>{t("events.answers.experience.body")}</p>
-            </article>
-            <article className="psl-events__answer">
-              <h2>{t("events.answers.arrange.title")}</h2>
-              <p>{t("events.answers.arrange.body")}</p>
-            </article>
-            <article className="psl-events__answer">
-              <h2>{t("events.answers.cost.title")}</h2>
-              <p>{t("events.answers.cost.body")}</p>
-            </article>
-          </div>
-        </div>
-
-        <aside className="psl-events__request">
-          <h2>{t("events.request.title")}</h2>
-          <p className="psl-copy">{t("events.request.body")}</p>
+      <section className="psl-events__hero">
+        <div className="psl-events__hero-copy">
+          <p className="psl-events__region">{t("events.hero.region")}</p>
+          <h1 className="psl-display psl-events__title">{t("events.hero.title")}</h1>
+          <p className="psl-copy psl-events__lead">{t("events.hero.support")}</p>
+          <p className="psl-events__facts">{t("events.hero.facts")}</p>
           <button
-            ref={openRef}
             type="button"
             className="psl-button"
             aria-expanded={formOpen}
             aria-controls={formId}
-            onClick={openForm}
+            onClick={(event) => openForm(event.currentTarget)}
           >
             {t("events.request.button")}
           </button>
-          <p className="psl-events__micro">{t("events.request.micro")}</p>
-          <p className="psl-events__region">{t("events.request.region")}</p>
-        </aside>
+        </div>
+        <BlurUpImage
+          className="psl-events__hero-photo"
+          src="/assets/images/events/poolside.jpg"
+          alt={t("events.hero.poolAlt")}
+          width={788}
+          height={1400}
+          eager
+          sizes="(max-width: 767px) 100vw, 46vw"
+        />
+      </section>
+
+      <section className="psl-events__planning" aria-labelledby="events-planning">
+        <h2 id="events-planning" className="psl-title">
+          {t("events.planning.title")}
+        </h2>
+        <dl className="psl-events__bento">
+          <div className="psl-events__plan-card">
+            <dt>
+              <span className="psl-events__plan-icon" aria-hidden="true">
+                <HouseIcon />
+              </span>
+              <span>{t("events.planning.space.title")}</span>
+            </dt>
+            <dd>{t("events.planning.space.body")}</dd>
+          </div>
+          <div className="psl-events__plan-card">
+            <dt>
+              <span className="psl-events__plan-icon" aria-hidden="true">
+                <QuoteIcon />
+              </span>
+              <span>{t("events.planning.quote.title")}</span>
+            </dt>
+            <dd>
+              {t("events.planning.quote.body")}
+              <Link to="/condiciones-retiro" className="psl-textlink psl-events__policy">
+                {t("events.planning.policy")}
+              </Link>
+            </dd>
+          </div>
+          <div className="psl-events__plan-card psl-events__plan-card--schedule">
+            <dt>
+              <span className="psl-events__plan-icon" aria-hidden="true">
+                <CalendarIcon />
+              </span>
+              <span>{t("events.planning.schedule.title")}</span>
+            </dt>
+            <dd>{t("events.planning.schedule.body")}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="psl-events__story" aria-label={t("events.organiser.kind")}>
+        <BlurUpImage
+          className="psl-events__portrait"
+          src="/testimonials/organiser.jpg"
+          alt={t("events.organiser.photoAlt")}
+          width={1028}
+          height={1216}
+          sizes="(max-width: 767px) 210px, 260px"
+        />
+        <div>
+          <blockquote className="psl-events__quote">
+            {t("events.organiser.quote")}
+          </blockquote>
+          <p className="psl-events__host-name">{t("events.organiser.name")}</p>
+          <p className="psl-events__host-meta">{t("events.organiser.role")}</p>
+          <div className="psl-events__socials">
+            {SOCIALS.map(({ href, labelKey, Icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t(labelKey)}
+                title={t(labelKey)}
+              >
+                <Icon />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="psl-events__enquire" aria-labelledby="events-enquiry-title">
+        <h2 id="events-enquiry-title" className="psl-title">
+          {t("events.request.title")}
+        </h2>
+        <p className="psl-copy">{t("events.request.body")}</p>
+        {formOpen ? null : (
+          <button
+            type="button"
+            className="psl-button"
+            aria-expanded={formOpen}
+            aria-controls={formId}
+            onClick={(event) => openForm(event.currentTarget)}
+          >
+            {t("events.request.button")}
+          </button>
+        )}
       </section>
 
       <section
@@ -396,42 +362,15 @@ export function EventsPage() {
               />
             </Field>
             <Field
-              id="events-gathering"
-              label={t("events.form.gathering")}
-              hint={t("events.form.optional")}
-            >
-              <select
-                id="events-gathering"
-                name="gathering"
-                value={values.gathering}
-                onChange={(event) => update("gathering", event.target.value)}
-              >
-                <option value="">{t("events.form.gatheringEmpty")}</option>
-                {GATHERINGS.map((id) => (
-                  <option key={id} value={id}>
-                    {t(`events.form.gatherings.${id}`)}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field
               id="events-plans"
               className="psl-events__field--wide"
               label={t("events.form.plans")}
-              error={errors.plans ? t(errors.plans) : undefined}
-              hintBelow={t("booking.practicalNote")}
             >
               <textarea
                 id="events-plans"
                 name="plans"
                 value={values.plans}
                 placeholder={t("events.form.plansPlaceholder")}
-                aria-invalid={errors.plans ? true : undefined}
-                aria-describedby={
-                  errors.plans
-                    ? "events-plans-error events-plans-hint"
-                    : "events-plans-hint"
-                }
                 onChange={(event) => update("plans", event.target.value)}
               />
             </Field>
@@ -443,10 +382,17 @@ export function EventsPage() {
             </button>
             <p>{t("events.form.deposit")}</p>
           </div>
-          <p className="psl-events__preview">{t("events.form.preview")}</p>
-          {notSent ? (
+          <p className="psl-events__preview">
+            {t("events.form.emailDraft", { email: site.email })}
+          </p>
+          <p className="psl-copy psl-copy--small">
+            <Link to="/privacidad" className="psl-textlink">
+              {t("booking.privacyLink")}
+            </Link>
+          </p>
+          {draftOpened ? (
             <p className="psl-events__preview" role="status">
-              {t("events.form.notSent")}
+              {t("events.form.emailOpened", { email: site.email })}
             </p>
           ) : null}
         </form>
@@ -455,34 +401,61 @@ export function EventsPage() {
   );
 }
 
-function StudioIcon() {
+function HouseIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 20V9.5A2.5 2.5 0 0 1 6.5 7h11A2.5 2.5 0 0 1 20 9.5V20" />
-      <path d="M4 20h16" />
-      <path d="M12 7v13" />
-      <path d="M4 13.5h16" />
+      <path d="M3 10.5 12 3l9 7.5M5 10v10h14V10M10 20v-6h4v6" />
+      <path d="M9 10h6" />
     </svg>
   );
 }
 
-function TouchIcon() {
+function QuoteIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M18 11V6a2 2 0 0 0-4 0" />
-      <path d="M14 10V4a2 2 0 0 0-4 0v2" />
-      <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
-      <path d="M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15" />
+      <path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM14 3.5V8h4" />
+      <path d="M13.5 11.5a3 3 0 1 0 0 5M9 13h3.5M9 15h3.5" />
     </svg>
   );
 }
 
-function PersonalIcon() {
+function CalendarIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.25" />
-      <circle cx="12" cy="10" r="2.15" />
-      <path d="M7.6 16.8c.75-2.05 2.35-3.15 4.4-3.15s3.65 1.1 4.4 3.15" />
+      <rect x="3.5" y="5.5" width="17" height="15" rx="2" />
+      <path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M8 15h3l2 2 3-4" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.25" cy="6.75" r=".9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M14.4 22v-9h3l.45-3.5H14.4V7.25c0-1 .28-1.7 1.74-1.7H18V2.42A25 25 0 0 0 15.29 2c-2.7 0-4.55 1.65-4.55 4.68V9.5H7.7V13h3.04v9z"
+      />
+    </svg>
+  );
+}
+
+function WebsiteIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <ellipse cx="12" cy="12" rx="4" ry="9" />
+      <path d="M3 12h18" />
     </svg>
   );
 }
@@ -490,32 +463,20 @@ function PersonalIcon() {
 function Field({
   id,
   label,
-  hint,
-  hintBelow,
   error,
   className,
   children,
 }: {
   id: string;
   label: string;
-  hint?: string;
-  hintBelow?: string;
   error?: string;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <div className={["psl-field", className].filter(Boolean).join(" ")}>
-      <label htmlFor={id}>
-        {label}
-        {hint ? <span className="psl-events__optional"> {hint}</span> : null}
-      </label>
+      <label htmlFor={id}>{label}</label>
       {children}
-      {hintBelow ? (
-        <p id={`${id}-hint`} className="psl-events__hint psl-copy">
-          {hintBelow}
-        </p>
-      ) : null}
       {error ? (
         <p id={`${id}-error`} className="psl-field__error">
           {error}

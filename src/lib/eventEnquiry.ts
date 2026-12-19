@@ -1,3 +1,10 @@
+/** Must stay aligned with `site.email`, the public enquiry inbox. */
+export const EVENT_ENQUIRY_INBOX = "hello@pluma.life";
+
+function enquiryMailto(subject: string, body: string): string {
+  return `mailto:${EVENT_ENQUIRY_INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export const EVENT_ENQUIRY_STATUS = "New enquiry" as const;
 
 export type EventEnquiryInput = {
@@ -28,19 +35,23 @@ export type EventEnquiryRecord = {
 
 export type EventEnquirySubmission = {
   delivered: false;
-  reason: "preview";
+  reason: "email-draft";
   record: EventEnquiryRecord;
+  mailto: string;
+  inbox: string;
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const ERROR_KEYS: Record<Exclude<EventEnquiryField, "gathering">, string> = {
+const ERROR_KEYS: Record<
+  Exclude<EventEnquiryField, "gathering" | "plans">,
+  string
+> = {
   name: "events.form.errors.name",
   email: "events.form.errors.email",
   location: "events.form.errors.location",
   when: "events.form.errors.when",
   guests: "events.form.errors.guests",
-  plans: "events.form.errors.plans",
 };
 
 export function validGuestCount(value: string): boolean {
@@ -57,7 +68,6 @@ export function eventEnquiryErrors(input: EventEnquiryInput): EventEnquiryErrors
   if (!input.location.trim()) errors.location = ERROR_KEYS.location;
   if (!input.when.trim()) errors.when = ERROR_KEYS.when;
   if (!validGuestCount(input.guests)) errors.guests = ERROR_KEYS.guests;
-  if (!input.plans.trim()) errors.plans = ERROR_KEYS.plans;
   return errors;
 }
 
@@ -78,17 +88,59 @@ export function toEventEnquiryRecord(
   };
 }
 
+export function eventEnquiryMailto(
+  record: EventEnquiryRecord,
+  language: "en" | "es",
+): string {
+  const subject =
+    language === "es"
+      ? `Consulta de retiro · ${record.location}`
+      : `Retreat enquiry · ${record.location}`;
+  const lines =
+    language === "es"
+      ? [
+          "Hola Stephen,",
+          "",
+          "Me gustaría pedir una propuesta para un retiro o una estancia en villa.",
+          "",
+          `Nombre: ${record.name}`,
+          `Correo: ${record.email}`,
+          `Lugar o localidad: ${record.location}`,
+          `Fechas: ${record.when}`,
+          `Personas: ${record.guests}`,
+          `Notas: ${record.plans || "—"}`,
+        ]
+      : [
+          "Hello Stephen,",
+          "",
+          "I would like to request a proposal for a retreat or villa stay.",
+          "",
+          `Name: ${record.name}`,
+          `Email: ${record.email}`,
+          `Venue or town: ${record.location}`,
+          `Dates: ${record.when}`,
+          `Guests: ${record.guests}`,
+          `Notes: ${record.plans || "—"}`,
+        ];
+
+  return enquiryMailto(subject, lines.join("\n"));
+}
+
 /**
- * Preview path only. Notion is not connected, so this never delivers a record.
- * The mapped record is the shape to send once a database id exists.
+ * Direct form delivery is not configured. The honest path is a labelled
+ * email draft to the public enquiry inbox. The visitor still sends it.
  */
 export function submitEventEnquiry(
   input: EventEnquiryInput,
+  language: "en" | "es" = "en",
   submittedAt: string = new Date().toISOString(),
 ): EventEnquirySubmission {
+  const record = toEventEnquiryRecord(input, submittedAt);
   return {
     delivered: false,
-    reason: "preview",
-    record: toEventEnquiryRecord(input, submittedAt),
+    reason: "email-draft",
+    record,
+    mailto: eventEnquiryMailto(record, language),
+    inbox: EVENT_ENQUIRY_INBOX,
   };
 }

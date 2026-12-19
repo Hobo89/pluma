@@ -40,6 +40,10 @@ export default function App() {
           path="condiciones-bonos"
           element={<LegalPage page="bonoTerms" />}
         />
+        <Route
+          path="condiciones-retiro"
+          element={<LegalPage page="retreatTerms" />}
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

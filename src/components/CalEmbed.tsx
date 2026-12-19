@@ -5,6 +5,7 @@ import { site } from "../config/site";
 import type { PricingDuration } from "../config/pricing";
 import { useLanguage } from "../context/LanguageContext";
 import { track } from "../lib/analytics";
+import { durationFromRange } from "../lib/bookingDuration";
 import { mailto } from "../lib/contact";
 
 /** How long to wait for the embed to report ready before offering a way out. */
@@ -80,7 +81,7 @@ export function CalEmbed({
         track({
           name: "booking_widget_loaded",
           language,
-          ...(duration ? { duration } : {}),
+          ...(duration ? { entryDuration: duration } : {}),
         });
       }
     };
@@ -92,15 +93,38 @@ export function CalEmbed({
       track({ name: "booking_widget_failed", reason: "embed_error" });
     };
 
-    const handleBooked = () => {
+    const handleBooked = (event: unknown) => {
       if (cancelled) return;
+      const data =
+        event &&
+        typeof event === "object" &&
+        "detail" in event &&
+        event.detail &&
+        typeof event.detail === "object" &&
+        "data" in event.detail &&
+        event.detail.data &&
+        typeof event.detail.data === "object"
+          ? (event.detail.data as {
+              startTime?: unknown;
+              endTime?: unknown;
+              duration?: unknown;
+            })
+          : undefined;
+      const confirmed =
+        durationFromRange(
+          typeof data?.startTime === "string" ? data.startTime : undefined,
+          typeof data?.endTime === "string" ? data.endTime : undefined,
+        ) ??
+        (data?.duration === 60 || data?.duration === 90 || data?.duration === 120
+          ? data.duration
+          : undefined);
       setBookedEmbed((current) => {
         if (current === embedKey) return current;
         onBookedRef.current?.();
         track({
           name: "booking_confirmed",
           language,
-          ...(duration ? { duration } : {}),
+          ...(confirmed ? { duration: confirmed } : {}),
         });
         return embedKey;
       });
@@ -131,6 +155,7 @@ export function CalEmbed({
       api?.("off", { action: "bookingSuccessfulV2", callback: handleBooked });
     };
     // Re-bind only when the embed instance itself remounts (link / locale / retry).
+    // Duration is an entry preference; later in-iframe changes must not remount.
   }, [embedKey, calLink, duration, language, theme, brandColor]);
 
   useEffect(() => {
@@ -148,7 +173,7 @@ export function CalEmbed({
           className="psl-button"
           href={mailto(t("booking.enquirySubject"), t("booking.enquiryBody"))}
         >
-          {t("booking.emailFallback")}
+          {t("booking.emailFallback", { email: site.email })}
         </a>
       </div>
     );
@@ -167,7 +192,8 @@ export function CalEmbed({
           <p className="psl-embed-fallback__title">
             {t("booking.timeoutTitle")}
           </p>
-          <p className="psl-copy">{t("booking.timeoutBody")}</p>
+          <p className="psl-copy">{t("booking.timeoutBody", { email: site.email })}</p>
+          <p className="psl-copy psl-copy--small">{t("booking.calendarLanguage")}</p>
           <div className="psl-actions">
             <a
               className="psl-button"
@@ -184,7 +210,7 @@ export function CalEmbed({
                 t("booking.enquiryBody"),
               )}
             >
-              {t("booking.emailFallback")}
+              {t("booking.emailFallback", { email: site.email })}
             </a>
             <button
               type="button"
