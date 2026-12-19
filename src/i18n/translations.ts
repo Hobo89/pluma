@@ -241,6 +241,17 @@ export const translations = {
     },
     booking: {
       title: "book your massage",
+      manage: {
+        title: "Your appointment", privateLink: "Private booking link",
+        loading: "Loading your appointment…", unavailable: "I could not load your appointment. Check your link or try again.",
+        move: "change time", cancel: "cancel appointment", moveTitle: "Choose a new time", cancelTitle: "Cancel your appointment",
+        cancelQuestion: "Are you sure you want to cancel this appointment? Your current time will be released.",
+        keep: "keep appointment", back: "back", confirmMove: "confirm change", confirmCancel: "confirm cancellation",
+        working: "checking…", checking: "I’m checking your appointment with the calendar. Check again before making another change.",
+        check: "check status", moved: "Your appointment has been rescheduled.", cancelled: "Your appointment has been cancelled.", past: "This appointment is closed.",
+        refresh: "Your appointment has changed. Check the latest details before trying again.", slotUnavailable: "That time is no longer available. Choose another one.",
+        staff: "Please contact me if you need help changing this booking.", lateBono: "Bono changes within 24 hours need to be arranged directly with me."
+      },
       native: {
         chooseStep: "1 of 3 · appointment",
         detailsStep: "2 of 3 · your details",
@@ -282,6 +293,8 @@ export const translations = {
         startAgain: "start again",
         confirmedTitle: "Your massage is booked",
         manageEmail: "Use the links in your confirmation email to reschedule or cancel.",
+        manageEmailPluma: "You will also receive a personal booking link in an email from stephen@pluma.life.",
+        manageLink: "manage your appointment",
         anotherBooking: "book another massage",
         contact: "Email Stephen",
       },
@@ -1174,6 +1187,17 @@ export const translations = {
     },
     booking: {
       title: "reserva tu masaje",
+      manage: {
+        title: "Tu cita", privateLink: "Enlace privado de reserva",
+        loading: "Cargando tu cita…", unavailable: "No he podido cargar tu cita. Comprueba el enlace o inténtalo de nuevo.",
+        move: "cambiar hora", cancel: "cancelar cita", moveTitle: "Elige otra hora", cancelTitle: "Cancela tu cita",
+        cancelQuestion: "¿Seguro que quieres cancelar esta cita? Tu hora quedará libre.",
+        keep: "mantener cita", back: "volver", confirmMove: "confirmar cambio", confirmCancel: "confirmar cancelación",
+        working: "comprobando…", checking: "Estoy comprobando tu cita con el calendario. Revisa su estado antes de realizar otro cambio.",
+        check: "comprobar estado", moved: "Hemos cambiado la hora de tu cita.", cancelled: "Tu cita ha sido cancelada.", past: "Esta cita está cerrada.",
+        refresh: "Tu cita ha cambiado. Revisa los datos antes de volver a intentarlo.", slotUnavailable: "Esa hora ya no está disponible. Elige otra.",
+        staff: "Escríbeme si necesitas ayuda para cambiar esta reserva.", lateBono: "Los cambios de bono con menos de 24 horas deben acordarse directamente conmigo."
+      },
       native: {
         chooseStep: "1 de 3 · cita",
         detailsStep: "2 de 3 · tus datos",
@@ -1215,6 +1239,8 @@ export const translations = {
         startAgain: "empezar de nuevo",
         confirmedTitle: "Tu masaje está reservado",
         manageEmail: "Usa los enlaces del correo de confirmación para cambiar o cancelar tu cita.",
+        manageEmailPluma: "También recibirás un enlace personal de reserva en un correo de stephen@pluma.life.",
+        manageLink: "gestiona tu cita",
         anotherBooking: "reservar otro masaje",
         contact: "Escribir a Stephen",
       },

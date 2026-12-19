@@ -2,15 +2,15 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { rateFor, sessionRates, type PricingDuration } from "../config/pricing";
 import { useLanguage } from "../context/LanguageContext";
 import { track } from "../lib/analytics";
-import { bookingLocales, bookingTimezone, groupBookingSlots, madridDay, monthGrid, shiftMonth } from "../lib/bookingCalendar";
+import { bookingLocales, bookingTimezone, groupBookingSlots, madridDay, shiftMonth } from "../lib/bookingCalendar";
 import { mailto } from "../lib/contact";
 import { formatPrice } from "../lib/money";
-import { checkPublicBooking, clearPendingBooking, fetchBookingSlots, readPendingBooking, rememberPendingBooking, submitPublicBooking, type BookingReceipt, type BookingSubmission, type PendingBooking } from "../lib/nativeBookingApi";
+import { checkPublicBooking, clearPendingBooking, fetchBookingSlots, getManagementLink, readPendingBooking, rememberPendingBooking, submitPublicBooking, type BookingReceipt, type BookingSubmission, type PendingBooking } from "../lib/nativeBookingApi";
+import { BookingCalendarPicker, type BookingAvailability } from "./BookingCalendarPicker";
 import "./NativeBooking.css";
 
 type Details = { name: string; email: string; phone: string; notes: string; useBono: boolean };
 type Phase = "choose" | "details" | "checking" | "confirmed";
-type Availability = { state: "loading" | "success" | "error"; times: string[] };
 const initialDetails: Details = { name: "", email: "", phone: "", notes: "", useBono: false };
 const inputErrors = new Set(["name", "email", "phone", "notes", "duration", "language", "start", "request"]);
 
@@ -27,12 +27,13 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
   const [selectedTime, setSelectedTime] = useState<string | undefined>(pending?.start);
   const [clock, setClock] = useState<"12" | "24">();
   const [phase, setPhase] = useState<Phase>(pending ? "checking" : "choose");
-  const [availability, setAvailability] = useState<Availability>({ state: "loading", times: [] });
+  const [availability, setAvailability] = useState<BookingAvailability>({ state: "loading", times: [] });
   const [reload, setReload] = useState(0);
   const [details, setDetails] = useState(initialDetails);
   const [issue, setIssue] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [receipt, setReceipt] = useState<BookingReceipt>();
+  const [management, setManagement] = useState<{url?:string;mailEnabled?:boolean}>({});
   const pendingRef = useRef<BookingSubmission | null>(null);
   const sendingRef = useRef(false);
   const trackedReady = useRef(false);
@@ -72,6 +73,20 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
     stepHeading.current?.focus();
   }, [phase]);
 
+  useEffect(() => {
+    if (!receipt || phase !== "confirmed") return;
+    let cancelled=false;
+    let timer:number|undefined;
+    let attempts=0;
+    const check=async()=>{
+      if(cancelled)return;
+      try{const data=await getManagementLink(receipt.id);if(cancelled)return;setManagement(data);if(data.url)return;}catch{/* The confirmation remains valid while the management link is prepared. */}
+      if(!cancelled&&++attempts<4)timer=window.setTimeout(()=>void check(),2500);
+    };
+    void check();
+    return()=>{cancelled=true;window.clearTimeout(timer);};
+  },[receipt,phase]);
+
   function changeDuration(value: PricingDuration) {
     if (value === duration) return;
     setDuration(value);
@@ -106,6 +121,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
     clearPendingBooking();
     setPending(undefined);
     setReceipt(undefined);
+    setManagement({});
     setDetails(initialDetails);
     setSelectedTime(undefined);
     setSelectedDay(undefined);
@@ -166,8 +182,6 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
   const emailLink = mailto(t("booking.enquirySubject"), t("booking.enquiryBody"));
   const durationSummary = `${duration} ${copy("minutes")} · ${price}`;
   const summaryTime = selectedTime ? `${formatDay(madridDay(selectedTime))} · ${formatTime(selectedTime)}` : "";
-  const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${month}-01T12:00:00Z`));
-  const weekdays = Array.from({ length: 7 }, (_, index) => new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 5 + index))));
 
   return (
     <section className="pluma-native-booking" aria-label={t("booking.title")}>
@@ -190,44 +204,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
             ))}
           </div>
           {issue && <p className="pnb-error" role="alert">{copy(issue)}</p>}
-          <div className="pnb-calendar-layout">
-            <div className="pnb-calendar">
-              <div className="pnb-month">
-                <h3 aria-live="polite">{monthLabel}</h3>
-                <div className="pnb-month-nav">
-                  <button type="button" aria-label={copy("previousMonth")} disabled={month <= currentMonth} onClick={() => changeMonth(-1)}>‹</button>
-                  <button type="button" aria-label={copy("nextMonth")} disabled={month >= lastMonth} onClick={() => changeMonth(1)}>›</button>
-                </div>
-              </div>
-              <div className="pnb-grid" aria-label={copy("calendar")} aria-busy={availability.state === "loading"}>
-                {weekdays.map((weekday, index) => <span className="pnb-weekday" key={index}>{weekday}</span>)}
-                {monthGrid(month).map((date, index) => date ? (
-                  <button type="button" key={date} aria-label={formatDay(date)} aria-pressed={date === day} disabled={availability.state !== "success" || !groups.has(date)}
-                    onClick={() => { setSelectedDay(date); setSelectedTime(undefined); }}>
-                    {Number(date.slice(-2))}
-                  </button>
-                ) : <span key={`empty-${index}`} />)}
-              </div>
-            </div>
-            <div className="pnb-availability" aria-live="polite">
-              <div className="pnb-time-title">
-                <h3>{day && availability.state === "success" ? formatDay(day) : copy("times")}</h3>
-                <div className="pnb-clock" role="group" aria-label={copy("timeFormat")}>
-                  <button type="button" aria-pressed={hour12} onClick={() => setClock("12")}>12h</button>
-                  <button type="button" aria-pressed={!hour12} onClick={() => setClock("24")}>24h</button>
-                </div>
-              </div>
-              <p className="pnb-note">{t("booking.timezone")}</p>
-              {availability.state === "loading" && <p className="pnb-status" role="status">{t("booking.loading")}</p>}
-              {availability.state === "error" && <div className="pnb-status"><p>{copy("calendarError")}</p><button className="pnb-secondary" type="button" onClick={() => setReload((value) => value + 1)}>{t("booking.retry")}</button><a href={emailLink} className="psl-textlink">{copy("contact")}</a></div>}
-              {availability.state === "success" && times.length === 0 && <p className="pnb-status">{copy("noTimes")}</p>}
-              {availability.state === "success" && times.length > 0 && (
-                <div className="pnb-times" role="group" aria-label={copy("times")}>
-                  {times.map((time) => <button key={time} type="button" aria-pressed={selectedTime === time} onClick={() => { setSelectedTime(time); setIssue(undefined); }}>{formatTime(time)}</button>)}
-                </div>
-              )}
-            </div>
-          </div>
+          <BookingCalendarPicker month={month} currentMonth={currentMonth} lastMonth={lastMonth} availability={availability} groups={groups} day={day} times={times} selectedTime={selectedTime} hour12={hour12} changeMonth={changeMonth} selectDay={(date)=>{setSelectedDay(date);setSelectedTime(undefined);}} selectTime={(time)=>{setSelectedTime(time);setIssue(undefined);}} changeClock={setClock} retry={()=>setReload(value=>value+1)} />
           <div className="pnb-bottom"><p className="pnb-note">{durationSummary}<br />{t("booking.payAtStudio")}</p><button type="button" className="psl-button pnb-primary" disabled={!selectedTime || !times.includes(selectedTime) || availability.state !== "success"} onClick={() => { setIssue(undefined); setPhase("details"); }}>{copy("continue")}</button></div>
         </>
       )}
@@ -263,7 +240,8 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{copy("confirmedTitle")}</h2>
           <div className="pnb-summary"><strong>{receipt.duration} {copy("minutes")} · {formatPrice(rateFor(receipt.duration).cents, language)}</strong><span>{formatDay(madridDay(receipt.start))} · {formatTime(receipt.start)}</span><span>{receipt.useBono ? copy("bonoPayment") : t("booking.payAtStudio")}</span></div>
           <p>{t("booking.confirmation")}</p>
-          <p className="pnb-note">{copy("manageEmail")}</p>
+          <p className="pnb-note">{copy(management.mailEnabled?"manageEmailPluma":"manageEmail")}</p>
+          {management.url&&<a href={management.url} className="psl-button pnb-primary pnb-manage-link">{copy("manageLink")}</a>}
           <button type="button" className="pnb-secondary" onClick={bookAgain}>{copy("anotherBooking")}</button>
         </div>
       )}

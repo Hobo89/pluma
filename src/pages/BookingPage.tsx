@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   BookingAftercare,
   BookingIntro,
@@ -6,6 +6,7 @@ import {
 } from "../components/BookingSupport";
 import { useBookingModal } from "../components/BookingModal";
 import { BookingWidget } from "../components/BookingWidget";
+import { ManageAppointment } from "../components/ManageAppointment";
 import { PageContainer } from "../components/PageContainer";
 import { PageMeta } from "../components/PageMeta";
 import { parseDuration, sessionRates } from "../config/pricing";
@@ -15,6 +16,10 @@ export function BookingPage() {
   const { t } = useLanguage();
   const { isOpen } = useBookingModal();
   const [searchParams] = useSearchParams();
+  const { hash } = useLocation();
+  if (hash.startsWith("#manage=")) {
+    return <PageContainer wide><PageMeta page="book" /><ManageAppointment key={hash} token={hash.slice(8)} /></PageContainer>;
+  }
 
   // Deep links preselect a duration in the shared booking widget.
   const entryDuration = parseDuration(searchParams.get("duration")) ?? undefined;

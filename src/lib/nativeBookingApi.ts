@@ -21,7 +21,7 @@ export type BookingResult =
   | { state: "checking" | "slot_unavailable" | "not_found" }
   | { error: string };
 
-async function call(action: "slots" | "book" | "status", body: object, signal?: AbortSignal): Promise<unknown> {
+async function call(action: "slots" | "book" | "status" | "manage" | "manage-slots" | "manage-move" | "manage-cancel" | "manage-link", body: object, signal?: AbortSignal): Promise<unknown> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 30000);
   const abort = () => controller.abort();
@@ -92,4 +92,44 @@ export function rememberPendingBooking(input: BookingSubmission): PendingBooking
 
 export function clearPendingBooking(): void {
   try { sessionStorage.removeItem(pendingKey); } catch { /* Storage is optional. */ }
+}
+
+export type AppointmentView = {
+  state: "scheduled" | "cancelled" | "completed" | "no_show" | "checking";
+  operation?: "move" | "cancel";
+  duration: PricingDuration;
+  start: string;
+  revision: number;
+  payment: string;
+  language: "en" | "es" | "both";
+  canMove: boolean;
+  canCancel: boolean;
+  lateBono: boolean;
+};
+
+export async function getAppointment(token: string): Promise<AppointmentView> {
+  const data = await call("manage", { token });
+  if (!data || typeof data !== "object" || !("state" in data) || !("start" in data) || !("revision" in data) || !("duration" in data) || ![60,90,120].includes(Number(data.duration))) throw new Error("appointment");
+  return data as AppointmentView;
+}
+
+export async function getAppointmentSlots(token: string, month: string, signal: AbortSignal): Promise<string[]> {
+  const data = await call("manage-slots", { token, month }, signal);
+  if (!data || typeof data !== "object" || !("times" in data) || !Array.isArray(data.times)) throw new Error("unavailable");
+  return data.times.filter((v): v is string => typeof v === "string" && Number.isFinite(Date.parse(v)));
+}
+
+export async function changeAppointment(token: string, action: "move" | "cancel", revision: number, start?: string): Promise<string> {
+  const data = await call(action === "move" ? "manage-move" : "manage-cancel", { token, revision, start, confirm: true });
+  if (data && typeof data === "object" && "state" in data && typeof data.state === "string") return data.state;
+  if (data && typeof data === "object" && "error" in data && typeof data.error === "string") return data.error;
+  return "checking";
+}
+
+export async function getManagementLink(id: string): Promise<{url?: string;mailEnabled?:boolean}> {
+  const data = await call("manage-link", { id });
+  if (!data || typeof data !== "object") return {};
+  const mailEnabled="mailEnabled" in data&&data.mailEnabled===true;
+  const url="url" in data&&typeof data.url==="string"&&/^https:\/\/pluma\.life\/book\/#manage=[a-f0-9.-]+$/.test(data.url)?data.url:undefined;
+  return {url,mailEnabled};
 }

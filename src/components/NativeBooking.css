@@ -84,3 +84,6 @@
   .pnb-duration button { padding: .55rem .35rem; }
   .pnb-time-title { gap: .3rem; }
 }
+.pnb-management-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.pnb-management-actions .pnb-primary { max-width: none; }
+.pnb-manage-link { margin-top: .35rem; }
