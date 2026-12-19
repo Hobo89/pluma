@@ -71,6 +71,13 @@
   border: 1px solid var(--psl-action-secondary-border);
   text-transform: lowercase;
 }
+.psl-button--inverse {
+  background: var(--psl-action-inverse);
+  background-origin: border-box;
+  background-clip: border-box;
+  color: var(--psl-action-on-accent);
+  border: 1px solid var(--psl-action-inverse);
+}
 .psl-button:disabled,
 .psl-button[aria-disabled="true"] {
   opacity: .5;
@@ -81,7 +88,7 @@
   outline-offset: 3px;
   box-shadow: none;
 }
-.psl-button:not(.psl-button--ghost):not(:disabled):not([aria-disabled="true"]):active {
+.psl-button:not(.psl-button--ghost):not(.psl-button--inverse):not(:disabled):not([aria-disabled="true"]):active {
   background: var(--psl-action-paint-active);
   background-origin: border-box;
   background-clip: padding-box, border-box, border-box;
@@ -89,14 +96,30 @@
 .psl-button--ghost:not(:disabled):not([aria-disabled="true"]):active {
   background: var(--psl-action-secondary-active);
 }
+.psl-button--inverse:not(:disabled):not([aria-disabled="true"]):active {
+  background: transparent;
+  color: var(--psl-action-inverse);
+}
 @media (hover: hover) {
-  .psl-button:not(.psl-button--ghost):not(:disabled):not([aria-disabled="true"]):hover {
+  .psl-button:not(.psl-button--ghost):not(.psl-button--inverse):not(:disabled):not([aria-disabled="true"]):hover {
     background: var(--psl-action-paint-hover);
     background-origin: border-box;
     background-clip: padding-box, border-box, border-box;
+    border-color: var(--psl-action-text);
+    box-shadow: inset 0 0 0 999px var(--psl-action-wash);
+    opacity: 0.95;
   }
   .psl-button--ghost:not(:disabled):not([aria-disabled="true"]):hover {
     background: var(--psl-action-secondary-hover);
+  }
+  .psl-button--inverse:not(:disabled):not([aria-disabled="true"]):hover,
+  .psl-ribbon .psl-button:not(.psl-button--ghost):not(:disabled):not([aria-disabled="true"]):hover,
+  .psl-cta--accent .psl-button:not(.psl-button--ghost):not(:disabled):not([aria-disabled="true"]):hover {
+    background: transparent;
+    color: var(--psl-action-inverse);
+    border-color: var(--psl-action-inverse);
+    box-shadow: none;
+    opacity: 0.95;
   }
 }
 .psl-hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(560px, 44vw, 820px); background: var(--psl-forest); color: var(--psl-white); }
@@ -152,6 +175,14 @@
 .psl-collage > * { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; border-radius: var(--psl-radius-media); }
 .psl-collage > :nth-child(2) { aspect-ratio: .95; }
 .psl-ribbon { overflow: hidden; padding-block: var(--psl-space-3); background: var(--psl-lime); color: var(--psl-heading); font-size: var(--psl-type-label); text-transform: uppercase; }
+.psl-ribbon .psl-button:not(.psl-button--ghost),
+.psl-cta--accent .psl-button:not(.psl-button--ghost) {
+  background: var(--psl-action-inverse);
+  background-origin: border-box;
+  background-clip: border-box;
+  color: var(--psl-action-on-accent);
+  border: 1px solid var(--psl-action-inverse);
+}
 .psl-ribbon__track { display: flex; gap: var(--psl-space-6); width: max-content; }
 .psl-testimonials { display: grid; grid-template-columns: 1fr 1fr 2.4fr; gap: var(--psl-space-3); }
 .psl-testimonial { min-width: 0; }

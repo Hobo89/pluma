@@ -125,7 +125,7 @@ html[data-ph-hero-phase="intro"] .ph-nav {
     padding:5px 6px;
     border-radius:15px;
     border:1px solid rgba(255,255,255,.55);
-    color:#595650;
+    color:#2b2823;
     text-decoration:none;
     touch-action:manipulation;
     box-shadow: 0 4px 16px rgba(43, 40, 35, 0.1);
@@ -150,7 +150,7 @@ html[data-ph-hero-phase="intro"] .ph-nav {
     width:100%;
     height:auto;
     /* Warm wordmark → nav ink so the mark reads on frosted glass. */
-    filter:brightness(0) opacity(0.72);
+    filter:brightness(0) opacity(0.92);
   }
   .ph-home__feather{
     grid-column:1 / -1;
@@ -158,7 +158,7 @@ html[data-ph-hero-phase="intro"] .ph-nav {
     width:100%;
     height:auto;
     margin-top:-1px;
-    filter:brightness(0) opacity(0.72);
+    filter:brightness(0) opacity(0.92);
   }
 }
 
@@ -212,7 +212,7 @@ html[data-ph-hero-phase="intro"] .ph-nav {
 /* Portaled bottom nav (body-level) — same chrome as the packaged hero bar. */
 .ph-nav--site {
   --ph-nav-height: 76px;
-  color: #595650;
+  color: #2b2823;
   font-family: var(--psl-font-body, "Instrument Sans", Arial, Helvetica, sans-serif);
   z-index: var(--psl-z-nav, 100000);
 }
@@ -238,6 +238,42 @@ html[data-ph-hero-phase="intro"] .ph-nav {
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
+  background: var(--psl-action-paint);
+  background-origin: border-box;
+  background-clip: padding-box, border-box, border-box;
+  color: var(--psl-action-text) !important;
+}
+.ph-nav--site .ph-book:hover {
+  background: var(--psl-action-paint-hover);
+  background-origin: border-box;
+  background-clip: padding-box, border-box, border-box;
+  border-color: var(--psl-action-text);
+  box-shadow: inset 0 0 0 999px var(--psl-action-wash);
+  opacity: 0.95;
+}
+.ph-nav--site .ph-book:active {
+  background: var(--psl-action-paint-active);
+  background-origin: border-box;
+  background-clip: padding-box, border-box, border-box;
+}
+.ph-nav--site .ph-languages {
+  border-color: #8a8176;
+}
+.ph-nav--site .ph-languages button {
+  color: #2b2823;
+}
+.ph-nav--site .ph-languages button + button {
+  border-left-color: #8a8176;
+}
+.ph-nav--site .ph-languages button[aria-pressed="true"] {
+  background: #eae2d6;
+  font-weight: 600;
+}
+.ph-nav--site .ph-nav-logo img {
+  filter: none;
+}
+.ph-nav--site .ph-drawer-logo img {
+  filter: brightness(0) opacity(0.92);
 }
 body:has(dialog.psl-booking-dialog[open]) .ph-nav--site,
 body:has(dialog.psl-booking-dialog[open]) .ph-home {
@@ -274,18 +310,11 @@ body:has(dialog.psl-booking-dialog[open]) .ph-home {
 }
 .ph-nav--site .ph-desktop-links a[aria-current="page"],
 .ph-nav--site .ph-drawer nav a[aria-current="page"] {
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(
-    90deg,
-    var(--psl-action) 0%,
-    var(--psl-brand-warm) 38%,
-    var(--psl-brand-gold) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: #9a3412;
+  -webkit-text-fill-color: #9a3412;
+  background-image: none;
 }
 @media (max-width: 699px) {
   .ph-nav--site {
@@ -340,6 +369,11 @@ body:has(dialog.psl-booking-dialog[open]) .ph-home {
 @media (min-width: 700px) and (max-width: 899px) {
   .ph-nav--site .ph-drawer {
     display: block;
+  }
+  /* Links move into the drawer here, so keep the logo left and pin the
+     remaining controls to the right instead of packing them beside the mark. */
+  .ph-nav--site .ph-languages {
+    margin-left: auto;
   }
 }
 @media (min-width: 700px) and (max-width: 880px) {

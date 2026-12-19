@@ -6,18 +6,21 @@
   --psl-heading: #2b2823;
   --psl-ink: #2b2823;
   --psl-forest: #2b2823;
-  --psl-lime: #ff6f0c;
-  --psl-lime-hover: #f39f28;
+  --psl-lime: #ff5e1f;
+  --psl-lime-hover: #ff7038;
   --psl-text: #2b2823;
   --psl-muted: #595650;
   --psl-line: #d8cec0;
   --psl-white: #fbfaf5;
   --psl-error: #a32a24;
   /* Primary / secondary text actions. */
-  --psl-action: #e55800;
-  --psl-action-hover: #d14f00;
-  --psl-action-active: #b84400;
-  --psl-action-text: #ffffff;
+  --psl-action: #ff5e1f;
+  --psl-action-hover: #ff7038;
+  --psl-action-active: #d63c01;
+  --psl-action-text: #fffbf5;
+  --psl-action-on-accent: #1f1f1f;
+  --psl-action-inverse: #fffbf5;
+  --psl-action-wash: rgb(42 41 39 / 0.26);
   --psl-action-secondary-border: #b8afa3;
   --psl-action-secondary-hover: #f4efe7;
   --psl-action-secondary-active: #eae2d6;
@@ -29,8 +32,8 @@
   );
   --psl-action-stroke-rim: linear-gradient(
     to bottom,
-    #ffe875 -35%,
-    #c24b00 135%
+    #ff7038 -35%,
+    #d63c01 135%
   );
   --psl-action-paint: linear-gradient(var(--psl-action), var(--psl-action))
       padding-box,
@@ -50,8 +53,8 @@
       padding-box,
     var(--psl-action-stroke-pink) border-box,
     var(--psl-action-stroke-rim) border-box;
-  --psl-brand-warm: #ff6f0c;
-  --psl-brand-gold: #f39f28;
+  --psl-brand-warm: #ff5e1f;
+  --psl-brand-gold: #ff7038;
   --psl-brand-gradient: linear-gradient(
     110deg,
     var(--psl-brand-warm),

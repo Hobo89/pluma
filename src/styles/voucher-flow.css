@@ -172,7 +172,7 @@
   transition: background-color var(--v-fast) var(--v-ease), border-color var(--v-fast) var(--v-ease);
 }
 .vflow-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.vflow-opt:has(:checked) { background: #fff0df; border-color: #b84400; font-weight: 600; }
+.vflow-opt:has(:checked) { background: #fff0df; border-color: var(--psl-action-active); font-weight: 600; }
 .vflow-opt:has(:checked)::before { content: "✓ "; }
 .vflow-opt:has(:focus-visible) { outline: 2px solid #a84200; outline-offset: 3px; }
 .vflow-total {
@@ -203,7 +203,7 @@
   background: var(--psl-action-paint);
   background-origin: border-box;
   background-clip: padding-box, border-box, border-box;
-  color: #fff;
+  color: var(--psl-action-text);
   font-family: var(--psl-font-body), "Instrument Sans", sans-serif;
   font-size: 16px;
   font-weight: 500;
@@ -314,6 +314,9 @@
     background: var(--psl-action-paint-hover);
     background-origin: border-box;
     background-clip: padding-box, border-box, border-box;
+    border-color: var(--psl-action-text);
+    box-shadow: inset 0 0 0 999px var(--psl-action-wash);
+    opacity: 0.95;
   }
   .vflow-opt:hover { border-color: #ab4300; }
   .vflow-edit:hover,
