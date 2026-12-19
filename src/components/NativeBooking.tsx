@@ -239,7 +239,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
           <div className="pnb-check" aria-hidden="true">✓</div>
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{copy("confirmedTitle")}</h2>
           <div className="pnb-summary"><strong>{receipt.duration} {copy("minutes")} · {formatPrice(rateFor(receipt.duration).cents, language)}</strong><span>{formatDay(madridDay(receipt.start))} · {formatTime(receipt.start)}</span><span>{receipt.useBono ? copy("bonoPayment") : t("booking.payAtStudio")}</span></div>
-          <p>{t("booking.confirmation")}</p>
+          <p>{t(management.mailEnabled ? "booking.calendarInvitation" : "booking.confirmation")}</p>
           <p className="pnb-note">{copy(management.mailEnabled?"manageEmailPluma":"manageEmail")}</p>
           {management.url&&<a href={management.url} className="psl-button pnb-primary pnb-manage-link">{copy("manageLink")}</a>}
           <button type="button" className="pnb-secondary" onClick={bookAgain}>{copy("anotherBooking")}</button>

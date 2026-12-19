@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { sessionRates } from "../config/pricing";
+import { nativeBookingEnabled } from "../config/nativeBooking";
 import { studioMapEmbedUrl } from "../config/site";
 import { useLanguage } from "../context/LanguageContext";
 import { formatPrice } from "../lib/money";
@@ -43,7 +44,7 @@ export function BookingAftercare() {
   return (
     <div className="psl-booking-aftercare">
       <p className="psl-copy psl-copy--small psl-booking-dialog__note">
-        {t("booking.confirmation")}
+        {t(nativeBookingEnabled ? "booking.nativeConfirmation" : "booking.confirmation")}
       </p>
       <details className="psl-booking-dialog__info">
         <summary className="psl-textlink">{t("booking.phoneDisclosure")}</summary>

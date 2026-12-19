@@ -39,6 +39,10 @@ describe("booking wrapper copy", () => {
     assert.equal(translate("es", "booking.access"), "Tercer piso, solo escaleras.");
     assert.match(translate("en", "booking.confirmation"), /hello@cal\.com/);
     assert.match(translate("es", "booking.confirmation"), /hello@cal\.com/);
+    for (const language of ["en", "es"] as const) {
+      assert.match(translate(language, "booking.nativeConfirmation"), /stephen@pluma\.life/);
+      assert.match(translate(language, "booking.calendarInvitation"), /hello@cal\.com/);
+    }
     assert.match(translate("en", "booking.timeoutBody"), /\{email\}/);
     assert.equal(translate("en", "booking.emailFallback"), "Email {email}");
     assert.doesNotMatch(translate("en", "booking.intro"), /five-minute/);

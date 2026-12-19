@@ -319,6 +319,10 @@ export const translations = {
         "Your confirmation and exact address will arrive from hello@cal.com. Check spam if needed.",
       dialogConfirmation:
         "Your confirmation and exact address will arrive from hello@cal.com. Check spam if needed.",
+      nativeConfirmation:
+        "Look for your booking email from stephen@pluma.life. A separate calendar invitation from hello@cal.com includes the exact studio address. Check spam if needed.",
+      calendarInvitation:
+        "Your calendar invitation from hello@cal.com includes the exact studio address. Check spam if needed.",
       bookingInfo: "booking information",
       phoneDisclosure: "Why I ask for your number",
       phonePurpose:
@@ -1266,6 +1270,10 @@ export const translations = {
         "Recibirás la confirmación y la dirección exacta desde hello@cal.com. Revisa el correo no deseado si hace falta.",
       dialogConfirmation:
         "Recibirás la confirmación y la dirección exacta desde hello@cal.com. Revisa el correo no deseado si hace falta.",
+      nativeConfirmation:
+        "Recibirás un correo de reserva de stephen@pluma.life. La invitación de calendario de hello@cal.com incluye la dirección exacta del estudio. Revisa el correo no deseado si hace falta.",
+      calendarInvitation:
+        "La invitación de calendario de hello@cal.com incluye la dirección exacta del estudio. Revisa el correo no deseado si hace falta.",
       bookingInfo: "información de la reserva",
       phoneDisclosure: "Por qué te pido el teléfono",
       phonePurpose:
