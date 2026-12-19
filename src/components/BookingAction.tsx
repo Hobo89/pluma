@@ -4,6 +4,7 @@ import {
   calConfigured,
   calTargetFor,
 } from "../config/cal";
+import { nativeBookingEnabled } from "../config/nativeBooking";
 import type { PricingDuration } from "../config/pricing";
 import { useLanguage } from "../context/LanguageContext";
 import { track, type AnalyticsEvent } from "../lib/analytics";
@@ -25,7 +26,7 @@ type BookingActionProps = {
 
 /**
  * Single booking entry point: opens the app-owned accessible dialog with an
- * inline Cal embed, or routes to /book when Cal is not configured.
+ * shared booking widget, or routes to /book when booking is unavailable.
  */
 export function BookingAction({
   label,
@@ -42,7 +43,7 @@ export function BookingAction({
   const labelledByChildren = Boolean(children);
   const actionClassName = `${className} psl-booking-cta`.trim();
 
-  if (!calConfigured || !target) {
+  if (!nativeBookingEnabled && (!calConfigured || !target)) {
     return (
       <Link
         to={duration ? `/book?duration=${duration}` : "/book"}

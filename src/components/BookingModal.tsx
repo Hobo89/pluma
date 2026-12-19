@@ -13,7 +13,7 @@ import type { PricingDuration } from "../config/pricing";
 import { useLanguage } from "../context/LanguageContext";
 import { registerBookingOpener } from "../lib/openCalBookingModal";
 import { BookingAftercare, BookingIntro, BookingPriceNote } from "./BookingSupport";
-import { CalEmbed } from "./CalEmbed";
+import { BookingWidget } from "./BookingWidget";
 
 type BookingRequest = {
   duration?: PricingDuration;
@@ -139,7 +139,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
                 <BookingPriceNote />
               </div>
               <div className="psl-booking-dialog__embed">
-                <CalEmbed
+                <BookingWidget
                   duration={request?.duration}
                   onBooked={() => setBooked(true)}
                 />

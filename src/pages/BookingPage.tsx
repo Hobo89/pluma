@@ -5,7 +5,7 @@ import {
   BookingPriceNote,
 } from "../components/BookingSupport";
 import { useBookingModal } from "../components/BookingModal";
-import { CalEmbed } from "../components/CalEmbed";
+import { BookingWidget } from "../components/BookingWidget";
 import { PageContainer } from "../components/PageContainer";
 import { PageMeta } from "../components/PageMeta";
 import { parseDuration, sessionRates } from "../config/pricing";
@@ -16,9 +16,7 @@ export function BookingPage() {
   const { isOpen } = useBookingModal();
   const [searchParams] = useSearchParams();
 
-  // Deep links such as /book/?duration=90 still preselect Cal.com. The
-  // provider owns later duration changes, so this page never claims a
-  // selected total that can go stale.
+  // Deep links preselect a duration in the shared booking widget.
   const entryDuration = parseDuration(searchParams.get("duration")) ?? undefined;
 
   return (
@@ -31,7 +29,7 @@ export function BookingPage() {
         <BookingPriceNote />
 
         <div className="psl-booking-embed">
-          {isOpen ? null : <CalEmbed duration={entryDuration} />}
+          {isOpen ? null : <BookingWidget duration={entryDuration} />}
         </div>
 
         <BookingAftercare />
