@@ -1,0 +1,12 @@
+---
+description: Current pluma primary CTA color and interaction rules
+globs: src/**/*.{css,tsx,ts}
+alwaysApply: false
+---
+
+Use the current lowercase pluma brand identity. Main CTAs follow the orange and warm-white pill treatment from the approved Cloudflare visual reference.
+
+- On neutral, light, or dark surfaces, use orange (`#FF5E20`) with warm-white (`#FFFBF5`) label text.
+- On orange or similar warm-colored surfaces, use a warm-white (`#FFFBF5`) button with charcoal (`#1F1F1F`) label text.
+- On hover and active, shift within the same color family. Deepen orange or use a slightly warmer or darker off-white, preserving the contrast with the surrounding surface.
+- Keep labels lowercase and the pill silhouette. For normal-size light text on orange, use a darker orange that provides at least 4.5:1 contrast, such as `#CF430C` with `#FFFBF5`. Preserve visible keyboard focus.
