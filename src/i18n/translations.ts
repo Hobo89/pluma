@@ -293,7 +293,7 @@ export const translations = {
         startAgain: "start again",
         confirmedTitle: "Your massage is booked",
         manageEmail: "Use the links in your confirmation email to reschedule or cancel.",
-        manageEmailPluma: "You will also receive a personal booking link in an email from stephen@pluma.life.",
+        manageEmailPluma: "Use your personal booking link to reschedule or cancel.",
         manageLink: "manage your appointment",
         anotherBooking: "book another massage",
         contact: "Email Stephen",
@@ -320,9 +320,9 @@ export const translations = {
       dialogConfirmation:
         "Your confirmation and exact address will arrive from hello@cal.com. Check spam if needed.",
       nativeConfirmation:
-        "Look for your booking email from stephen@pluma.life. A separate calendar invitation from hello@cal.com includes the exact studio address. Check spam if needed.",
+        "Your booking email from stephen@pluma.life includes the exact studio address and arrival instructions. A separate calendar invitation will arrive from hello@cal.com. Check spam if needed.",
       calendarInvitation:
-        "Your calendar invitation from hello@cal.com includes the exact studio address. Check spam if needed.",
+        "Your booking email from stephen@pluma.life includes the exact studio address and arrival instructions. A calendar invitation will also arrive from hello@cal.com. Check spam if needed.",
       bookingInfo: "booking information",
       phoneDisclosure: "Why I ask for your number",
       phonePurpose:
@@ -1243,7 +1243,7 @@ export const translations = {
         startAgain: "empezar de nuevo",
         confirmedTitle: "Tu masaje está reservado",
         manageEmail: "Usa los enlaces del correo de confirmación para cambiar o cancelar tu cita.",
-        manageEmailPluma: "También recibirás un enlace personal de reserva en un correo de stephen@pluma.life.",
+        manageEmailPluma: "Usa tu enlace personal de reserva para cambiar o cancelar tu cita.",
         manageLink: "gestiona tu cita",
         anotherBooking: "reservar otro masaje",
         contact: "Escribir a Stephen",
@@ -1271,9 +1271,9 @@ export const translations = {
       dialogConfirmation:
         "Recibirás la confirmación y la dirección exacta desde hello@cal.com. Revisa el correo no deseado si hace falta.",
       nativeConfirmation:
-        "Recibirás un correo de reserva de stephen@pluma.life. La invitación de calendario de hello@cal.com incluye la dirección exacta del estudio. Revisa el correo no deseado si hace falta.",
+        "El correo de reserva de stephen@pluma.life incluye la dirección exacta del estudio y las indicaciones de llegada. Recibirás también una invitación de calendario de hello@cal.com. Revisa el correo no deseado si hace falta.",
       calendarInvitation:
-        "La invitación de calendario de hello@cal.com incluye la dirección exacta del estudio. Revisa el correo no deseado si hace falta.",
+        "El correo de reserva de stephen@pluma.life incluye la dirección exacta del estudio y las indicaciones de llegada. Recibirás también una invitación de calendario de hello@cal.com. Revisa el correo no deseado si hace falta.",
       bookingInfo: "información de la reserva",
       phoneDisclosure: "Por qué te pido el teléfono",
       phonePurpose:
