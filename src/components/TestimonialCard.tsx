@@ -35,7 +35,7 @@ export function FlagMarks({
           <img
             key={flag.src}
             src={flag.src}
-            alt=""
+            alt={label ?? ""}
             className="psl-quote__flag-image"
           />
         ),
@@ -111,8 +111,8 @@ export function TestimonialCard({
     countriesLabel || flags.length > 0 ? (
       <span className="psl-testimonial-card__from">
         {flags.length > 0 ? (
-          <span aria-hidden={countriesLabel ? true : undefined}>
-            <FlagMarks flags={flags} />
+          <span>
+            <FlagMarks flags={flags} label={countriesLabel} />
           </span>
         ) : null}
         {countriesLabel ? (

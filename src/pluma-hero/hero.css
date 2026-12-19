@@ -294,11 +294,43 @@ html[data-ph-hero-phase="intro"] .ph-nav {
   padding-bottom: calc(76px + 24px + 16px + env(safe-area-inset-bottom, 0px));
 }
 .psl--bottom-nav main {
-  padding-bottom: 0;
+  padding-bottom: calc(var(--ph-nav-height, 76px) + 24px + 16px + env(safe-area-inset-bottom, 0px));
 }
 @media (max-width: 699px) {
   .psl--bottom-nav {
     padding-bottom: calc(68px + 16px + 16px + env(safe-area-inset-bottom, 0px));
+  }
+  .psl--bottom-nav main {
+    padding-bottom: calc(68px + 16px + 16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* Reviews adds a sixth destination. Below 900px the links move into the drawer
+   so the language control and book button stay clear of the labels. */
+@media (max-width: 899px) {
+  .ph-nav--site .ph-desktop-links {
+    display: none;
+  }
+  .ph-nav--site .ph-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    background: #fffaf3;
+    border: 1px solid #e5d9c9;
+    border-radius: 15px;
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+  }
+  .ph-nav--site .ph-menu img {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .ph-nav--site .ph-drawer {
+    display: block;
   }
 }
 @media (min-width: 700px) and (max-width: 880px) {

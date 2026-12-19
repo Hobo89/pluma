@@ -70,7 +70,7 @@ function FlagMarks({
           <img
             key={flag.src}
             src={flag.src}
-            alt=""
+            alt={label ?? ""}
             className="psl-quote__flag-image"
           />
         ),

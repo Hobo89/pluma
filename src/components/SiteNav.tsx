@@ -9,7 +9,6 @@ import {
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
-import { translations, type HeroLanguage } from "../pluma-hero/hero.js";
 import { BookingAction } from "./BookingAction";
 import { retreatsReady } from "../config/readiness";
 
@@ -18,6 +17,7 @@ const ASSET_BASE = "/pluma-hero/assets/";
 const LINKS = {
   home: "/",
   about: "/about",
+  reviews: "/reviews",
   events: "/retreats",
   prices: "/pricing",
   vouchers: "/member-card",
@@ -34,9 +34,8 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
   { heroLinked = false },
   ref,
 ) {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
   const location = useLocation();
-  const labels = translations[language as HeroLanguage] ?? translations.en;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement | null>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -97,12 +96,62 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
     window.scrollTo({ top: 0, left: 0, behavior });
   };
 
+  const destinations = (
+    <>
+      <Link
+        ref={firstLinkRef}
+        to={LINKS.home}
+        aria-current={current(LINKS.home)}
+        onClick={onHomeClick}
+      >
+        {t("nav.home")}
+      </Link>
+      <Link
+        to={LINKS.about}
+        aria-current={current(LINKS.about)}
+        onClick={closeMenu}
+      >
+        {t("nav.about")}
+      </Link>
+      <Link
+        to={LINKS.reviews}
+        aria-current={current(LINKS.reviews)}
+        onClick={closeMenu}
+      >
+        {t("nav.reviews")}
+      </Link>
+      {retreatsReady ? (
+        <Link
+          to={LINKS.events}
+          aria-current={current(LINKS.events)}
+          onClick={closeMenu}
+        >
+          {t("nav.events")}
+        </Link>
+      ) : null}
+      <Link
+        to={LINKS.prices}
+        aria-current={current(LINKS.prices)}
+        onClick={closeMenu}
+      >
+        {t("nav.pricing")}
+      </Link>
+      <Link
+        to={LINKS.vouchers}
+        aria-current={current(LINKS.vouchers)}
+        onClick={closeMenu}
+      >
+        {t("nav.bonos")}
+      </Link>
+    </>
+  );
+
   const nav = (
     <>
       <Link
         className="ph-home"
         to={LINKS.home}
-        aria-label={labels.home}
+        aria-label={t("nav.homeLabel")}
         onClick={onHomeClick}
       >
         <span className="ph-home__mark" aria-hidden="true">
@@ -138,7 +187,7 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
         <Link
           className="ph-drawer-logo"
           to={LINKS.home}
-          aria-label={labels.home}
+          aria-label={t("nav.homeLabel")}
           onClick={closeMenu}
         >
           <img
@@ -149,53 +198,14 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
             aria-hidden="true"
           />
         </Link>
-        <nav aria-label={labels.navigation}>
-          <Link
-            ref={firstLinkRef}
-            to={LINKS.home}
-            aria-current={current(LINKS.home)}
-            onClick={closeMenu}
-          >
-            {labels.navHome}
-          </Link>
-          <Link
-            to={LINKS.about}
-            aria-current={current(LINKS.about)}
-            onClick={closeMenu}
-          >
-            {labels.about}
-          </Link>
-          {retreatsReady ? (
-            <Link
-              to={LINKS.events}
-              aria-current={current(LINKS.events)}
-              onClick={closeMenu}
-            >
-              {labels.events}
-            </Link>
-          ) : null}
-          <Link
-            to={LINKS.prices}
-            aria-current={current(LINKS.prices)}
-            onClick={closeMenu}
-          >
-            {labels.prices}
-          </Link>
-          <Link
-            to={LINKS.vouchers}
-            aria-current={current(LINKS.vouchers)}
-            onClick={closeMenu}
-          >
-            {labels.vouchers}
-          </Link>
-        </nav>
+        <nav aria-label={t("nav.navigation")}>{destinations}</nav>
       </div>
 
       <div className="ph-bar">
         <Link
           className="ph-nav-logo"
           to={LINKS.home}
-          aria-label={labels.home}
+          aria-label={t("nav.homeLabel")}
           onClick={closeMenu}
         >
           <img
@@ -205,29 +215,32 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
             alt="Pluma"
           />
         </Link>
-        <nav className="ph-desktop-links" aria-label={labels.navigation}>
-          <Link to={LINKS.home} aria-current={current(LINKS.home)}>
-            {labels.navHome}
+        <nav className="ph-desktop-links" aria-label={t("nav.navigation")}>
+          <Link to={LINKS.home} aria-current={current(LINKS.home)} onClick={onHomeClick}>
+            {t("nav.home")}
           </Link>
           <Link to={LINKS.about} aria-current={current(LINKS.about)}>
-            {labels.about}
+            {t("nav.about")}
+          </Link>
+          <Link to={LINKS.reviews} aria-current={current(LINKS.reviews)}>
+            {t("nav.reviews")}
           </Link>
           {retreatsReady ? (
             <Link to={LINKS.events} aria-current={current(LINKS.events)}>
-              {labels.events}
+              {t("nav.events")}
             </Link>
           ) : null}
           <Link to={LINKS.prices} aria-current={current(LINKS.prices)}>
-            {labels.prices}
+            {t("nav.pricing")}
           </Link>
           <Link to={LINKS.vouchers} aria-current={current(LINKS.vouchers)}>
-            {labels.vouchers}
+            {t("nav.bonos")}
           </Link>
         </nav>
         <div
           className="ph-languages"
           role="group"
-          aria-label={labels.language}
+          aria-label={t("language.label")}
         >
           {(["en", "es"] as const).map((code) => (
             <button
@@ -242,12 +255,12 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
             </button>
           ))}
         </div>
-        <BookingAction label={labels.book} placement="header" className="ph-book" />
+        <BookingAction label={t("sticky.label")} placement="header" className="ph-book" />
         <button
           ref={menuRef}
           className="ph-menu"
           type="button"
-          aria-label={labels.menu}
+          aria-label={t("nav.openMenu")}
           aria-expanded={open}
           aria-controls={drawerId}
           onClick={() => setOpen((value) => !value)}

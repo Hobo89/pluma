@@ -40,12 +40,13 @@ export function BookingAction({
   const target = calTargetFor(duration);
   const content = children ?? label;
   const labelledByChildren = Boolean(children);
+  const actionClassName = `${className} psl-booking-cta`.trim();
 
   if (!calConfigured || !target) {
     return (
       <Link
         to={duration ? `/book?duration=${duration}` : "/book"}
-        className={className}
+        className={actionClassName}
         aria-label={labelledByChildren ? label : undefined}
         onClick={() => {
           track({
@@ -65,7 +66,7 @@ export function BookingAction({
   return (
     <button
       type="button"
-      className={className}
+      className={actionClassName}
       aria-label={labelledByChildren ? label : undefined}
       onClick={() => {
         track({

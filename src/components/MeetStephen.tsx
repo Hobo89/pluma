@@ -9,7 +9,6 @@ import {
 import { BlurUpImage } from "./BlurUpImage";
 import { BookingAction } from "./BookingAction";
 import { BrandMarkedHeading } from "./BrandMarkedHeading";
-import { HashLink } from "./HashLink";
 import { ReviewCard } from "./ReviewCard";
 import { useNearViewport } from "../lib/useNearViewport";
 
@@ -108,12 +107,12 @@ function FeaturedReview({ review }: { review: TestimonialRecord }) {
   return (
     <aside className="psl-meet__review" aria-label={t("reviews.featuredLabel")}>
       <ReviewCard {...review} variant="strip" />
-      <HashLink
-        to="/#reviews"
+      <Link
+        to="/reviews"
         className="psl-button psl-button--ghost psl-meet__reviews"
       >
         {t("about.seeReviews")}
-      </HashLink>
+      </Link>
     </aside>
   );
 }

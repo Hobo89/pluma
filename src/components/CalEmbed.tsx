@@ -12,7 +12,13 @@ const LOAD_TIMEOUT_MS = 10000;
 
 type Status = "loading" | "ready" | "failed";
 
-export function CalEmbed({ duration }: { duration?: PricingDuration }) {
+export function CalEmbed({
+  duration,
+  onBooked,
+}: {
+  duration?: PricingDuration;
+  onBooked?: () => void;
+}) {
   const { t, language } = useLanguage();
   const theme = "light" as const;
   const brandColor = "#FF6F0C";
@@ -22,6 +28,8 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
   const [bookedEmbed, setBookedEmbed] = useState<string>();
   const containerRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<Status>("loading");
+  const onBookedRef = useRef(onBooked);
+  onBookedRef.current = onBooked;
 
   const target = useMemo(() => calTargetFor(duration), [duration]);
   const locale = language === "es" ? "es" : "en";
@@ -38,6 +46,7 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
       layout: "month_view" as const,
       theme,
       locale,
+      timeZone: site.timezone,
     }),
     [target?.params, theme, locale],
   );
@@ -83,13 +92,17 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
       track({ name: "booking_widget_failed", reason: "embed_error" });
     };
 
-    const onBooked = () => {
+    const handleBooked = () => {
       if (cancelled) return;
-      setBookedEmbed(embedKey);
-      track({
-        name: "booking_confirmed",
-        language,
-        ...(duration ? { duration } : {}),
+      setBookedEmbed((current) => {
+        if (current === embedKey) return current;
+        onBookedRef.current?.();
+        track({
+          name: "booking_confirmed",
+          language,
+          ...(duration ? { duration } : {}),
+        });
+        return embedKey;
       });
     };
 
@@ -105,7 +118,8 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
       });
       api("on", { action: "linkReady", callback: onReady });
       api("on", { action: "linkFailed", callback: onFailed });
-      api("on", { action: "bookingSuccessful", callback: onBooked });
+      api("on", { action: "bookingSuccessful", callback: handleBooked });
+      api("on", { action: "bookingSuccessfulV2", callback: handleBooked });
     })();
 
     return () => {
@@ -113,7 +127,8 @@ export function CalEmbed({ duration }: { duration?: PricingDuration }) {
       window.clearTimeout(timeout);
       api?.("off", { action: "linkReady", callback: onReady });
       api?.("off", { action: "linkFailed", callback: onFailed });
-      api?.("off", { action: "bookingSuccessful", callback: onBooked });
+      api?.("off", { action: "bookingSuccessful", callback: handleBooked });
+      api?.("off", { action: "bookingSuccessfulV2", callback: handleBooked });
     };
     // Re-bind only when the embed instance itself remounts (link / locale / retry).
   }, [embedKey, calLink, duration, language, theme, brandColor]);

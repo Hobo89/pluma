@@ -16,7 +16,7 @@ export function NotFoundPage() {
   return (
     <PageContainer>
       <PageMeta page="notFound" noindex />
-      <h1 className="psl-title">{t("notFound.title")}</h1>
+      <h1 className="psl-page-title">{t("notFound.title")}</h1>
       <p className="psl-copy" style={{ marginBlock: "var(--psl-space-6)" }}>
         {t("notFound.body")}
       </p>
@@ -24,8 +24,8 @@ export function NotFoundPage() {
         <Link to="/" className="psl-button psl-button--dark">
           {t("notFound.home")}
         </Link>
-        <Link to="/member-card" className="psl-button psl-button--ghost">
-          {t("nav.bonos")}
+        <Link to="/book" className="psl-button psl-button--ghost">
+          {t("notFound.book")}
         </Link>
       </div>
     </PageContainer>

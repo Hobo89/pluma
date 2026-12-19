@@ -209,17 +209,8 @@ function TermsBody() {
   );
 }
 
-function BonoTermsBody() {
-  const { t, language } = useLanguage();
-  const k = "legalPages.bonoTerms";
-
-  if (language !== "en") {
-    return (
-      <p className="psl-legal__draft" role="note">
-        {t(`${k}.spanishPending`)}
-      </p>
-    );
-  }
+function BonoTermsEnglish() {
+  const { t } = useLanguage();
 
   return (
     <>
@@ -279,6 +270,27 @@ function BonoTermsBody() {
       ))}
     </>
   );
+}
+
+function BonoTermsBody() {
+  const { t, language } = useLanguage();
+  const k = "legalPages.bonoTerms";
+
+  if (language !== "en") {
+    return (
+      <>
+        <p className="psl-legal__draft" role="note">
+          {t(`${k}.spanishPending`)}{" "}
+          <a href="#english-voucher-terms">{t(`${k}.englishLink`)}</a>
+        </p>
+        <div id="english-voucher-terms" lang="en">
+          <BonoTermsEnglish />
+        </div>
+      </>
+    );
+  }
+
+  return <BonoTermsEnglish />;
 }
 
 const bodies: Record<LegalPageId, () => ReactNode> = {

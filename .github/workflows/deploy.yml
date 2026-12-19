@@ -31,8 +31,6 @@ jobs:
           VITE_PLUMA_FLEX_REGULAR: pluma-massage-studio/60m-massage
           VITE_CALCOM_LINK: pluma-massage-studio
           VITE_CALCOM_LINK_60: pluma-massage-studio/60m-massage
-          VITE_CALCOM_LINK_90: pluma-massage-studio/90-massage
-          VITE_CALCOM_LINK_120: pluma-massage-studio/120m-massage
 
       - uses: actions/upload-pages-artifact@v3
         with:

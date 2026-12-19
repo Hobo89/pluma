@@ -6,10 +6,12 @@ import {
   useId,
   useRef,
   useState,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
+import { Link } from "react-router-dom";
 import type { PricingDuration } from "../config/pricing";
-import { site } from "../config/site";
+import { studioMapEmbedUrl } from "../config/site";
 import { useLanguage } from "../context/LanguageContext";
 import { registerBookingOpener } from "../lib/openCalBookingModal";
 import { CalEmbed } from "./CalEmbed";
@@ -31,9 +33,12 @@ const BookingModalContext = createContext<BookingModalContextValue | null>(
 export function BookingModalProvider({ children }: { children: ReactNode }) {
   const { t, language } = useLanguage();
   const [request, setRequest] = useState<BookingRequest | null>(null);
+  const [booked, setBooked] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const backdropPressRef = useRef(false);
   const titleId = useId();
   const isOpen = request !== null;
 
@@ -42,11 +47,15 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
+    setBooked(false);
+    setMapOpen(false);
     setRequest({ duration });
   }, []);
 
   const closeBooking = useCallback(() => {
     setRequest(null);
+    setBooked(false);
+    setMapOpen(false);
   }, []);
 
   useEffect(() => {
@@ -86,6 +95,18 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
     return () => dialog.removeEventListener("cancel", onCancel);
   }, [closeBooking, isOpen]);
 
+  const onBackdropPointerDown = (event: ReactPointerEvent<HTMLDialogElement>) => {
+    backdropPressRef.current = event.target === event.currentTarget;
+  };
+
+  const onBackdropPointerUp = (event: ReactPointerEvent<HTMLDialogElement>) => {
+    const startedOutside = backdropPressRef.current;
+    backdropPressRef.current = false;
+    if (startedOutside && event.target === event.currentTarget) {
+      closeBooking();
+    }
+  };
+
   return (
     <BookingModalContext.Provider value={{ openBooking, closeBooking, isOpen }}>
       {children}
@@ -93,7 +114,13 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
         ref={dialogRef}
         className="psl-booking-dialog"
         aria-labelledby={titleId}
+        aria-modal="true"
         lang={language === "es" ? "es" : "en"}
+        onPointerDown={onBackdropPointerDown}
+        onPointerUp={onBackdropPointerUp}
+        onPointerCancel={() => {
+          backdropPressRef.current = false;
+        }}
       >
         {isOpen ? (
           <div className="psl-booking-dialog__panel">
@@ -107,31 +134,71 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
                 className="psl-booking-dialog__close"
                 onClick={closeBooking}
               >
-                {t("booking.close")}
+                {booked ? t("booking.closeDone") : t("booking.close")}
               </button>
             </div>
-            <div className="psl-booking-dialog__intro">
-              <p className="psl-copy psl-copy--small psl-booking-dialog__note">
-                {t("booking.dialogWelcome")}
-              </p>
-              <p className="psl-copy psl-copy--small psl-booking-dialog__note">
-                <span aria-hidden="true">📨 </span>
-                {t("booking.dialogConfirmation")}
-              </p>
-              <div className="psl-booking-dialog__map">
-                <iframe
-                  title={t("booking.mapTitle")}
-                  src={site.mapsEmbedUrl}
-                  width="100%"
-                  height="300"
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
+            <div className="psl-booking-dialog__body">
+              <div className="psl-booking-dialog__intro">
+                <p className="psl-copy psl-copy--small psl-booking-dialog__note">
+                  {t("booking.dialogWelcome")}
+                </p>
+                <p className="psl-copy psl-copy--small psl-booking-dialog__access">
+                  {t("booking.dialogAccess")}
+                </p>
+              </div>
+              <div className="psl-booking-dialog__embed">
+                <CalEmbed
+                  duration={request?.duration}
+                  onBooked={() => setBooked(true)}
                 />
               </div>
-            </div>
-            <div className="psl-booking-dialog__embed">
-              <CalEmbed duration={request?.duration} />
+              <div className="psl-booking-dialog__after">
+                <p className="psl-copy psl-copy--small psl-booking-dialog__note">
+                  {t("booking.dialogConfirmation")}
+                </p>
+                <details className="psl-booking-dialog__info">
+                  <summary className="psl-textlink">
+                    {t("booking.bookingInfo")}
+                  </summary>
+                  <p className="psl-copy psl-copy--small psl-booking-dialog__note">
+                    {t("booking.dialogPhone")}
+                  </p>
+                </details>
+                <p className="psl-copy psl-copy--small psl-booking-dialog__note">
+                  {t("booking.dialogWallet")}
+                </p>
+                <Link
+                  to="/member-card"
+                  className="psl-textlink"
+                  onClick={closeBooking}
+                >
+                  {t("booking.walletLink")}
+                </Link>
+                <details
+                  className="psl-booking-dialog__map-disclosure"
+                  open={mapOpen}
+                  onToggle={(event) => {
+                    setMapOpen(event.currentTarget.open);
+                  }}
+                >
+                  <summary className="psl-textlink">
+                    {t("booking.mapAction")}
+                  </summary>
+                  {mapOpen ? (
+                    <div className="psl-booking-dialog__map">
+                      <iframe
+                        title={t("booking.mapTitle")}
+                        src={studioMapEmbedUrl(language)}
+                        width="100%"
+                        height="240"
+                        loading="lazy"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    </div>
+                  ) : null}
+                </details>
+              </div>
             </div>
           </div>
         ) : null}

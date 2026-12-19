@@ -237,7 +237,7 @@ export function VoucherFlow() {
               <a href="mailto:stephen@pluma.life">stephen@pluma.life</a>.
             </p>
             <button className="vflow-cta" type="button" onClick={() => openStep(0)}>
-              {t("Back to vouchers", "Volver a los bonos")}
+              {t("Back to gifts & passes", "Volver a regalos y bonos")}
             </button>
           </div>
         </div>
@@ -338,7 +338,7 @@ export function VoucherFlow() {
             >
               {returnToReview
                 ? t("Save changes", "Guardar cambios")
-                : `${gift ? t("Personalise their card", "Personalizar la tarjeta") : t("Personalise my pass", "Personalizar mi bono")} →`}
+                : `${gift ? t("Personalize their gift", "Personalizar su regalo") : t("Personalize my pass", "Personalizar mi bono")} →`}
             </button>
             <p className="vflow-note">
               {t(
@@ -385,7 +385,7 @@ export function VoucherFlow() {
       <div className="vflow-flow">
         <aside className="vflow-side">
           <img src={cardSrc(path.design)} alt={DESIGNS[path.design]} />
-          <span>{gift ? t("Gift voucher", "Bono regalo") : t("My pass", "Mi bono")}</span>
+          <span>{gift ? t("Gift", "Regalo") : t("My pass", "Mi bono")}</span>
           {price ? <span>{formatPrice(price.cents, language)}</span> : null}
         </aside>
         <form
@@ -440,7 +440,7 @@ export function VoucherFlow() {
           </p>
           {step === 4 ? (
             <a className="vflow-cta" href={mail} onClick={() => setStep(5)}>
-              {gift ? t("Request a gift voucher", "Solicitar un bono regalo") : t("Request my pass", "Solicitar mi bono")}
+              {gift ? t("Request a gift", "Solicitar un regalo") : t("Request my pass", "Solicitar mi bono")}
             </a>
           ) : (
             <button className="vflow-cta" type="submit">
@@ -627,7 +627,7 @@ function DetailsStep({
       <Field label={`${t("Your phone", "Tu teléfono")} (${t("optional", "opcional")})`}>
         <input type="tel" autoComplete="tel" value={form.phone} maxLength={32} onChange={(event) => onChange({ phone: event.target.value })} />
       </Field>
-      <Field label={t("Voucher email language", "Idioma del correo del bono")}>
+      <Field label={t("Email language", "Idioma del correo")}>
         <select
           value={form.emailLanguage}
           onChange={(event) => onChange({ emailLanguage: event.target.value as FormState["emailLanguage"] })}
@@ -768,7 +768,7 @@ function Review({
   return (
     <div>
       <img className="vflow-thumb" src={cardSrc(path.design)} alt={DESIGNS[path.design]} />
-      <Group title={kind === "gift" ? t("Gift voucher", "Bono regalo") : t("My pass", "Mi bono")} onEdit={() => onEdit(0)} editLabel={t("Edit", "Editar")}>
+      <Group title={kind === "gift" ? t("Gift", "Regalo") : t("My pass", "Mi bono")} onEdit={() => onEdit(0)} editLabel={t("Edit", "Editar")}>
         {`${summaryLine(kind, path, price, language)}${price.saved > 0 ? `\n${t("You save", "Ahorras")} ${formatPrice(price.saved, language)}` : ""}`}
       </Group>
       <Group title={t("Design", "Diseño")} onEdit={() => onEdit(1)} editLabel={t("Edit", "Editar")}>
@@ -838,7 +838,7 @@ function summaryLine(
   language: Language,
 ) {
   if (!price) return "";
-  const name = kind === "gift" ? tx(language, "Gift voucher", "Bono regalo") : tx(language, "Pass", "Bono");
+  const name = kind === "gift" ? tx(language, "Gift", "Regalo") : tx(language, "Pass", "Bono");
   return `${name} · ${path.count} × ${path.minutes} min · ${formatPrice(price.cents, language)}`;
 }
 
@@ -850,7 +850,7 @@ function validate(
 ) {
   const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   if (step === 1) {
-    if (!form.words.trim()) return t("Add a word or two for the card.", "Añade una o dos palabras para la tarjeta.");
+    if (!form.words.trim()) return t("Add a word or two for the design.", "Añade una o dos palabras para el diseño.");
     if (form.color0 === "custom" && !form.custom0.trim()) return t("Add the first custom colour.", "Añade el primer color.");
     if (form.color1 === "custom" && !form.custom1.trim()) return t("Add the second custom colour.", "Añade el segundo color.");
     const a = resolvedColor(form, 0).toLowerCase();

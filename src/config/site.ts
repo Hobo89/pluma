@@ -18,7 +18,7 @@ export const site = {
   legalName: undefined as string | undefined,
   nif: undefined as string | undefined,
   /** Public-facing neighbourhood. English copy uses Old Town, not Ciutat Vella. */
-  address: "Pl. de les Escoles Pies, Old Town, 46001 València, Valencia",
+  address: "Pl. de les Escoles Pies, Old Town, 46001 València",
   email: "hello@pluma.life",
   ownerEmail: "stephen@pluma.life",
   phone: undefined as string | undefined,

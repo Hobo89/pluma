@@ -10,7 +10,7 @@ export function ReviewsPage() {
   return (
     <PageContainer>
       <PageMeta page="reviews" />
-      <h1 className="psl-title">{t("reviews.title")}</h1>
+      <h1 className="psl-page-title">{t("reviews.title")}</h1>
       <p className="psl-copy" style={{ marginBlock: "var(--psl-space-6)" }}>
         {t("reviews.description")}
       </p>

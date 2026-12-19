@@ -32,7 +32,7 @@ export const translations = {
             "Choose a 60-, 90-, or 120-minute massage and find a time with Stephen in Valencia.",
         },
         bonos: {
-          title: "Gift card & passes · pluma",
+          title: "Gifts & passes · pluma",
           description:
             "Choose one massage or a five- or ten-session pass, for yourself or as a gift. Payment is arranged after the request.",
         },
@@ -72,13 +72,16 @@ export const translations = {
       },
     },
     nav: {
-      about: "About",
+      home: "home",
+      about: "about",
       events: "retreats",
-      reviews: "Reviews",
-      pricing: "Prices",
-      bonos: "gift card & passes",
+      reviews: "reviews",
+      pricing: "prices",
+      bonos: "gifts & passes",
       book: "Book",
       main: "Main",
+      navigation: "Main navigation",
+      homeLabel: "Pluma home",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       skipToContent: "Skip to content",
@@ -147,7 +150,7 @@ export const translations = {
       adapt:
         "I adapt the pressure, pace and techniques, and remember what you enjoyed the most between sessions.",
       seeReviews: "See more reviews",
-      bookMassage: "Book a massage",
+      bookMassage: "Book massage",
       studioCta: "See the home studio",
       body: "I only see a few people each day. I don’t like rushing sessions.",
       languages: "I speak English, French and Spanish.",
@@ -201,7 +204,7 @@ export const translations = {
     pricing: {
       title: "Prices",
       description:
-        "Session prices by length at the home studio. Vouchers reduce the per-session price on 60 and 90 minute sessions.",
+        "Session prices by length at the home studio. Passes reduce the per-session price on 60 and 90 minute sessions.",
       book: "Book massage",
       durationMinutes: "{minutes} min",
       singleTitle: "Single-session pricing",
@@ -209,27 +212,27 @@ export const translations = {
       inviteHighlight: "worked",
       inviteSupport:
         "Choose five or ten sessions when you want massage to become part of your rhythm.",
-      inviteCta: "See vouchers",
-      voucherTitle: "Vouchers",
+      inviteCta: "See gifts & passes",
+      voucherTitle: "Passes",
       voucherDescription:
-        "A voucher covers several sessions of the same length at a lower price per session.",
+        "A pass covers several sessions of the same length at a lower price per session.",
       total: "total",
       perSession: "per session",
       singleSessionPrice: "Single session price",
       saving: "You save {amount}",
       validity: "Valid for {months} months from the first session",
       voucher5: {
-        title: "5-session voucher",
+        title: "5-session pass",
         discount: "Save 10%",
       },
       voucher10: {
-        title: "10-session voucher",
+        title: "10-session pass",
         discount: "Save 15%",
       },
       clientFavorite: "Client favorite",
       taxNote:
         "Prices include tax. The amount shown is the total you pay.",
-      bonoLink: "See vouchers",
+      bonoLink: "See gifts & passes",
     },
     booking: {
       title: "Choose a time.",
@@ -241,13 +244,22 @@ export const translations = {
       inPerson:
         "Your session is in person at my home studio in the Old Town, a five-minute walk from the Central Market. I’ll send the full address and arrival details with your confirmation.",
       iframeTitle: "Book a massage with Stephen",
-      dialogTitle: "Book a massage with Stephen",
-      close: "Close booking",
+      dialogTitle: "book your massage",
+      close: "close booking",
+      closeDone: "close",
       dialogWelcome:
-        "Hello there, I'm very happy to welcome you to my home studio, just a five-minute walk from Central Market, in the Old Town.",
+        "Choose your session and any time that suits you. My home studio is a three-minute walk from Central Market, Valencia.",
+      dialogAccess: "Third floor, stairs only.",
       dialogConfirmation:
-        "Once you book, a confirmation email and calendar invite with the location will be sent.",
-      mapTitle: "Map of Pluma home studio near Central Market, Valencia Old Town",
+        "Your confirmation and exact address will arrive from hello@cal.com. Check spam if needed.",
+      bookingInfo: "booking information",
+      dialogPhone:
+        "Your phone number is only for appointment updates, including last-minute changes or if you’re running late. Never for marketing.",
+      dialogWallet:
+        "Have a digital massage pass or gift card? Open it in your wallet and tap Book. Your saved details can be filled in after verification.",
+      walletLink: "gifts & passes",
+      mapAction: "view studio area",
+      mapTitle: "Map of the Pluma studio area near Central Market, Valencia Old Town",
       practicalNote:
         "Please use this field for practical preferences only. Do not include medical or health information.",
       loading: "Loading the calendar…",
@@ -657,7 +669,7 @@ export const translations = {
       cancel: {
         question: "What is your cancellation policy?",
         answer:
-          "Please let me know as early as you can if you need to change or cancel. I’ll confirm the details with your booking.",
+          "Please let me know as early as you can if you need to change or cancel a session. No fee is in force. The booking terms state the current rule. Passes follow the voucher terms, including the 24-hour notice.",
       },
       length: {
         question: "Which session length should I choose?",
@@ -720,7 +732,7 @@ export const translations = {
     },
     legalPages: {
       pendingBanner:
-        "This page is incomplete. The items marked below are waiting on confirmed business information and must be resolved before bookings or payments open.",
+        "Some business details on this page are still unpublished. Bookings are open. The items marked below are waiting on confirmed information.",
       pendingItem: "Waiting on confirmed information",
       notice: {
         title: "Legal notice",
@@ -814,7 +826,7 @@ export const translations = {
           "Accepted payment methods, when payment is taken and whether a deposit applies are not yet decided.",
         cancellationTitle: "Cancellation, rescheduling and lateness",
         cancellationPending:
-          "The notice period, how to reschedule, what happens if you arrive late or do not attend, and any monetary consequence are not yet decided. No deadline or forfeiture rule is in force.",
+          "Please let me know as early as you can if you need to change or cancel a session. No deadline or forfeiture rule is in force.",
         withdrawalTitle: "Right of withdrawal",
         withdrawalPending:
           "How the statutory 14-day distance-contract withdrawal right applies to a dated appointment is still being confirmed. Appointment cancellation and statutory withdrawal are separate things and will be described separately.",
@@ -826,6 +838,7 @@ export const translations = {
         title: "Voucher Terms",
         spanishPending:
           "The legally reviewed Spanish version of these terms has not been published yet. The English Voucher Terms currently apply.",
+        englishLink: "Read the terms in English",
         version: "Version 1.1 — 15 September 2026",
       },
     },
@@ -833,14 +846,14 @@ export const translations = {
       title: "This page does not exist",
       body: "The address may be mistyped, or the page may have moved.",
       home: "Go to the home page",
-      book: "Book a session",
+      book: "Book massage",
     },
     footer: {
       tagline:
         "Unhurried, personalized massage by Stephen in a quiet private home studio in Valencia’s Old Town.",
       contactTitle: "Contact",
       legalTitle: "Legal information",
-      address: "Pl. de les Escoles Pies, Old Town, 46001 València, Valencia",
+      address: "Pl. de les Escoles Pies, Old Town, 46001 València",
       owner: "Owner",
       nif: "Tax ID (NIF)",
       rights: "All rights reserved.",
@@ -877,7 +890,7 @@ export const translations = {
             "Elige un masaje de 60, 90 o 120 minutos y encuentra una hora con Stephen en Valencia.",
         },
         bonos: {
-          title: "Tarjeta regalo y bonos · pluma",
+          title: "Regalos y bonos · pluma",
           description:
             "Elige un masaje o un bono de cinco o diez sesiones, para ti o para regalar. El pago se organiza después de la solicitud.",
         },
@@ -917,13 +930,16 @@ export const translations = {
       },
     },
     nav: {
-      about: "Sobre mí",
+      home: "inicio",
+      about: "sobre pluma",
       events: "retiros",
-      reviews: "Opiniones",
-      pricing: "Precios",
-      bonos: "tarjeta regalo y bonos",
+      reviews: "opiniones",
+      pricing: "precios",
+      bonos: "regalos y bonos",
       book: "Reservar",
       main: "Principal",
+      navigation: "Navegación principal",
+      homeLabel: "Inicio de Pluma",
       openMenu: "Abrir menú",
       closeMenu: "Cerrar menú",
       skipToContent: "Saltar al contenido",
@@ -985,15 +1001,15 @@ export const translations = {
     about: {
       title: "Un buen masaje empieza por escuchar",
       titleHighlight: "escuchar",
-      meetWelcome: "Bienvenid@",
-      meetTitle: "a mi estudio en casa",
-      meetTitleHighlight: "estudio en casa",
+      meetWelcome: "Te doy la bienvenida",
+      meetTitle: "a mi estudio",
+      meetTitleHighlight: "estudio",
       facts:
         "Soy Stephen, masajista certificado, y ofrezco sesiones pausadas, uno a uno, en inglés, francés o español.",
       adapt:
         "Adapto la presión, el ritmo y las técnicas, y recuerdo lo que más te gustó entre sesiones.",
       seeReviews: "Ver más opiniones",
-      bookMassage: "Reservar un masaje",
+      bookMassage: "Reservar masaje",
       studioCta: "Ver el estudio",
       body: "Solo atiendo a unas pocas personas al día. No me gusta trabajar con prisas.",
       languages: "Hablo inglés, francés y español.",
@@ -1057,7 +1073,7 @@ export const translations = {
       inviteHighlight: "funcionó",
       inviteSupport:
         "Elige cinco o diez sesiones cuando quieras que el masaje forme parte de tu ritmo.",
-      inviteCta: "Ver bonos",
+      inviteCta: "Ver regalos y bonos",
       voucherTitle: "Bonos",
       voucherDescription:
         "Un bono cubre varias sesiones de la misma duración a un precio por sesión más bajo.",
@@ -1077,7 +1093,7 @@ export const translations = {
       clientFavorite: "Favorito de clientes",
       taxNote:
         "Los precios incluyen impuestos. El importe mostrado es el total que pagas.",
-      bonoLink: "Ver bonos",
+      bonoLink: "Ver regalos y bonos",
     },
     booking: {
       title: "Elige una hora.",
@@ -1088,16 +1104,25 @@ export const translations = {
       timezone:
         "Todos los horarios corresponden a la hora local de Valencia (Europe/Madrid).",
       inPerson:
-        "La sesión es presencial en mi estudio en Ciutat Vella, a cinco minutos a pie del Mercado Central. Recibirás la dirección completa y las indicaciones de llegada con la confirmación.",
+        "La sesión es presencial en mi estudio en el casco antiguo, a cinco minutos a pie del Mercado Central. Recibirás la dirección completa y las indicaciones de llegada con la confirmación.",
       iframeTitle: "Reservar un masaje con Stephen",
-      dialogTitle: "Reservar un masaje con Stephen",
-      close: "Cerrar reserva",
+      dialogTitle: "reserva tu masaje",
+      close: "cerrar reserva",
+      closeDone: "cerrar",
       dialogWelcome:
-        "Hola, me alegra mucho darte la bienvenida a mi estudio en casa, a solo cinco minutos a pie del Mercado Central, en el casco antiguo.",
+        "Elige tu sesión y la hora que mejor te venga. Mi estudio está a tres minutos a pie del Mercado Central de Valencia.",
+      dialogAccess: "Tercer piso, acceso solo por escaleras.",
       dialogConfirmation:
-        "Cuando reserves, recibirás un email de confirmación y una invitación de calendario con la ubicación.",
+        "Recibirás la confirmación y la dirección exacta desde hello@cal.com. Revisa el correo no deseado si hace falta.",
+      bookingInfo: "información de la reserva",
+      dialogPhone:
+        "Tu teléfono se usará solo para tu cita, incluidos cambios de última hora o si llegas tarde. Nunca para publicidad.",
+      dialogWallet:
+        "¿Tienes un bono o una tarjeta regalo digital? Abre tu pase en tu cartera y pulsa Reservar. Tus datos guardados se pueden rellenar tras la verificación.",
+      walletLink: "regalos y bonos",
+      mapAction: "ver zona del estudio",
       mapTitle:
-        "Mapa del estudio en casa de Pluma cerca del Mercado Central, casco antiguo de Valencia",
+        "Mapa de la zona del estudio de Pluma cerca del Mercado Central, casco antiguo de Valencia",
       practicalNote:
         "Utiliza este campo solo para preferencias prácticas. No incluyas información médica ni de salud.",
       loading: "Cargando el calendario…",
@@ -1498,7 +1523,7 @@ export const translations = {
       location: {
         question: "¿Dónde está el estudio?",
         answer:
-          "pluma es un estudio privado en casa en Ciutat Vella, Valencia, a un breve paseo del Mercado Central. La dirección completa, la planta y los datos de acceso se envían con la confirmación de la reserva. El estudio está en la tercera planta, se accede por escaleras y no hay ascensor, así que no es accesible para personas en silla de ruedas ni con movilidad reducida.",
+          "pluma es un estudio privado en casa en el casco antiguo de Valencia, a un breve paseo del Mercado Central. La dirección completa, la planta y los datos de acceso se envían con la confirmación de la reserva. El estudio está en la tercera planta, se accede por escaleras y no hay ascensor, así que no es accesible para personas en silla de ruedas ni con movilidad reducida.",
       },
       visit: {
         question: "¿Qué ocurre en la primera visita?",
@@ -1508,7 +1533,7 @@ export const translations = {
       cancel: {
         question: "¿Cuál es la política de cancelación?",
         answer:
-          "Avísame con la mayor antelación que puedas si necesitas cambiar o cancelar. Confirmaré los detalles con tu reserva.",
+          "Avísame con la mayor antelación que puedas si necesitas cambiar o cancelar una sesión. No hay ninguna tarifa en vigor. Las condiciones de reserva recogen la regla actual. Los bonos siguen las condiciones de los bonos, incluido el aviso de 24 horas.",
       },
       length: {
         question: "¿Qué duración elijo?",
@@ -1571,7 +1596,7 @@ export const translations = {
     },
     legalPages: {
       pendingBanner:
-        "Esta página está incompleta. Los puntos marcados dependen de información de negocio confirmada y deben resolverse antes de abrir reservas o pagos.",
+        "Algunos datos de esta página todavía no están publicados. Las reservas están abiertas. Los puntos marcados esperan información confirmada.",
       pendingItem: "Pendiente de información confirmada",
       notice: {
         title: "Aviso legal",
@@ -1656,7 +1681,7 @@ export const translations = {
           "Estas condiciones se publican mientras se confirman algunos datos de la actividad.",
         serviceTitle: "Qué se reserva",
         serviceBody:
-          "Una sesión de masaje presencial de la duración que elijas, en un estudio privado en casa en Ciutat Vella, Valencia. La sesión busca relajación y bienestar. No es fisioterapia, ni diagnóstico, ni tratamiento de ninguna enfermedad o lesión.",
+          "Una sesión de masaje presencial de la duración que elijas, en un estudio privado en casa en el casco antiguo de Valencia. La sesión busca relajación y bienestar. No es fisioterapia, ni diagnóstico, ni tratamiento de ninguna enfermedad o lesión.",
         priceTitle: "Precio",
         priceBody:
           "El precio mostrado al reservar es el total de la sesión, impuestos incluidos. No se añade ningún cargo en un paso posterior.",
@@ -1665,7 +1690,7 @@ export const translations = {
           "Las formas de pago aceptadas, el momento del cobro y si se aplica una señal todavía no están decididos.",
         cancellationTitle: "Cancelación, cambios y retrasos",
         cancellationPending:
-          "El plazo de aviso, cómo cambiar la cita, qué ocurre si llegas tarde o no acudes y cualquier consecuencia económica todavía no están decididos. No hay ningún plazo ni pérdida de importe en vigor.",
+          "Avísame con la mayor antelación que puedas si necesitas cambiar o cancelar una sesión. No hay ningún plazo ni pérdida de importe en vigor.",
         withdrawalTitle: "Derecho de desistimiento",
         withdrawalPending:
           "Todavía se está confirmando cómo se aplica el derecho legal de desistimiento de 14 días a una cita con fecha. La cancelación de una cita y el desistimiento legal son cosas distintas y se describirán por separado.",
@@ -1677,21 +1702,22 @@ export const translations = {
         title: "Condiciones de los bonos",
         spanishPending:
           "La versión en español de estas condiciones todavía no ha sido revisada. Hasta entonces, rigen las Voucher Terms en inglés.",
+        englishLink: "Leer las condiciones en inglés",
         version: "Versión 1.1 — 15 de septiembre de 2026",
       },
     },
     notFound: {
       title: "Esta página no existe",
       body: "Puede que la dirección esté mal escrita o que la página se haya movido.",
-      home: "Ir a la página de inicio",
-      book: "Reservar sesión",
+      home: "Ir al inicio",
+      book: "Reservar masaje",
     },
     footer: {
       tagline:
         "Masaje pausado y personalizado de Stephen en un estudio privado y tranquilo en el casco antiguo de Valencia.",
       contactTitle: "Contacto",
       legalTitle: "Información legal",
-      address: "Pl. de les Escoles Pies, Ciutat Vella, 46001 València, Valencia",
+      address: "Pl. de les Escoles Pies, casco antiguo, 46001 València",
       owner: "Titular",
       nif: "NIF",
       rights: "Todos los derechos reservados.",

@@ -28,7 +28,7 @@ export function BookingPage() {
     <PageContainer wide>
       <PageMeta page="book" />
 
-      <h1 className="psl-title">{t("booking.title")}</h1>
+      <h1 className="psl-page-title">{t("booking.title")}</h1>
       <p className="psl-copy" style={{ marginBlock: "var(--psl-space-6)" }}>
         {t("booking.description")}
       </p>

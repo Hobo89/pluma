@@ -3,28 +3,20 @@ import type { PricingDuration } from "./pricing";
 /**
  * Cal.com booking links.
  *
- * Default booking page: https://cal.com/pluma-massage-studio
+ * Public event: https://cal.com/pluma-massage-studio/60m-massage
+ * One variable-duration event for 60, 90 and 120 minutes. Duration is
+ * preselected with the `duration` query parameter.
  *
- * Dedicated events:
- * - 60  https://cal.com/pluma-massage-studio/60m-massage
- * - 90  https://cal.com/pluma-massage-studio/90-massage
- * - 120 https://cal.com/pluma-massage-studio/120m-massage
- *
- * `VITE_CALCOM_LINK` and `VITE_CALCOM_LINK_60` / `_90` / `_120` can override
- * those paths. The mapping is explicit and owner-supplied on purpose. The
- * installed embed (`@calcom/embed-react` 1.5.3) types its config as an open
- * record of query parameters, so almost anything can be passed, but only a
- * value the owner has actually verified against a real event is safe to send.
+ * `VITE_CALCOM_LINK` may be the profile slug or the public event path.
+ * `VITE_CALCOM_LINK_60` can override the public event. Older `_90` / `_120`
+ * dedicated slugs are ignored because those routes now return 404.
  */
 
-/** Event slug used by the embed (`username` or `username/event`). */
+/** Profile slug. Generic booking uses the public event below. */
 export const DEFAULT_CAL_LINK = "pluma-massage-studio";
 
-const DEFAULT_DURATION_LINKS: Record<PricingDuration, string> = {
-  60: "pluma-massage-studio/60m-massage",
-  90: "pluma-massage-studio/90-massage",
-  120: "pluma-massage-studio/120m-massage",
-};
+/** Live public event that serves every bookable duration. */
+export const DEFAULT_PUBLIC_EVENT = "pluma-massage-studio/60m-massage";
 
 /** Accept a slug or a full cal.com URL; the embed wants the path only. */
 function calSlug(value: string | undefined): string {
@@ -35,61 +27,67 @@ function calSlug(value: string | undefined): string {
     .replace(/^\/+|\/+$/g, "");
 }
 
-export const calLink =
-  calSlug(import.meta.env.VITE_CALCOM_LINK) || DEFAULT_CAL_LINK;
+function viteEnv(
+  key: "VITE_CALCOM_LINK" | "VITE_CALCOM_LINK_60" | "VITE_PLUMA_FLEX_REGULAR",
+): string | undefined {
+  try {
+    if (key === "VITE_CALCOM_LINK") return import.meta.env.VITE_CALCOM_LINK;
+    if (key === "VITE_CALCOM_LINK_60") return import.meta.env.VITE_CALCOM_LINK_60;
+    return import.meta.env.VITE_PLUMA_FLEX_REGULAR;
+  } catch {
+    return undefined;
+  }
+}
 
-const perDuration: Record<PricingDuration, string> = {
-  60:
-    calSlug(import.meta.env.VITE_CALCOM_LINK_60) || DEFAULT_DURATION_LINKS[60],
-  90:
-    calSlug(import.meta.env.VITE_CALCOM_LINK_90) || DEFAULT_DURATION_LINKS[90],
-  120:
-    calSlug(import.meta.env.VITE_CALCOM_LINK_120) ||
-    DEFAULT_DURATION_LINKS[120],
-};
+function publicEventLink(): string {
+  const from60 = calSlug(viteEnv("VITE_CALCOM_LINK_60"));
+  if (from60.includes("/")) return from60;
+
+  const configured = calSlug(viteEnv("VITE_CALCOM_LINK"));
+  if (configured.includes("/")) return configured;
+  if (configured) return `${configured}/60m-massage`;
+  return DEFAULT_PUBLIC_EVENT;
+}
+
+export const calLink =
+  calSlug(viteEnv("VITE_CALCOM_LINK")) || DEFAULT_CAL_LINK;
+
+export const calPublicEvent = publicEventLink();
 
 /**
- * Set only when the owner confirms the default event is a multi-duration event
- * that accepts the `duration` query parameter. Until then no duration is sent,
- * because a rejected parameter would silently show the wrong length.
+ * The live public event accepts `duration`. Kept for any caller that still
+ * reads the old flag; routing no longer depends on it.
  */
-export const calSupportsDurationParam =
-  import.meta.env.VITE_CALCOM_MULTI_DURATION === "true";
+export const calSupportsDurationParam = true;
 
 export type CalTarget = {
   link: string;
-  /** Extra query parameters that the owner has verified for this event. */
+  /** Extra query parameters verified against the live public event. */
   params: Record<string, string>;
-  /** True when the link is specific to the requested duration. */
+  /** True when the requested duration is sent to the provider. */
   durationMatched: boolean;
 };
 
 export function calTargetFor(duration?: PricingDuration): CalTarget | null {
-  const flexible = calSlug(import.meta.env.VITE_PLUMA_FLEX_REGULAR);
+  const flexible = calSlug(viteEnv("VITE_PLUMA_FLEX_REGULAR"));
   if (flexible) {
-    return {link: flexible, params: duration ? {duration: String(duration)} : {}, durationMatched: !!duration};
-  }
-  const specific = duration ? perDuration[duration] : undefined;
-
-  if (specific) {
-    return { link: specific, params: {}, durationMatched: true };
-  }
-
-  if (!calLink) return null;
-
-  const params: Record<string, string> = {};
-  let durationMatched = false;
-
-  if (duration && calSupportsDurationParam) {
-    params.duration = String(duration);
-    durationMatched = true;
+    return {
+      link: flexible,
+      params: duration ? { duration: String(duration) } : {},
+      durationMatched: !!duration,
+    };
   }
 
-  return { link: calLink, params, durationMatched };
+  if (!calPublicEvent) return null;
+
+  return {
+    link: calPublicEvent,
+    params: duration ? { duration: String(duration) } : {},
+    durationMatched: Boolean(duration),
+  };
 }
 
-export const calConfigured =
-  calLink.length > 0 || Object.values(perDuration).some(Boolean);
+export const calConfigured = calPublicEvent.length > 0;
 
 /** Isolated namespace for the floating popup button (separate from the inline embed). */
 export const calFloatingNamespace = "secret";
