@@ -54,7 +54,7 @@ export function Footer() {
         </div>
 
         <nav className="psl-footer__links" aria-label={t("footer.legalTitle")}>
-          <Link to="/about">{t("nav.about")}</Link>
+          <Link className="psl-footer__about" to="/about">{t("nav.about")}</Link>
           <Link to="/reviews">{t("nav.reviews")}</Link>
           {retreatsReady ? (
             <Link to="/retreats">{t("nav.events")}</Link>

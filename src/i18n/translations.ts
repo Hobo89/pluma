@@ -175,7 +175,7 @@ export const translations = {
         heading: "Why pluma?",
         imageLabel: "Valencia sky, a swift, or the pluma feather",
         photoAlt: "The pluma feather",
-        body: "Honestly, I liked the sound first.\n\nPluma rolls easily across the languages I speak. Soft, round, a little poetic.\n\nThe feather came later, inspired by the swift in Valencia: light, quick and almost always in motion.\n\nThat’s enough symbolism. Come for the massage.",
+        body: "Honestly, I liked the sound first.\n\npluma rolls easily across the languages I speak. Soft, round, a little poetic.\n\nThe feather came later, inspired by the swift in Valencia: light, quick and almost always in motion.\n\nThat’s enough symbolism. Come for the massage.",
       },
     },
     types: {
@@ -1123,7 +1123,7 @@ export const translations = {
         heading: "¿Por qué pluma?",
         imageLabel: "El cielo de Valencia, un vencejo o la pluma de pluma",
         photoAlt: "La pluma de pluma",
-        body: "La verdad es que primero me gustó cómo sonaba.\n\nPluma fluye bien en los idiomas que hablo. Suave, redonda, un poco poética.\n\nLa pluma llegó después, inspirada en los vencejos de Valencia: ligeros, rápidos y casi siempre en movimiento.\n\nYa está bien de simbolismo. Ven por el masaje.",
+        body: "La verdad es que primero me gustó cómo sonaba.\n\npluma fluye bien en los idiomas que hablo. Suave, redonda, un poco poética.\n\nLa pluma llegó después, inspirada en los vencejos de Valencia: ligeros, rápidos y casi siempre en movimiento.\n\nYa está bien de simbolismo. Ven por el masaje.",
       },
     },
     types: {

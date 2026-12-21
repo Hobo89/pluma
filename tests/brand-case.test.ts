@@ -6,6 +6,13 @@ import { translations as heroCopy } from "../src/pluma-hero/hero.js";
 
 test("public brand copy consistently uses lowercase pluma", () => {
   for (const copy of [translations, voucherTermsEn, heroCopy]) {
-    assert.doesNotMatch(JSON.stringify(copy), /\b(?:Pluma|PLUMA)\b/);
+    JSON.stringify(copy, (key, value) => {
+      if (typeof value === "string") {
+        for (const word of value.match(/\bpluma\b/gi) ?? []) {
+          assert.equal(word, "pluma", `Brand capitalization in ${key}`);
+        }
+      }
+      return value;
+    });
   }
 });

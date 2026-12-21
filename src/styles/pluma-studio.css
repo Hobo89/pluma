@@ -208,7 +208,8 @@
 .psl-footer h2 { color: var(--psl-white); max-width: 25ch; font-size: var(--psl-type-quote); }
 .psl-footer__links { display: flex; flex-wrap: wrap; justify-content: end; gap: 12px 24px; max-width: 360px; }
 .psl-footer__links a { display: inline-flex; min-height: 44px; align-items: center; font-size: var(--psl-type-label); text-transform: uppercase; }
-.psl-footer__links .psl-footer__email-preferences { text-transform: none; }
+.psl-footer__links .psl-footer__email-preferences,
+.psl-footer__links .psl-footer__about:lang(es) { text-transform: none; }
 .psl-footer__utility { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--psl-space-6); margin-top: var(--psl-space-16); padding-top: var(--psl-space-6); border-top: 1px solid rgb(255 255 255 / 20%); font-size: var(--psl-type-label); }
 .psl-footer__wordmark { overflow-wrap: anywhere; padding-top: var(--psl-space-8); color: var(--psl-lime); opacity: .28; font: 400 clamp(60px,13vw,220px)/1 var(--psl-font-body); letter-spacing: -.07em; text-align: center; }
 .psl-field { display: grid; gap: var(--psl-space-2); }
