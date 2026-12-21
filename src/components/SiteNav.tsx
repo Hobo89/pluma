@@ -213,7 +213,7 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
             src={asset("logo-ink.svg")}
             width="1272"
             height="485"
-            alt="Pluma"
+            alt="pluma"
           />
         </Link>
         <nav className="ph-desktop-links" aria-label={t("nav.navigation")}>

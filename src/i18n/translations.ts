@@ -24,7 +24,7 @@ export const translations = {
         pricing: {
           title: "Massage prices in Valencia · pluma",
           description:
-            "See prices for 60-, 90-, and 120-minute massages at Pluma’s quiet home studio in Valencia.",
+            "See prices for 60-, 90-, and 120-minute massages at pluma’s quiet home studio in Valencia.",
         },
         book: {
           title: "Book a massage in Valencia · pluma",
@@ -44,7 +44,7 @@ export const translations = {
         retreatTerms: {
           title: "Retreat cancellation and refunds · pluma",
           description:
-            "Deposit, balance and cancellation terms for Pluma retreat and villa massage bookings.",
+            "Deposit, balance and cancellation terms for pluma retreat and villa massage bookings.",
         },
         notice: {
           title: "Legal notice · pluma",
@@ -68,7 +68,7 @@ export const translations = {
         bonoTerms: {
           title: "Voucher Terms · pluma",
           description:
-            "Terms that apply to Pluma Studio massage vouchers arranged through inquiry.",
+            "Terms that apply to pluma studio massage vouchers arranged through inquiry.",
         },
         notFound: {
           title: "Page not found · pluma",
@@ -86,7 +86,7 @@ export const translations = {
       book: "Book",
       main: "Main",
       navigation: "Main navigation",
-      homeLabel: "Pluma home",
+      homeLabel: "pluma home",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       skipToContent: "Skip to content",
@@ -112,8 +112,8 @@ export const translations = {
       dividerStudio: "Home massage studio",
       dividerCity: "Valencia",
       tagline: "Slow down. Feel at home.",
-      portraitAlt: "Stephen, founder and massage practitioner at Pluma",
-      massageAlt: "A client receiving a gentle head and neck massage at Pluma",
+      portraitAlt: "Stephen, founder and massage practitioner at pluma",
+      massageAlt: "A client receiving a gentle head and neck massage at pluma",
       ariaLabel: "Welcome to pluma",
       book: "Book massage",
       seeStudio: "See the studio",
@@ -172,9 +172,9 @@ export const translations = {
         body: "My relationship with touch started long before I thought about massage professionally.\n\nMy mother was an artist who felt everything intensely, and somehow, even as a kid, I learned that touch could bring grounding for her.\n\nIt stayed with me. Years later, friends began telling me how different they felt after I worked on their necks, shoulders, or backs.\n\nEventually, I paid attention too.",
       },
       why: {
-        heading: "Why Pluma?",
-        imageLabel: "Valencia sky, a swift, or the Pluma feather",
-        photoAlt: "The Pluma feather",
+        heading: "Why pluma?",
+        imageLabel: "Valencia sky, a swift, or the pluma feather",
+        photoAlt: "The pluma feather",
         body: "Honestly, I liked the sound first.\n\nPluma rolls easily across the languages I speak. Soft, round, a little poetic.\n\nThe feather came later, inspired by the swift in Valencia: light, quick and almost always in motion.\n\nThat’s enough symbolism. Come for the massage.",
       },
     },
@@ -335,7 +335,7 @@ export const translations = {
         "Saved your pass or gift card? Open it in your wallet and tap Book. Verify your details if prompted.",
       walletLink: "gifts & passes",
       mapAction: "view studio area",
-      mapTitle: "Map of the Pluma studio area near Central Market, Valencia Old Town",
+      mapTitle: "Map of the pluma studio area near Central Market, Valencia Old Town",
       payAtStudio: "Pay at the studio.",
       bonoRestriction: "Bono: 60/90 min only.",
       moreInfo: "session details, privacy and terms",
@@ -457,7 +457,7 @@ export const translations = {
       heroLine2: "Each session built on the last.",
       heroCta: "Request a card",
       heroOffer: "For you or a gift · From €45 · Save with 5 or 10 sessions",
-      cardAlt: "{design} Pluma card",
+      cardAlt: "{design} pluma card",
       benefitsLabel: "Benefits",
       benefits: {
         rhythm: {
@@ -614,7 +614,7 @@ export const translations = {
           "I bring everything to your venue and fit sessions around your programme, with private massages tailored to each guest.",
         facts: "With Stephen · 3+ guests · 60, 90 or 120 minutes each",
         roomAlt:
-          "The massage room at Pluma, with the treatment table, towels and candlelight",
+          "The massage room at pluma, with the treatment table, towels and candlelight",
         poolAlt: "Stephen arriving with a massage table beside a pool",
         handsAlt: "A head resting in Stephen’s hands during a massage",
       },
@@ -685,7 +685,7 @@ export const translations = {
         },
       },
       home: {
-        title: "Pluma, brought to your retreat",
+        title: "pluma, brought to your retreat",
         body: "A complete massage experience for art and well-being retreats and private villa stays across the Valencian region. Attentive treatments for your guests, with the setup taken care of.",
         link: "Explore retreats & events",
       },
@@ -777,7 +777,7 @@ export const translations = {
     legal: {
       notice: "Legal notice",
       privacy: "Privacy policy",
-      emailPreferences: "Pluma email preferences",
+      emailPreferences: "pluma email preferences",
       cookies: "Cookie policy",
       terms: "Booking terms",
       bonoTerms: "Voucher Terms",
@@ -833,12 +833,12 @@ export const translations = {
           "Please do not send health information through the booking form or by email. Ordinary booking does not provide a lawful condition for processing health data. If a separate intake process is introduced, it will have its own explanation and safeguards.",
         marketingTitle: "Marketing",
         marketingBody:
-          "You can opt in to useful booking and card updates, Pluma offers and gift ideas, or both. We use your verified email address to send the updates you choose, with up to two optional emails a month in total. Booking, making a purchase or receiving a gift does not subscribe you.",
+          "You can opt in to useful booking and card updates, pluma offers and gift ideas, or both. We use your verified email address to send the updates you choose, with up to two optional emails a month in total. Booking, making a purchase or receiving a gift does not subscribe you.",
         marketingChoices:
           "We keep a record of what you chose, when and where you chose it, the notice you saw and any later withdrawal. You can change your choices or withdraw consent at any time using the unsubscribe link in any optional email or by writing to {email}. You will still receive essential messages about your bookings and purchases.",
         giftRecipientTitle: "When someone sends you a gift",
         giftRecipientBody:
-          "The person who arranged your gift may give Pluma your name and contact details. We use the details they provide to deliver the gift and help you use it. If you want optional Pluma updates, you can choose them yourself.",
+          "The person who arranged your gift may give pluma your name and contact details. We use the details they provide to deliver the gift and help you use it. If you want optional pluma updates, you can choose them yourself.",
         rightsTitle: "Your rights",
         rightsBody:
           "You can request access, rectification, erasure, restriction, portability or object to processing by emailing {email}. You can also complain to the Spanish Data Protection Agency (AEPD).",
@@ -971,7 +971,7 @@ export const translations = {
         pricing: {
           title: "Precios de masaje en Valencia · pluma",
           description:
-            "Consulta los precios de los masajes de 60, 90 y 120 minutos en el estudio de Pluma en Valencia.",
+            "Consulta los precios de los masajes de 60, 90 y 120 minutos en el estudio de pluma en Valencia.",
         },
         book: {
           title: "Reservar un masaje en Valencia · pluma",
@@ -991,7 +991,7 @@ export const translations = {
         retreatTerms: {
           title: "Cancelación y reembolso de retiros · pluma",
           description:
-            "Señal, resto y condiciones de cancelación para reservas de masaje en retiros y villas de Pluma.",
+            "Señal, resto y condiciones de cancelación para reservas de masaje en retiros y villas de pluma.",
         },
         notice: {
           title: "Aviso legal · pluma",
@@ -1015,7 +1015,7 @@ export const translations = {
         bonoTerms: {
           title: "Condiciones de los bonos · pluma",
           description:
-            "Condiciones aplicables a los bonos de masaje de Pluma Studio.",
+            "Condiciones aplicables a los bonos de masaje de pluma studio.",
         },
         notFound: {
           title: "Página no encontrada · pluma",
@@ -1033,7 +1033,7 @@ export const translations = {
       book: "Reservar",
       main: "Principal",
       navigation: "Navegación principal",
-      homeLabel: "Inicio de Pluma",
+      homeLabel: "Inicio de pluma",
       openMenu: "Abrir menú",
       closeMenu: "Cerrar menú",
       skipToContent: "Saltar al contenido",
@@ -1059,8 +1059,8 @@ export const translations = {
       dividerStudio: "Estudio de masaje en casa",
       dividerCity: "Valencia",
       tagline: "Ve despacio. Siéntete en casa.",
-      portraitAlt: "Stephen, fundador y masajista de Pluma",
-      massageAlt: "Una clienta recibe un masaje suave de cabeza y cuello en Pluma",
+      portraitAlt: "Stephen, fundador y masajista de pluma",
+      massageAlt: "Una clienta recibe un masaje suave de cabeza y cuello en pluma",
       ariaLabel: "Bienvenida a pluma",
       book: "Reservar masaje",
       seeStudio: "Ver el estudio",
@@ -1120,9 +1120,9 @@ export const translations = {
         body: "Mi relación con el contacto empezó mucho antes de que pensara en dedicarme profesionalmente al masaje.\n\nMi madre era artista y sentía todo con mucha intensidad. De alguna manera, incluso de niño, aprendí que el contacto podía ayudarla a volver a tierra.\n\nAquello se quedó conmigo. Años después, mis amigos empezaron a contarme lo distintos que se sentían cuando les trabajaba el cuello, los hombros o la espalda.\n\nAl final, yo también presté atención.",
       },
       why: {
-        heading: "¿Por qué Pluma?",
-        imageLabel: "El cielo de Valencia, un vencejo o la pluma de Pluma",
-        photoAlt: "La pluma de Pluma",
+        heading: "¿Por qué pluma?",
+        imageLabel: "El cielo de Valencia, un vencejo o la pluma de pluma",
+        photoAlt: "La pluma de pluma",
         body: "La verdad es que primero me gustó cómo sonaba.\n\nPluma fluye bien en los idiomas que hablo. Suave, redonda, un poco poética.\n\nLa pluma llegó después, inspirada en los vencejos de Valencia: ligeros, rápidos y casi siempre en movimiento.\n\nYa está bien de simbolismo. Ven por el masaje.",
       },
     },
@@ -1287,7 +1287,7 @@ export const translations = {
       walletLink: "regalos y bonos",
       mapAction: "ver zona del estudio",
       mapTitle:
-        "Mapa de la zona del estudio de Pluma cerca del Mercado Central, casco antiguo de Valencia",
+        "Mapa de la zona del estudio de pluma cerca del Mercado Central, casco antiguo de Valencia",
       payAtStudio: "Pago en el estudio.",
       bonoRestriction: "Bono: solo 60/90 min.",
       moreInfo: "detalles de la sesión, privacidad y condiciones",
@@ -1409,7 +1409,7 @@ export const translations = {
       heroLine2: "Cada sesión parte de la anterior.",
       heroCta: "Solicita una tarjeta",
       heroOffer: "Para ti o para regalar · Desde 45 € · Ahorra con 5 o 10 sesiones",
-      cardAlt: "Tarjeta Pluma {design}",
+      cardAlt: "Tarjeta pluma {design}",
       benefitsLabel: "Beneficios",
       benefits: {
         rhythm: {
@@ -1567,7 +1567,7 @@ export const translations = {
           "Lo llevo todo a tu espacio y adapto las sesiones a vuestro programa, con masajes privados y personalizados para cada invitado.",
         facts: "Con Stephen · Desde 3 personas · 60, 90 o 120 minutos por persona",
         roomAlt:
-          "La sala de masaje de Pluma, con la camilla, las toallas y la luz de las velas",
+          "La sala de masaje de pluma, con la camilla, las toallas y la luz de las velas",
         poolAlt: "Stephen llega con una camilla de masaje junto a una piscina",
         handsAlt: "Una cabeza descansa entre las manos de Stephen durante un masaje",
       },
@@ -1638,7 +1638,7 @@ export const translations = {
         },
       },
       home: {
-        title: "Pluma, en tu retiro",
+        title: "pluma, en tu retiro",
         body: "Una experiencia de masaje completa para retiros de arte y bienestar y estancias privadas en villa por la Comunitat Valenciana. Tratamientos atentos para tus invitados, con el montaje resuelto.",
         link: "Ver retiros y eventos",
       },
@@ -1730,7 +1730,7 @@ export const translations = {
     legal: {
       notice: "Aviso legal",
       privacy: "Política de privacidad",
-      emailPreferences: "Preferencias de correo de Pluma",
+      emailPreferences: "Preferencias de correo de pluma",
       cookies: "Política de cookies",
       terms: "Condiciones de reserva",
       bonoTerms: "Condiciones de los bonos",
@@ -1786,12 +1786,12 @@ export const translations = {
           "Por favor, no envíes información médica a través del formulario de reserva ni por correo. Una reserva ordinaria no aporta una condición lícita para tratar datos de salud. Si se introduce un proceso específico, tendrá su propia explicación y garantías.",
         marketingTitle: "Comunicaciones comerciales",
         marketingBody:
-          "Puedes elegir recibir novedades para reservar y usar tu tarjeta, ofertas e ideas para regalar de Pluma, o ambas opciones. Usamos tu correo electrónico verificado para enviarte las novedades que elijas, con un máximo de dos correos opcionales al mes en total. Reservar, hacer una compra o recibir un regalo no te suscribe.",
+          "Puedes elegir recibir novedades para reservar y usar tu tarjeta, ofertas e ideas para regalar de pluma, o ambas opciones. Usamos tu correo electrónico verificado para enviarte las novedades que elijas, con un máximo de dos correos opcionales al mes en total. Reservar, hacer una compra o recibir un regalo no te suscribe.",
         marketingChoices:
           "Guardamos un registro de tus preferencias, de cuándo y dónde las elegiste, del aviso que viste y de cualquier retirada posterior. Puedes cambiar tus preferencias o retirar el consentimiento en cualquier momento mediante el enlace de baja de cualquier correo opcional o escribiendo a {email}. Seguirás recibiendo los mensajes necesarios sobre tus reservas y compras.",
         giftRecipientTitle: "Cuando alguien te envía un regalo",
         giftRecipientBody:
-          "La persona que hizo el regalo puede facilitar a Pluma tu nombre y tus datos de contacto. Usamos los datos que nos facilita para entregarte el regalo y ayudarte a utilizarlo. Si quieres recibir novedades de Pluma, puedes elegirlas tú.",
+          "La persona que hizo el regalo puede facilitar a pluma tu nombre y tus datos de contacto. Usamos los datos que nos facilita para entregarte el regalo y ayudarte a utilizarlo. Si quieres recibir novedades de pluma, puedes elegirlas tú.",
         rightsTitle: "Tus derechos",
         rightsBody:
           "Puedes solicitar acceso, rectificación, supresión, limitación, portabilidad u oponerte al tratamiento escribiendo a {email}. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).",

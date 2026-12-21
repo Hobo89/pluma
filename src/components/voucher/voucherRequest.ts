@@ -34,7 +34,7 @@ export type VoucherRequest = {
 
 type FailureCode = "invalid" | "challenge" | "offline" | "retry" | "checking" | "changed";
 export type VoucherResponse =
-  | { ok: true; reference: string }
+  | { ok: true; reference: string; buyerConfirmation?: "sent" | "queued" }
   | { ok: false; code: FailureCode; reference?: string; certainty: "not-created" | "not-attempted" | "unknown" };
 
 export async function sendVoucherRequest(order: VoucherRequest, key: string, token: string): Promise<VoucherResponse> {
@@ -50,7 +50,10 @@ export async function sendVoucherRequest(order: VoucherRequest, key: string, tok
     });
     const data = await response.json();
     const reference = typeof data.reference === "string" && referencePattern.test(data.reference) ? data.reference : undefined;
-    if (response.ok && reference && ["sent", "queued"].includes(data.notification)) return { ok: true, reference };
+    if (response.ok && reference && ["sent", "queued"].includes(data.notification)) {
+      const buyerConfirmation = data.buyerConfirmation === "sent" || data.buyerConfirmation === "queued" ? data.buyerConfirmation : undefined;
+      return { ok: true, reference, buyerConfirmation };
+    }
     if (data.editable === true && ["invalid", "retry"].includes(data.code)) {
       return { ok: false, code: data.code, reference, certainty: "not-created" };
     }

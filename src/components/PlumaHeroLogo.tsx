@@ -97,7 +97,7 @@ export function PlumaHeroLogo({
       viewBox={box.viewBox}
       fill="none"
       role="img"
-      aria-label="Pluma"
+      aria-label="pluma"
       xmlns="http://www.w3.org/2000/svg"
     >
       {markOnly ? null : (

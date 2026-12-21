@@ -309,12 +309,19 @@ export function VoucherFlow() {
           <p className="vflow-result-intro">
             {result.ok
               ? gift
-                ? t("Thank you for choosing Pluma. I’ll email you within one business day to arrange payment and delivery.", "Gracias por elegir Pluma. Te escribiré en un día laborable para organizar el pago y la entrega.")
-                : t("Thank you for choosing Pluma. I’ll email you within one business day to arrange payment and confirm your pass.", "Gracias por elegir Pluma. Te escribiré en un día laborable para organizar el pago y confirmar tu bono.")
+                ? t("Thank you for choosing pluma. I’ll be in touch within one business day to arrange payment and delivery.", "Gracias por elegir pluma. Te escribiré en un día laborable para organizar el pago y la entrega.")
+                : t("Thank you for choosing pluma. I’ll be in touch within one business day to arrange payment and confirm your pass.", "Gracias por elegir pluma. Te escribiré en un día laborable para organizar el pago y confirmar tu bono.")
               : result.invalid && result.editable
-                ? t("Your details are still here. Please review them and try again.", "Conservamos tus datos. Revísalos y vuelve a intentarlo.")
-                : t("Your details are still here. Please try again.", "Conservamos tus datos. Vuelve a intentarlo.")}
+                ? t("Your details are still here. Please review them and try again.", "Tus datos siguen aquí. Revísalos y vuelve a intentarlo.")
+                : t("Your details are still here. Please try again.", "Tus datos siguen aquí. Vuelve a intentarlo.")}
           </p>
+          {result.ok && result.buyerConfirmation ? (
+            <p className="vflow-result-email">
+              {result.buyerConfirmation === "sent"
+                ? t("A confirmation email with your reference has been sent.", "Te he enviado un correo de confirmación con tu referencia.")
+                : t("A confirmation email with your reference is on its way.", "Recibirás un correo de confirmación con tu referencia.")}
+            </p>
+          ) : null}
           {result.ok || result.reference ? (
             <div className="vflow-result-summary">
               <img src={cardSrc(path.design)} alt="" />

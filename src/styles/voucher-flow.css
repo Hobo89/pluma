@@ -341,6 +341,11 @@
   font-size: var(--psl-type-lead);
   line-height: var(--psl-type-lead-lh);
 }
+.vflow-result-email {
+  margin: -8px auto 24px;
+  color: var(--psl-muted);
+  font-size: 15px;
+}
 .vflow-result-summary {
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr) auto;

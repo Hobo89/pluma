@@ -12,10 +12,10 @@ export const translations = {
     menu: 'Menu',
     close: 'Close menu',
     navigation: 'Main navigation',
-    home: 'Pluma home',
+    home: 'pluma home',
     pause: 'Pause motion',
     play: 'Play motion',
-    photoAlt: 'A client receiving a gentle head and neck massage at Pluma',
+    photoAlt: 'A client receiving a gentle head and neck massage at pluma',
     language: 'Language',
   },
   es: {
@@ -29,10 +29,10 @@ export const translations = {
     menu: 'Menú',
     close: 'Cerrar menú',
     navigation: 'Navegación principal',
-    home: 'Inicio de Pluma',
+    home: 'Inicio de pluma',
     pause: 'Pausar movimiento',
     play: 'Reproducir movimiento',
-    photoAlt: 'Una clienta recibe un suave masaje de cabeza y cuello en Pluma',
+    photoAlt: 'Una clienta recibe un suave masaje de cabeza y cuello en pluma',
     language: 'Idioma',
   },
 };
@@ -173,14 +173,14 @@ export function heroMarkup(options = {}) {
   const text = (key) => escape(t[key]);
   const link = (key) => escape(c.links[key]);
   const poster = assetURL(c.assetBase, c.videos[0]?.poster || 'hero-sky-desktop-poster.jpg');
-  const logo = `<img src="${a('logo')}" width="1272" height="485" alt="Pluma">`;
-  return `<section class="ph-hero" aria-label="Pluma" lang="${escape(c.language)}" data-phase="preparing" style="--ph-poster:${escape(cssURL(poster))};--ph-feather:${escape(cssURL(assetURL(c.assetBase, c.assets.feather)))};--ph-photo-mask:${escape(cssURL(assetURL(c.assetBase, c.assets.photoMask)))}">
+  const logo = `<img src="${a('logo')}" width="1272" height="485" alt="pluma">`;
+  return `<section class="ph-hero" aria-label="pluma" lang="${escape(c.language)}" data-phase="preparing" style="--ph-poster:${escape(cssURL(poster))};--ph-feather:${escape(cssURL(assetURL(c.assetBase, c.assets.feather)))};--ph-photo-mask:${escape(cssURL(assetURL(c.assetBase, c.assets.photoMask)))}">
   <div class="ph-media" aria-hidden="true"><video class="ph-video" muted playsinline loop preload="none" poster="${escape(poster)}" tabindex="-1"></video></div>
   <svg class="ph-definitions" width="0" height="0" aria-hidden="true"><defs><clipPath class="ph-clip" clipPathUnits="userSpaceOnUse"><path d="${FEATHER_PATH}"></path></clipPath></defs></svg>
   <div class="ph-composition">
     <div class="ph-brand">
       <p class="ph-eyebrow" data-ph-label="eyebrow">${text('eyebrow')}</p>
-      <h1><img src="${a('wordmark')}" alt="Pluma" width="1015" height="350"></h1>
+      <h1><img src="${a('wordmark')}" alt="pluma" width="1015" height="350"></h1>
     </div>
     <div class="ph-feather-slot" aria-hidden="true"></div>
     <figure class="ph-massage"><img class="ph-massage-photo" src="${a('massage')}" srcset="${a('massageSmall')} 640w, ${a('massageMedium')} 1280w, ${a('massage')} 1920w" sizes="(max-width: 699px) 92vw, min(72vw, 980px)" width="2176" height="1014" alt="${text('photoAlt')}" decoding="async" fetchpriority="high"></figure>

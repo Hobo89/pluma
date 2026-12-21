@@ -77,7 +77,7 @@ export function Footer() {
                 {t(key)}
               </Link>
             ))}
-          <a href={`${site.clientUpdatesUrl}?lang=${language}`}>
+          <a className="psl-footer__email-preferences" href={`${site.clientUpdatesUrl}?lang=${language}`}>
             {t("legal.emailPreferences")}
           </a>
         </nav>
