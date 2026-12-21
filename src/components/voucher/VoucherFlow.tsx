@@ -10,6 +10,7 @@ import {
 import { useLanguage } from "../../context/LanguageContext";
 import type { Language } from "../../i18n/translations";
 import { formatPercent, formatPrice } from "../../lib/money";
+import { loadVoucherChallenge, sendVoucherRequest, voucherChallenge, type VoucherRequest, type VoucherResponse } from "./voucherRequest";
 
 const DESIGNS = [
   "Fire Sea",
@@ -26,7 +27,6 @@ const WATER = "/pluma-hero/assets/hero-water-mobile.mp4";
 const WATER_POSTER = "/pluma-hero/assets/hero-water-mobile-poster.jpg";
 const TREES = "/pluma-hero/assets/hero-trees-mobile.mp4";
 const TREES_POSTER = "/pluma-hero/assets/hero-trees-mobile-poster.jpg";
-const FEATHER = "/pluma-hero/assets/feather-nav.svg";
 
 type Kind = "gift" | "self";
 type Step = 0 | 1 | 2 | 3 | 4 | 5;
@@ -43,7 +43,7 @@ type FormState = {
   last: string;
   email: string;
   phone: string;
-  emailLanguage: "English" | "Español";
+  emailLanguage: "English" | "Español" | "Français";
   recipient: string;
   surname: string;
   destination: "buyer" | "direct";
@@ -80,6 +80,9 @@ const EMPTY: FormState = {
   message: "",
   date: "",
 };
+
+type RequestAttempt = { key: string; order: VoucherRequest; uncertain: boolean; reference?: string };
+type Result = Extract<VoucherResponse, { ok: true }> | { ok: false; editable: boolean; invalid: boolean; reference?: string };
 
 function cardSrc(index: number) {
   return `/vouchers/card${index}.webp`;
@@ -128,6 +131,9 @@ export function VoucherFlow() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const giftVideo = useRef<HTMLVideoElement>(null);
   const selfVideo = useRef<HTMLVideoElement>(null);
+  const challengeRef = useRef<HTMLDivElement>(null);
+  const attemptRef = useRef<RequestAttempt | null>(null);
+  const sendingRef = useRef(false);
   const whoLabel = useId();
 
   const [kind, setKind] = useState<Kind>("gift");
@@ -137,6 +143,8 @@ export function VoucherFlow() {
   const [returnToReview, setReturnToReview] = useState(false);
   const [playing, setPlaying] = useState(!reduce.current);
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [result, setResult] = useState<Result | null>(null);
   const [form, setForm] = useState<FormState>(() => ({
     ...EMPTY,
     emailLanguage: language === "es" ? "Español" : "English",
@@ -162,8 +170,19 @@ export function VoucherFlow() {
   useEffect(() => {
     if (step === 0) return;
     headingRef.current?.focus({ preventScroll: true });
-    const behavior = reduce.current ? "auto" : "smooth";
+    if (step === 5) {
+      // The form can be scrolled far down when the response arrives. Present
+      // the new screen from its top, including the status and heading.
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      const frame = window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+      return () => window.cancelAnimationFrame(frame);
+    }
+    const behavior = reduce.current ? "instant" : "smooth";
     window.scrollTo({ top: 0, left: 0, behavior });
+  }, [step, result]);
+
+  useEffect(() => {
+    if (step === 4) void loadVoucherChallenge().catch(() => undefined);
   }, [step]);
 
   const chooseKind = (next: Kind) => {
@@ -182,6 +201,7 @@ export function VoucherFlow() {
   };
 
   const openStep = (next: Step, backToReview = false) => {
+    if (sendingRef.current) return;
     setError("");
     setReturnToReview(backToReview);
     setStep(next);
@@ -205,6 +225,7 @@ export function VoucherFlow() {
   };
 
   const retreat = () => {
+    if (sendingRef.current) return;
     setError("");
     if (returnToReview) {
       setReturnToReview(false);
@@ -217,30 +238,122 @@ export function VoucherFlow() {
 
   const patch = (partial: Partial<FormState>) => setForm((current) => ({ ...current, ...partial }));
 
-  if (step === 5) {
+  const submitRequest = async () => {
+    if (sendingRef.current || !price) return;
+    if (!attemptRef.current) {
+      for (const target of sequence) {
+        const problem = validate(target, form, gift, t);
+        if (problem) {
+          setReturnToReview(true);
+          setStep(target);
+          setError(problem);
+          return;
+        }
+      }
+      attemptRef.current = {
+        key: crypto.randomUUID(),
+        order: requestPayload(kind, path, price.cents, form, language),
+        uncertain: false,
+      };
+    }
+
+    const attempt = attemptRef.current;
+    sendingRef.current = true;
+    setSending(true);
+    try {
+      if (!challengeRef.current) throw new Error("Verification unavailable");
+      const token = await voucherChallenge(challengeRef.current, language);
+      const response = await sendVoucherRequest(attempt.order, attempt.key, token);
+      if (response.ok) {
+        setResult(response);
+        attemptRef.current = null;
+        setForm({ ...EMPTY, emailLanguage: language === "es" ? "Español" : "English" });
+      } else {
+        attempt.uncertain = response.certainty === "unknown" || (attempt.uncertain && response.certainty === "not-attempted");
+        attempt.reference = response.reference ?? attempt.reference;
+        setResult({ ok: false, editable: !attempt.uncertain, invalid: response.code === "invalid", reference: attempt.reference });
+      }
+    } catch {
+      setResult({ ok: false, editable: !attempt.uncertain, invalid: false, reference: attempt.reference });
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+      setStep(5);
+    }
+  };
+
+  const reviewAgain = () => {
+    attemptRef.current = null;
+    setResult(null);
+    openStep(4);
+  };
+
+  const startAgain = () => {
+    attemptRef.current = null;
+    setResult(null);
+    setForm({ ...EMPTY, emailLanguage: language === "es" ? "Español" : "English" });
+    openStep(0);
+    window.scrollTo({ top: 0, behavior: reduce.current ? "instant" : "smooth" });
+  };
+
+  if (step === 5 && result && price) {
     return (
       <div className={`vflow${gift ? "" : " is-personal"}`}>
-        <div className="vflow-form">
-          <div className="vflow-sent">
-            <img src={FEATHER} width={1253} height={132} alt="" />
-            <h2>{t("Email ready to send", "Correo listo para enviar")}</h2>
-            <p>{summaryLine(kind, path, price, language)}</p>
-            <strong>{t("No payment has been taken", "No se ha cobrado nada")}</strong>
-            <p>
-              {t(
-                "Send the email that just opened. I’ll reply within one business day to confirm payment and delivery.",
-                "Envía el correo que se acaba de abrir. Te responderé en un día laborable para confirmar el pago y la entrega.",
-              )}
-            </p>
-            <p>
-              {t("For changes, email", "Para cambios, escribe a")}{" "}
-              <a href="mailto:stephen@pluma.life">stephen@pluma.life</a>.
-            </p>
-            <button className="vflow-cta" type="button" onClick={() => openStep(0)}>
-              {t("Back to gifts & passes", "Volver a regalos y bonos")}
-            </button>
-          </div>
-        </div>
+        <section className={`vflow-result${result.ok ? "" : " is-error"}`} aria-labelledby="voucher-result-heading" aria-busy={sending}>
+          <div className="vflow-result-mark" aria-hidden="true">{result.ok ? "✓" : "!"}</div>
+          <h1 id="voucher-result-heading" tabIndex={-1} ref={headingRef}>
+            {result.ok
+              ? gift ? t("Gift request received", "Solicitud de regalo recibida") : t("Pass request received", "Solicitud de bono recibida")
+              : t("I couldn’t confirm your request", "No he podido confirmar tu solicitud")}
+          </h1>
+          <p className="vflow-result-intro">
+            {result.ok
+              ? gift
+                ? t("Thank you for choosing Pluma. I’ll email you within one business day to arrange payment and delivery.", "Gracias por elegir Pluma. Te escribiré en un día laborable para organizar el pago y la entrega.")
+                : t("Thank you for choosing Pluma. I’ll email you within one business day to arrange payment and confirm your pass.", "Gracias por elegir Pluma. Te escribiré en un día laborable para organizar el pago y confirmar tu bono.")
+              : result.invalid && result.editable
+                ? t("Your details are still here. Please review them and try again.", "Conservamos tus datos. Revísalos y vuelve a intentarlo.")
+                : t("Your details are still here. Please try again.", "Conservamos tus datos. Vuelve a intentarlo.")}
+          </p>
+          {result.ok || result.reference ? (
+            <div className="vflow-result-summary">
+              <img src={cardSrc(path.design)} alt="" />
+              <div>
+                <strong>{gift ? t("Massage gift", "Regalo de masaje") : t("Massage pass", "Bono de masaje")}</strong>
+                <span>{path.count} × {path.minutes} min</span>
+                {result.reference ? <small>{t("Reference", "Referencia")} · {result.reference}</small> : null}
+              </div>
+              <strong className="vflow-result-price">{formatPrice(price.cents, language)}</strong>
+            </div>
+          ) : null}
+          <p className="vflow-result-payment">{t("No payment has been taken.", "Aún no se ha realizado ningún cobro.")}</p>
+          {result.ok ? (
+            <div className="vflow-result-actions">
+              <button className="vflow-cta" type="button" onClick={startAgain}>
+                {t("Back to gifts & passes", "Volver a regalos y bonos")}
+              </button>
+              {gift ? <Link className="vflow-secondary" to="/book">{t("Book a massage for myself", "Reservar un masaje para mí")}</Link> : null}
+            </div>
+          ) : (
+            <>
+              <div className="vflow-challenge" ref={challengeRef} />
+              <div className="vflow-result-actions">
+                <button className="vflow-cta" type="button" onClick={() => void submitRequest()} disabled={sending}>
+                  {sending ? t("Sending request…", "Enviando solicitud…") : t("Try again", "Volver a intentar")}
+                </button>
+                {result.editable ? (
+                  <button className="vflow-secondary" type="button" onClick={reviewAgain} disabled={sending}>
+                    {t("Review my details", "Revisar mis datos")}
+                  </button>
+                ) : null}
+              </div>
+            </>
+          )}
+          <p className="vflow-result-contact">
+            {result.ok ? t("Need to make a change?", "¿Necesitas hacer algún cambio?") : t("Still having trouble?", "¿Sigue fallando?")}{" "}
+            <a href="mailto:stephen@pluma.life">{t("Email me", "Escríbeme")}</a>.
+          </p>
+        </section>
       </div>
     );
   }
@@ -378,8 +491,6 @@ export function VoucherFlow() {
           ? t("Gift delivery", "Entrega del regalo")
           : t("Review your request", "Revisa tu solicitud");
 
-  const mail = mailto(kind, path, price, form, language);
-
   return (
     <div className={`vflow${gift ? "" : " is-personal"}`}>
       <div className="vflow-flow">
@@ -390,18 +501,18 @@ export function VoucherFlow() {
         </aside>
         <form
           className="vflow-form"
+          aria-busy={sending}
           onSubmit={(event) => {
             event.preventDefault();
             if (step === 4) {
-              window.location.href = mail;
-              setStep(5);
+              void submitRequest();
               return;
             }
             advance();
           }}
         >
           <div className="vflow-top">
-            <button className="vflow-back" type="button" onClick={retreat}>
+            <button className="vflow-back" type="button" onClick={retreat} disabled={sending}>
               {t("Back", "Atrás")}
             </button>
             <span>
@@ -432,6 +543,7 @@ export function VoucherFlow() {
               price={price}
               form={form}
               onEdit={(target) => openStep(target, true)}
+              disabled={sending}
               t={t}
             />
           ) : null}
@@ -439,9 +551,12 @@ export function VoucherFlow() {
             {error}
           </p>
           {step === 4 ? (
-            <a className="vflow-cta" href={mail} onClick={() => setStep(5)}>
-              {gift ? t("Request a gift", "Solicitar un regalo") : t("Request my pass", "Solicitar mi bono")}
-            </a>
+            <>
+              <div className="vflow-challenge" ref={challengeRef} />
+              <button className="vflow-cta" type="submit" disabled={sending}>
+                {sending ? t("Sending request…", "Enviando solicitud…") : gift ? t("Send gift request", "Enviar solicitud de regalo") : t("Send pass request", "Enviar solicitud de bono")}
+              </button>
+            </>
           ) : (
             <button className="vflow-cta" type="submit">
               {returnToReview ? t("Save changes", "Guardar cambios") : t("Continue", "Continuar")}
@@ -634,6 +749,7 @@ function DetailsStep({
         >
           <option value="English">English</option>
           <option value="Español">Español</option>
+          <option value="Français">Français</option>
         </select>
       </Field>
       <p className="vflow-hint">
@@ -731,7 +847,7 @@ function DeliveryStep({
         <textarea value={form.message} maxLength={800} onChange={(event) => onChange({ message: event.target.value })} />
       </Field>
       <Field label={`${t("Preferred delivery date", "Fecha de entrega preferida")} (${t("optional", "opcional")})`}>
-        <input type="date" value={form.date} onChange={(event) => onChange({ date: event.target.value })} />
+        <input type="date" min={madridDay()} value={form.date} onChange={(event) => onChange({ date: event.target.value })} />
       </Field>
       <p className="vflow-hint">
         {t(
@@ -750,6 +866,7 @@ function Review({
   price,
   form,
   onEdit,
+  disabled,
   t,
 }: {
   language: Language;
@@ -758,6 +875,7 @@ function Review({
   price: { cents: number; saved: number };
   form: FormState;
   onEdit: (step: Step) => void;
+  disabled: boolean;
   t: (en: string, es: string) => string;
 }) {
   const colors = [resolvedColor(form, 0), resolvedColor(form, 1)].filter(Boolean).map((value) => colorLabel(language, value));
@@ -768,22 +886,23 @@ function Review({
   return (
     <div>
       <img className="vflow-thumb" src={cardSrc(path.design)} alt={DESIGNS[path.design]} />
-      <Group title={kind === "gift" ? t("Gift", "Regalo") : t("My pass", "Mi bono")} onEdit={() => onEdit(0)} editLabel={t("Edit", "Editar")}>
+      <Group title={kind === "gift" ? t("Gift", "Regalo") : t("My pass", "Mi bono")} onEdit={() => onEdit(0)} editLabel={t("Edit", "Editar")} disabled={disabled}>
         {`${summaryLine(kind, path, price, language)}${price.saved > 0 ? `\n${t("You save", "Ahorras")} ${formatPrice(price.saved, language)}` : ""}`}
       </Group>
-      <Group title={t("Design", "Diseño")} onEdit={() => onEdit(1)} editLabel={t("Edit", "Editar")}>
+      <Group title={t("Design", "Diseño")} onEdit={() => onEdit(1)} editLabel={t("Edit", "Editar")} disabled={disabled}>
         {[DESIGNS[path.design], form.words.trim(), colors.join(", ")].filter(Boolean).join("\n")}
       </Group>
-      <Group title={t("Your details", "Tus datos")} onEdit={() => onEdit(2)} editLabel={t("Edit", "Editar")}>
+      <Group title={t("Your details", "Tus datos")} onEdit={() => onEdit(2)} editLabel={t("Edit", "Editar")} disabled={disabled}>
         {[`${form.first} ${form.last}`.trim(), form.email.trim(), form.phone.trim(), form.emailLanguage].filter(Boolean).join("\n")}
       </Group>
       {kind === "gift" ? (
-        <Group title={t("Gift delivery", "Entrega del regalo")} onEdit={() => onEdit(3)} editLabel={t("Edit", "Editar")}>
+        <Group title={t("Gift delivery", "Entrega del regalo")} onEdit={() => onEdit(3)} editLabel={t("Edit", "Editar")} disabled={disabled}>
           {[
             `${form.recipient} ${form.surname}`.trim(),
             form.recipientPhone.trim(),
             `${destination}${form.destination === "direct" && form.recipientEmail ? ` · ${form.recipientEmail.trim()}` : ""}`,
             `${t("Group gift", "Regalo en grupo")} · ${form.multiple === "Yes" ? t("Yes", "Sí") : "No"}`,
+            form.multiple === "Yes" && form.include === "Yes" ? `${t("Delivery CC", "Copia de la entrega")} · ${form.cc.trim()}` : "",
             form.gifters.trim() ? `${t("From", "De")} ${form.gifters.trim()}` : "",
             form.message.trim() ? `“${form.message.trim()}”` : "",
             form.date ? `${t("Preferred date", "Fecha preferida")} · ${form.date}` : t("After payment and review", "Tras el pago y la revisión"),
@@ -812,17 +931,19 @@ function Group({
   children,
   onEdit,
   editLabel,
+  disabled,
 }: {
   title: string;
   children: string;
   onEdit: () => void;
   editLabel: string;
+  disabled: boolean;
 }) {
   return (
     <section className="vflow-group">
       <div className="vflow-group-head">
         <h2>{title}</h2>
-        <button className="vflow-edit" type="button" onClick={onEdit} aria-label={`${editLabel} ${title}`}>
+        <button className="vflow-edit" type="button" onClick={onEdit} aria-label={`${editLabel} ${title}`} disabled={disabled}>
           {editLabel}
         </button>
       </div>
@@ -848,59 +969,82 @@ function validate(
   gift: boolean,
   t: (en: string, es: string) => string,
 ) {
-  const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  const emailOk = (value: string) => /^[^\s@,;:<>"]+@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(value.trim().toLowerCase());
+  const phoneOk = (value: string) => !value.trim() || (/^\+?[\d ().-]+$/.test(value.trim()) && /^\d{7,15}$/.test(value.replace(/\D/g, "")));
+  const textOk = (value: string) => !/[<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(value);
   if (step === 1) {
-    if (!form.words.trim()) return t("Add a word or two for the design.", "Añade una o dos palabras para el diseño.");
+    if (!/\p{L}/u.test(form.words)) return t("Add a word or two for the design.", "Añade una o dos palabras para el diseño.");
+    if (!textOk(form.words)) return t("Check the words for your design.", "Revisa las palabras para el diseño.");
     if (form.color0 === "custom" && !form.custom0.trim()) return t("Add the first custom colour.", "Añade el primer color.");
     if (form.color1 === "custom" && !form.custom1.trim()) return t("Add the second custom colour.", "Añade el segundo color.");
     const a = resolvedColor(form, 0).toLowerCase();
     const b = resolvedColor(form, 1).toLowerCase();
+    const colorOk = (value: string) => !value || /^(#[\da-f]{3}(?:[\da-f]{3})?|[\p{L}\p{M}][\p{L}\p{M} ’'-]*)$/iu.test(value);
+    if (!colorOk(a) || !colorOk(b)) return t("Enter a colour name or a valid hex code.", "Introduce un nombre de color o un código hexadecimal válido.");
     if (a && b && a === b) return t("Choose two different colours.", "Elige dos colores distintos.");
   }
   if (step === 2) {
     if (!form.first.trim() || !form.last.trim()) return t("Add your first and last name.", "Añade tu nombre y tus apellidos.");
-    if (!emailOk(form.email.trim())) return t("Add a valid email address.", "Añade un correo válido.");
+    if (!textOk(form.first) || !textOk(form.last)) return t("Check your first and last name.", "Revisa tu nombre y tus apellidos.");
+    if (!emailOk(form.email)) return t("Add a valid email address.", "Añade un correo válido.");
+    if (!phoneOk(form.phone)) return t("Check your phone number, or leave it blank.", "Revisa tu teléfono o déjalo en blanco.");
   }
   if (step === 3 && gift) {
     if (!form.recipient.trim()) return t("Add the recipient’s first name.", "Añade el nombre de quien recibe el regalo.");
-    if (form.destination === "direct" && !emailOk(form.recipientEmail.trim())) {
+    if (form.destination === "direct" && !emailOk(form.recipientEmail)) {
       return t("Add the recipient’s email.", "Añade el correo de quien recibe el regalo.");
     }
+    if (!phoneOk(form.recipientPhone)) return t("Check the recipient’s phone number, or leave it blank.", "Revisa el teléfono de quien recibe el regalo o déjalo en blanco.");
     if (!form.gifters.trim()) return t("Add who the gift is from.", "Añade de parte de quién es el regalo.");
-    if (form.multiple === "Yes" && form.include === "Yes" && !form.cc.trim()) {
-      return t("Add the emails to copy, or choose not to copy them.", "Añade los correos para copia, o elige no ponerlos.");
+    if (![form.recipient, form.surname, form.gifters, form.message].every(textOk)) {
+      return t("Check the recipient and gift details.", "Revisa los datos de quien recibe el regalo y del regalo.");
     }
+    if (form.multiple === "Yes" && form.include === "Yes") {
+      const addresses = form.cc.split(/[,;]/).map((value) => value.trim().toLowerCase());
+      const delivery = (form.destination === "direct" ? form.recipientEmail : form.email).trim().toLowerCase();
+      if (addresses.length > 20 || !addresses.every(emailOk) || addresses.includes(delivery)) {
+        return t("Add valid emails to copy and exclude the delivery address.", "Añade correos de copia válidos y excluye la dirección de entrega.");
+      }
+    }
+    if (form.date && form.date < madridDay()) return t("Choose today or a future delivery date.", "Elige hoy o una fecha de entrega futura.");
   }
   return "";
 }
 
-function mailto(
+function madridDay() {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date());
+}
+
+function requestPayload(
   kind: Kind,
   path: Path,
-  price: { cents: number; saved: number } | null,
+  cents: number,
   form: FormState,
   language: Language,
-) {
-  const lines = [
-    summaryLine(kind, path, price, language),
-    `${tx(language, "Design", "Diseño")}: ${DESIGNS[path.design]}`,
-    `${tx(language, "Words", "Palabras")}: ${form.words.trim()}`,
-    `${tx(language, "Colours", "Colores")}: ${[resolvedColor(form, 0), resolvedColor(form, 1)].filter(Boolean).join(", ")}`,
-    `${tx(language, "From", "De")}: ${form.first.trim()} ${form.last.trim()}`,
-    `${tx(language, "Email", "Correo")}: ${form.email.trim()}`,
-    form.phone.trim() ? `${tx(language, "Phone", "Teléfono")}: ${form.phone.trim()}` : "",
-    `${tx(language, "Voucher email language", "Idioma del correo del bono")}: ${form.emailLanguage}`,
-  ];
-  if (kind === "gift") {
-    lines.push(
-      `${tx(language, "Recipient", "Quien recibe")}: ${form.recipient.trim()} ${form.surname.trim()}`.trim(),
-      `${tx(language, "Delivery", "Entrega")}: ${form.destination === "direct" ? form.recipientEmail.trim() : form.email.trim()}`,
-      `${tx(language, "From", "De")}: ${form.gifters.trim()}`,
-      form.message.trim() ? `${tx(language, "Message", "Mensaje")}: ${form.message.trim()}` : "",
-      form.date ? `${tx(language, "Preferred date", "Fecha preferida")}: ${form.date}` : "",
-    );
-  }
-  const body = lines.filter(Boolean).join("\n");
-  const subject = tx(language, "Massage voucher request", "Solicitud de bono de masaje");
-  return `mailto:stephen@pluma.life?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+): VoucherRequest {
+  const order: VoucherRequest = {
+    kind, count: path.count, minutes: path.minutes, cents, lang: language,
+    design: DESIGNS[path.design],
+    words: form.words.trim(),
+    colors: [resolvedColor(form, 0), resolvedColor(form, 1)].filter(Boolean),
+    first: form.first.trim(),
+    last: form.last.trim(),
+    email: form.email.trim(),
+    phone: form.phone.trim(),
+    language: form.emailLanguage,
+  };
+  if (kind === "self") return order;
+  return {
+    ...order,
+    recipient: form.recipient.trim(),
+    surname: form.surname.trim(),
+    destination: form.destination,
+    recipientPhone: form.recipientPhone.trim(),
+    message: form.message.trim(),
+    gifters: form.gifters.trim(),
+    multiple: form.multiple,
+    date: form.date,
+    ...(form.destination === "direct" ? { recipientEmail: form.recipientEmail.trim() } : {}),
+    ...(form.multiple === "Yes" ? { include: form.include, ...(form.include === "Yes" ? { cc: form.cc.trim() } : {}) } : {}),
+  };
 }
