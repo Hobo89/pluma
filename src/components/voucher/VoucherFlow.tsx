@@ -32,6 +32,8 @@ type Kind = "gift" | "self";
 type Step = 0 | 1 | 2 | 3 | 4 | 5;
 
 type Path = { count: number; minutes: number; design: number };
+type EmailLanguage = VoucherRequest["language"];
+const emailLocale = { English: "en", Español: "es", Français: "fr" } as const;
 
 type FormState = {
   words: string;
@@ -43,7 +45,8 @@ type FormState = {
   last: string;
   email: string;
   phone: string;
-  emailLanguage: "English" | "Español" | "Français";
+  emailLanguage: EmailLanguage;
+  buyerEmailLanguage: EmailLanguage;
   recipient: string;
   surname: string;
   destination: "buyer" | "direct";
@@ -68,6 +71,7 @@ const EMPTY: FormState = {
   email: "",
   phone: "",
   emailLanguage: "English",
+  buyerEmailLanguage: "English",
   recipient: "",
   surname: "",
   destination: "buyer",
@@ -80,6 +84,11 @@ const EMPTY: FormState = {
   message: "",
   date: "",
 };
+
+function emptyForm(language: Language): FormState {
+  const emailLanguage = language === "es" ? "Español" : "English";
+  return { ...EMPTY, emailLanguage, buyerEmailLanguage: emailLanguage };
+}
 
 type RequestAttempt = { key: string; order: VoucherRequest; uncertain: boolean; reference?: string };
 type Result = Extract<VoucherResponse, { ok: true }> | { ok: false; editable: boolean; invalid: boolean; reference?: string };
@@ -145,10 +154,7 @@ export function VoucherFlow() {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
-  const [form, setForm] = useState<FormState>(() => ({
-    ...EMPTY,
-    emailLanguage: language === "es" ? "Español" : "English",
-  }));
+  const [form, setForm] = useState<FormState>(() => emptyForm(language));
 
   const gift = kind === "gift";
   const path = gift ? giftPath : selfPath;
@@ -267,7 +273,7 @@ export function VoucherFlow() {
       if (response.ok) {
         setResult(response);
         attemptRef.current = null;
-        setForm({ ...EMPTY, emailLanguage: language === "es" ? "Español" : "English" });
+        setForm(emptyForm(language));
       } else {
         attempt.uncertain = response.certainty === "unknown" || (attempt.uncertain && response.certainty === "not-attempted");
         attempt.reference = response.reference ?? attempt.reference;
@@ -291,7 +297,7 @@ export function VoucherFlow() {
   const startAgain = () => {
     attemptRef.current = null;
     setResult(null);
-    setForm({ ...EMPTY, emailLanguage: language === "es" ? "Español" : "English" });
+    setForm(emptyForm(language));
     openStep(0);
     window.scrollTo({ top: 0, behavior: reduce.current ? "instant" : "smooth" });
   };
@@ -722,6 +728,18 @@ function ColorSelect({
   );
 }
 
+function EmailLanguageField({ label, value, onChange }: { label: string; value: EmailLanguage; onChange: (value: EmailLanguage) => void }) {
+  return (
+    <Field label={label}>
+      <select value={value} onChange={(event) => onChange(event.target.value as EmailLanguage)}>
+        <option value="English">English</option>
+        <option value="Español">Español</option>
+        <option value="Français">Français</option>
+      </select>
+    </Field>
+  );
+}
+
 function DetailsStep({
   form,
   onChange,
@@ -749,20 +767,22 @@ function DetailsStep({
       <Field label={`${t("Your phone", "Tu teléfono")} (${t("optional", "opcional")})`}>
         <input type="tel" autoComplete="tel" value={form.phone} maxLength={32} onChange={(event) => onChange({ phone: event.target.value })} />
       </Field>
-      <Field label={t("Email language", "Idioma del correo")}>
-        <select
-          value={form.emailLanguage}
-          onChange={(event) => onChange({ emailLanguage: event.target.value as FormState["emailLanguage"] })}
-        >
-          <option value="English">English</option>
-          <option value="Español">Español</option>
-          <option value="Français">Français</option>
-        </select>
-      </Field>
+      {gift ? (
+        <EmailLanguageField
+          label={t("Your confirmation email language", "Idioma de tu correo de confirmación")}
+          value={form.buyerEmailLanguage}
+          onChange={(buyerEmailLanguage) => onChange({ buyerEmailLanguage })}
+        />
+      ) : null}
+      <EmailLanguageField
+        label={gift ? t("Gift delivery email language", "Idioma del correo de entrega del regalo") : t("Email language", "Idioma del correo")}
+        value={form.emailLanguage}
+        onChange={(emailLanguage) => onChange({ emailLanguage })}
+      />
       <p className="vflow-hint">
         {gift
           ? t("Choose their preferred language for delivery.", "Elige el idioma de quien recibe el regalo.")
-          : t("I’ll email your pass after payment and review.", "Te enviaré el bono tras el pago y la revisión.")}
+          : t("I’ll send your confirmation in this language and email your pass after payment and review.", "Te enviaré la confirmación en este idioma y el bono tras el pago y la revisión.")}
       </p>
     </>
   );
@@ -900,7 +920,10 @@ function Review({
         {[DESIGNS[path.design], form.words.trim(), colors.join(", ")].filter(Boolean).join("\n")}
       </Group>
       <Group title={t("Your details", "Tus datos")} onEdit={() => onEdit(2)} editLabel={t("Edit", "Editar")} disabled={disabled}>
-        {[`${form.first} ${form.last}`.trim(), form.email.trim(), form.phone.trim(), form.emailLanguage].filter(Boolean).join("\n")}
+        {[`${form.first} ${form.last}`.trim(), form.email.trim(), form.phone.trim(), ...(kind === "gift" ? [
+          `${t("Confirmation email language", "Idioma de la confirmación")} · ${form.buyerEmailLanguage}`,
+          `${t("Gift delivery email language", "Idioma de la entrega del regalo")} · ${form.emailLanguage}`,
+        ] : [`${t("Email language", "Idioma del correo")} · ${form.emailLanguage}`])].filter(Boolean).join("\n")}
       </Group>
       {kind === "gift" ? (
         <Group title={t("Gift delivery", "Entrega del regalo")} onEdit={() => onEdit(3)} editLabel={t("Edit", "Editar")} disabled={disabled}>
@@ -1039,6 +1062,7 @@ function requestPayload(
     email: form.email.trim(),
     phone: form.phone.trim(),
     language: form.emailLanguage,
+    buyerLanguage: emailLocale[kind === "gift" ? form.buyerEmailLanguage : form.emailLanguage],
   };
   if (kind === "self") return order;
   return {

@@ -16,6 +16,7 @@ export type VoucherRequest = {
   email: string;
   phone: string;
   language: "English" | "Español" | "Français";
+  buyerLanguage: "en" | "es" | "fr";
   words: string;
   colors: string[];
   design: string;
