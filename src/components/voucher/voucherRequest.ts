@@ -66,7 +66,6 @@ export async function sendVoucherRequest(order: VoucherRequest, key: string, tok
 }
 
 type Turnstile = {
-  ready: (callback: () => void) => void;
   render: (container: HTMLElement, options: {
     sitekey: string;
     action: string;
@@ -83,33 +82,36 @@ type Turnstile = {
 };
 
 let scriptPromise: Promise<Turnstile> | undefined;
-const turnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile;
+type TurnstileWindow = Window & {
+  turnstile?: Turnstile;
+  plumaVoucherTurnstileReady?: () => void;
+};
 
 export function loadVoucherChallenge(): Promise<Turnstile> {
   if (scriptPromise) return scriptPromise;
   scriptPromise = new Promise<Turnstile>((resolve, reject) => {
+    const host = window as TurnstileWindow;
     const script = document.createElement("script");
-    const failure = () => {
+    const cleanup = () => {
       window.clearTimeout(timeout);
+      if (host.plumaVoucherTurnstileReady === ready) delete host.plumaVoucherTurnstileReady;
+    };
+    const failure = () => {
+      cleanup();
       script.remove();
       reject(new Error("Verification unavailable"));
     };
     const ready = () => {
-      const api = turnstile();
+      const api = host.turnstile;
       if (!api) return failure();
-      api.ready(() => {
-        window.clearTimeout(timeout);
-        resolve(api);
-      });
+      cleanup();
+      resolve(api);
     };
     const timeout = window.setTimeout(failure, 12000);
-    if (turnstile()) {
-      ready();
-      return;
-    }
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    // The documented onload callback is compatible with async script loading.
+    host.plumaVoucherTurnstileReady = ready;
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=plumaVoucherTurnstileReady";
     script.async = true;
-    script.onload = ready;
     script.onerror = failure;
     document.head.append(script);
   }).catch((error) => {
