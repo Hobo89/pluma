@@ -8,6 +8,12 @@
 - Commit focused changes and include the branch, base commit, changed files, tests, migration requirements and open issues in the task handoff. Review and integrate concurrent changes sequentially, then rerun the combined checks.
 - Either Cursor or Codex can work on any assigned application. The task board identifies ownership for each task. A single designated release coordinator controls each production release.
 
+## Shared task tracker and synchronization
+
+- Use the private GitHub issue tracker at https://github.com/Hobo89/pluma-development/issues as the shared record of tasks. Before editing, claim or create an issue, apply one status label and one agent label, and record the application, branch, base commit and overlapping files. Use `status:backlog`, `status:in-progress`, `status:review` or `status:blocked`. Close the issue after verified completion; record whether a release is still pending.
+- Fetch the canonical GitHub branch before starting new work. From the shared Mac workspace run `sh development/sync.sh`. A task already in progress keeps its own branch and explicitly integrates newer upstream changes before review or release. Read the current shared coordination rules even when a feature branch predates them.
+- Before releasing Wallet or voucher, update the exact production source recipe, expected module hashes and release manifest for the candidate, then run its GitHub production verification workflow against that commit. After authorized deployment, record the returned immutable Cloudflare version ID, exact module and contract readback and rollback reference, publish the verified source to the canonical branch, and confirm the live deployment monitor agrees. Website releases must come from GitHub main and pass the Pages workflow. Never publish an unverified source snapshot as the production baseline.
+
 ## Brand and design
 
 - Write `pluma` and `pluma home studio` in lowercase throughout customer-facing copy, including headings, signatures and email subjects.
