@@ -36,3 +36,5 @@
 - Edit source under `src/`, `public/`, and relevant tests. Run `npm ci`, `npm test` and `npm run build`.
 - When working on the homepage hero reliability task, follow `.cursor/rules/pluma-hero-opening.mdc` if its task-specific condition applies.
 - Website GitHub Pages deployment is triggered by main. Coordinate merging into main with the release owner.
+
+- Before releasing the Website, follow [RELEASING.md](RELEASING.md). The exact reviewed GitHub source must pass tests and build before it can activate the GitHub Pages production deployment.
