@@ -44,6 +44,7 @@ type FormState = {
   first: string;
   last: string;
   email: string;
+  similarServiceObjected: boolean;
   phone: string;
   emailLanguage: EmailLanguage;
   buyerEmailLanguage: EmailLanguage;
@@ -69,6 +70,7 @@ const EMPTY: FormState = {
   first: "",
   last: "",
   email: "",
+  similarServiceObjected: false,
   phone: "",
   emailLanguage: "English",
   buyerEmailLanguage: "English",
@@ -764,6 +766,13 @@ function DetailsStep({
       <Field label={t("Your email", "Tu correo electrónico")}>
         <input type="email" autoComplete="email" value={form.email} maxLength={254} onChange={(event) => onChange({ email: event.target.value })} />
       </Field>
+      {!gift && <div className="vflow-hint">
+        <p>{t("If you purchase this bono, pluma may email you about similar massage services. You can object now or in any such email.", "Si compras este bono, pluma podrá enviarte correos sobre servicios de masaje similares. Puedes oponerte ahora o en cualquiera de esos correos.")} <Link to="/privacidad" target="_blank" rel="noopener">{t("Privacy information", "Información de privacidad")}</Link></p>
+        <label style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem" }}>
+          <input type="checkbox" checked={form.similarServiceObjected} onChange={(event) => onChange({ similarServiceObjected: event.target.checked })} />
+          <span>{t("Do not send me emails about similar massage services", "No quiero recibir correos sobre servicios de masaje similares")}</span>
+        </label>
+      </div>}
       <Field label={`${t("Your phone", "Tu teléfono")} (${t("optional", "opcional")})`}>
         <input type="tel" autoComplete="tel" value={form.phone} maxLength={32} onChange={(event) => onChange({ phone: event.target.value })} />
       </Field>
@@ -1064,7 +1073,7 @@ function requestPayload(
     language: form.emailLanguage,
     buyerLanguage: emailLocale[kind === "gift" ? form.buyerEmailLanguage : form.emailLanguage],
   };
-  if (kind === "self") return order;
+  if (kind === "self") return { ...order, similarServiceEmail: { notice: "pluma-similar-services-v1", objected: form.similarServiceObjected } };
   return {
     ...order,
     recipient: form.recipient.trim(),
