@@ -21,6 +21,23 @@ export type ProcessingEntry = {
 
 export const processingInventory: readonly ProcessingEntry[] = [
   {
+    id: "bono-communication-preferences",
+    data: {
+      en: "Verified email, Wallet delivery preference, communication choices, collection notice and objections",
+      es: "Correo verificado, preferencias de entrega en Wallet, preferencias de comunicación, aviso de recogida y oposiciones",
+    },
+    purpose: {
+      en: "Managing optional communications, respecting your choices and verifying similar-service email eligibility",
+      es: "Gestionar comunicaciones opcionales, respetar tus preferencias y comprobar la posibilidad de enviar correos sobre servicios similares",
+    },
+    basis: {
+      en: "Consent for optional updates and Wallet alerts. Documented legitimate interests and LSSI Article 21.2 for qualifying existing-customer email offers",
+      es: "Consentimiento para novedades y avisos opcionales de Wallet. Interés legítimo documentado y artículo 21.2 de la LSSI para ofertas por correo a clientes que cumplan los requisitos",
+    },
+    recipients: { en: "pluma and the relevant email, Wallet and hosting providers", es: "pluma y los proveedores de correo, Wallet y alojamiento correspondientes" },
+    retention: { en: "For as long as needed to administer preferences, respect objections and demonstrate the basis for communications", es: "Durante el tiempo necesario para gestionar las preferencias, respetar las oposiciones y acreditar la base de las comunicaciones" },
+  },
+  {
     id: "booking",
     data: {
       en: "Name, email address, selected date, time and session length",
@@ -35,8 +52,8 @@ export const processingInventory: readonly ProcessingEntry[] = [
       es: "Ejecución de un contrato a petición tuya (art. 6.1.b RGPD)",
     },
     recipients: {
-      en: "Cal.com, which holds availability and the appointment. Booking happens on pluma.life/book. A calendar invitation still arrives from hello@cal.com.",
-      es: "Cal.com, que guarda la disponibilidad y la cita. La reserva se hace en pluma.life/book. La invitación de calendario sigue llegando desde hello@cal.com.",
+      en: "Cal.com, which operates the booking calendar",
+      es: "Cal.com, que gestiona el calendario de reservas",
     },
     retention: {
       en: "Pending: the retention period has not been set yet",
@@ -71,8 +88,8 @@ export const processingInventory: readonly ProcessingEntry[] = [
   {
     id: "preferences",
     data: {
-      en: "Chosen language",
-      es: "Idioma elegido",
+      en: "Chosen language and light or dark theme",
+      es: "Idioma elegido y tema claro u oscuro",
     },
     purpose: {
       en: "Remembering the display preference you selected",
@@ -94,8 +111,8 @@ export const processingInventory: readonly ProcessingEntry[] = [
   {
     id: "hosting",
     data: {
-      en: "IP address, meaning internet protocol address, and browser request details, in standard server logs",
-      es: "Dirección IP, es decir, la dirección de protocolo de internet, y datos de la petición, en registros estándar del servidor",
+      en: "IP address and browser request details, in standard server logs",
+      es: "Dirección IP y datos de la petición, en registros estándar del servidor",
     },
     purpose: {
       en: "Delivering the website and keeping it secure",
@@ -110,7 +127,7 @@ export const processingInventory: readonly ProcessingEntry[] = [
       es: "GitHub Pages, que aloja el sitio",
     },
     retention: {
-      en: "Pending: the host’s log retention has not been confirmed",
+      en: "Pending: the host's log retention has not been confirmed",
       es: "Pendiente: no se ha confirmado la conservación de registros del proveedor",
     },
     pending: true,
@@ -118,7 +135,7 @@ export const processingInventory: readonly ProcessingEntry[] = [
   {
     id: "fonts",
     data: {
-      en: "IP address, meaning internet protocol address, and browser details, sent when fonts are requested",
+      en: "IP address and browser details, sent when fonts are requested",
       es: "Dirección IP y datos del navegador, al solicitar las tipografías",
     },
     purpose: {
