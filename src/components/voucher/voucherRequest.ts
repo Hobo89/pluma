@@ -17,7 +17,6 @@ export type VoucherRequest = {
   phone: string;
   language: "English" | "Español" | "Français";
   buyerLanguage: "en" | "es" | "fr";
-  similarServiceEmail?: { notice: "pluma-similar-services-v1"; objected: boolean };
   words: string;
   colors: string[];
   design: string;

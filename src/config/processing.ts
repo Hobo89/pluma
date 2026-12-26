@@ -21,23 +21,6 @@ export type ProcessingEntry = {
 
 export const processingInventory: readonly ProcessingEntry[] = [
   {
-    id: "bono-communication-preferences",
-    data: {
-      en: "Verified email, Wallet delivery preference, communication choices, collection notice and objections",
-      es: "Correo verificado, preferencias de entrega en Wallet, preferencias de comunicación, aviso de recogida y oposiciones",
-    },
-    purpose: {
-      en: "Managing optional communications, respecting your choices and verifying similar-service email eligibility",
-      es: "Gestionar comunicaciones opcionales, respetar tus preferencias y comprobar la posibilidad de enviar correos sobre servicios similares",
-    },
-    basis: {
-      en: "Consent for optional updates and Wallet alerts. Documented legitimate interests and LSSI Article 21.2 for qualifying existing-customer email offers",
-      es: "Consentimiento para novedades y avisos opcionales de Wallet. Interés legítimo documentado y artículo 21.2 de la LSSI para ofertas por correo a clientes que cumplan los requisitos",
-    },
-    recipients: { en: "pluma and the relevant email, Wallet and hosting providers", es: "pluma y los proveedores de correo, Wallet y alojamiento correspondientes" },
-    retention: { en: "For as long as needed to administer preferences, respect objections and demonstrate the basis for communications", es: "Durante el tiempo necesario para gestionar las preferencias, respetar las oposiciones y acreditar la base de las comunicaciones" },
-  },
-  {
     id: "booking",
     data: {
       en: "Name, email address, selected date, time and session length",
