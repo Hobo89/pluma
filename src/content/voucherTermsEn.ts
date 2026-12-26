@@ -1,7 +1,7 @@
 /**
  * Customer-facing English Voucher Terms.
  *
- * Version 1.1 — 15 September 2026.
+ * Version 1.1, 15 September 2026.
  * Internal operating procedure and legal-reference notes from the source
  * document must never render here.
  */
@@ -12,7 +12,7 @@ export type VoucherTermsSection = {
 };
 
 export const voucherTermsEn = {
-  version: "Version 1.1 — 15 September 2026",
+  version: "Version 1.1, 15 September 2026",
   intro:
     "These terms apply to pluma studio massage vouchers arranged on or after 15 September 2026. The website provides information and an inquiry route; it does not provide an online checkout.",
   sections: [
@@ -49,7 +49,7 @@ export const voucherTermsEn = {
         "The voucher validity period begins on the date of that first session:",
         "Five-session vouchers expire three calendar months after the first session.",
         "Ten-session vouchers expire six calendar months after the first session.",
-        "The exact expiration date will be communicated to the customer.",
+        "I’ll confirm the exact expiration date at your first session.",
       ],
     },
     {
@@ -113,8 +113,8 @@ export const voucherTermsEn = {
     {
       title: "14. Business and contact information",
       paragraphs: [
-        "The following details must be completed before public launch.",
-        "Customer contact: stephen@pluma.life",
+        "Complete these details before treating the terms as final.",
+        "Customer contact: hello@pluma.life",
         "These voucher terms operate together with pluma’s Legal Notice and Privacy Policy.",
       ],
     },

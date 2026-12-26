@@ -84,7 +84,7 @@ function htmlForRoute(
   }
 
   const { title, description } = metaFor(route.meta);
-  const fullTitle = route.meta === "home" ? `pluma — ${title}` : title;
+  const fullTitle = title;
   const canonical = `${ORIGIN}${route.path}`;
 
   const head = [

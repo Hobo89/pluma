@@ -26,9 +26,10 @@ export function formatPrice(cents: number, language: Language): string {
   }).format(cents / 100);
 }
 
-/** Duration label, e.g. `90 min` / `90 min`. */
+/** Duration label, e.g. `90 minutes` / `90 minutos`. */
 export function formatMinutes(minutes: number, language: Language): string {
-  return `${new Intl.NumberFormat(LOCALES[language]).format(minutes)} min`;
+  const unit = language === "es" ? "minutos" : "minutes";
+  return `${new Intl.NumberFormat(LOCALES[language]).format(minutes)} ${unit}`;
 }
 
 /** Percentage label used for voucher discounts. */

@@ -92,7 +92,7 @@ export function ManageAppointment({token}:{token:string}){
     {error&&<p className="pnb-error" role="alert">{copy(error)}</p>}
     {!appointment&&!loading&&<><button type="button" className="pnb-secondary" onClick={()=>void load()}>{t("booking.retry")}</button><a href={emailLink} className="psl-textlink">{t("booking.native.contact")}</a></>}
     {appointment&&<>
-      <div className="pnb-summary"><strong>{appointment.duration} min · {formatPrice(rateFor(appointment.duration).cents,language)}</strong><span>{when(appointment.start)}</span><span>{appointment.payment==="bono"?t("booking.native.bonoPayment"):t("booking.payAtStudio")}</span></div>
+      <div className="pnb-summary"><strong>{appointment.duration} {t("booking.native.minutes")} · {formatPrice(rateFor(appointment.duration).cents,language)}</strong><span>{when(appointment.start)}</span><span>{appointment.payment==="bono"?t("booking.native.bonoPayment"):t("booking.payAtStudio")}</span></div>
       {notice&&<p role="status">{copy(notice)}</p>}
       {appointment.state==="cancelled"&&<p>{copy("cancelled")}</p>}
       {appointment.state==="completed"||appointment.state==="no_show"?<p>{copy("past")}</p>:null}

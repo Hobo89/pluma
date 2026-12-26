@@ -299,13 +299,9 @@ function BonoTermsEnglish() {
           {section.title.startsWith("14.") ? (
             <>
               <PendingNote label={t("legalPages.pendingItem")}>
-                Legal operator: [LEGAL NAME]
-              </PendingNote>
-              <PendingNote label={t("legalPages.pendingItem")}>
-                NIF/NIE: [NIF/NIE]
-              </PendingNote>
-              <PendingNote label={t("legalPages.pendingItem")}>
-                Business address: [LEGAL BUSINESS ADDRESS]
+                The full legal name, tax identification number (NIF) and the
+                lawful business address for this activity are not yet confirmed
+                and are therefore not published here.
               </PendingNote>
             </>
           ) : null}
