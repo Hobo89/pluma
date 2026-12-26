@@ -35,8 +35,8 @@ export const processingInventory: readonly ProcessingEntry[] = [
       es: "Ejecución de un contrato a petición tuya (art. 6.1.b RGPD)",
     },
     recipients: {
-      en: "Cal.com, which operates the booking calendar",
-      es: "Cal.com, que gestiona el calendario de reservas",
+      en: "Cal.com, which holds availability and the appointment. Booking happens on pluma.life/book. A calendar invitation still arrives from hello@cal.com.",
+      es: "Cal.com, que guarda la disponibilidad y la cita. La reserva se hace en pluma.life/book. La invitación de calendario sigue llegando desde hello@cal.com.",
     },
     retention: {
       en: "Pending: the retention period has not been set yet",
@@ -71,8 +71,8 @@ export const processingInventory: readonly ProcessingEntry[] = [
   {
     id: "preferences",
     data: {
-      en: "Chosen language and light or dark theme",
-      es: "Idioma elegido y tema claro u oscuro",
+      en: "Chosen language",
+      es: "Idioma elegido",
     },
     purpose: {
       en: "Remembering the display preference you selected",
@@ -94,8 +94,8 @@ export const processingInventory: readonly ProcessingEntry[] = [
   {
     id: "hosting",
     data: {
-      en: "IP address and browser request details, in standard server logs",
-      es: "Dirección IP y datos de la petición, en registros estándar del servidor",
+      en: "IP address, meaning internet protocol address, and browser request details, in standard server logs",
+      es: "Dirección IP, es decir, la dirección de protocolo de internet, y datos de la petición, en registros estándar del servidor",
     },
     purpose: {
       en: "Delivering the website and keeping it secure",
@@ -110,7 +110,7 @@ export const processingInventory: readonly ProcessingEntry[] = [
       es: "GitHub Pages, que aloja el sitio",
     },
     retention: {
-      en: "Pending: the host's log retention has not been confirmed",
+      en: "Pending: the host’s log retention has not been confirmed",
       es: "Pendiente: no se ha confirmado la conservación de registros del proveedor",
     },
     pending: true,
@@ -118,7 +118,7 @@ export const processingInventory: readonly ProcessingEntry[] = [
   {
     id: "fonts",
     data: {
-      en: "IP address and browser details, sent when fonts are requested",
+      en: "IP address, meaning internet protocol address, and browser details, sent when fonts are requested",
       es: "Dirección IP y datos del navegador, al solicitar las tipografías",
     },
     purpose: {

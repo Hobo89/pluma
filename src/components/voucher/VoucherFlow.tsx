@@ -333,7 +333,7 @@ export function VoucherFlow() {
               <img src={cardSrc(path.design)} alt="" />
               <div>
                 <strong>{gift ? t("Massage gift", "Regalo de masaje") : t("Massage pass", "Bono de masaje")}</strong>
-                <span>{path.count} × {path.minutes} min</span>
+                <span>{path.count} × {path.minutes} {t("minutes", "minutos")}</span>
                 {result.reference ? <small>{t("Reference", "Referencia")} · {result.reference}</small> : null}
               </div>
               <strong className="vflow-result-price">{formatPrice(price.cents, language)}</strong>
@@ -397,18 +397,21 @@ export function VoucherFlow() {
             </div>
           </Scene>
           <div className="vflow-copy" id="voucher-intro">
-            <h1 id="voucher-heading">{gift ? t("Give a massage", "Regala un masaje") : t("Time for you", "Tiempo para ti")}</h1>
+            <h1 id="voucher-heading">{gift ? t("Request a massage gift", "Solicita un masaje de regalo") : t("Request a session pass", "Solicita un bono")}</h1>
             {gift ? (
-              <p>{t("From €45 at my home studio in Valencia.", "Desde 45 € en mi estudio en Valencia.")}</p>
+              <>
+                <p>{t("Request a massage gift or a session pass. No payment now. I’ll email you within one business day.", "Solicita un masaje de regalo o un bono. No hay pago ahora. Te escribiré en un día laborable.")}</p>
+                <p>{t("Single sessions from €45. Five- and ten-session passes are available for 60 and 90 minutes.", "Las sesiones sueltas empiezan en 45 €. Hay bonos de cinco y diez sesiones para 60 y 90 minutos.")}</p>
+              </>
             ) : (
               <>
                 <p>
                   {t(
-                    "Save 10% on five sessions, or 15% on ten.",
-                    "Ahorra un 10 % en cinco sesiones, o un 15 % en diez.",
+                    "Request a massage gift or a session pass. No payment now. I’ll email you within one business day.",
+                    "Solicita un masaje de regalo o un bono. No hay pago ahora. Te escribiré en un día laborable.",
                   )}
                 </p>
-                <p>{t("My home studio in Valencia.", "Mi estudio en Valencia.")}</p>
+                <p>{t("Single sessions from €45. Five- and ten-session passes are available for 60 and 90 minutes.", "Las sesiones sueltas empiezan en 45 €. Hay bonos de cinco y diez sesiones para 60 y 90 minutos.")}</p>
               </>
             )}
           </div>
@@ -443,7 +446,7 @@ export function VoucherFlow() {
                       checked={path.minutes === value}
                       onChange={() => setPath({ ...path, minutes: value })}
                     />
-                    {value} min
+                    {value} {t("minutes", "minutos")}
                   </label>
                 ))}
               </div>
@@ -451,7 +454,7 @@ export function VoucherFlow() {
             {price ? (
               <p className="vflow-total" aria-live="polite">
                 <span>
-                  {path.count} × {path.minutes} min
+                  {path.count} × {path.minutes} {t("minutes", "minutos")}
                   {price.saved > 0 ? ` · ${t("You save", "Ahorras")} ${formatPrice(price.saved, language)}` : ""}
                 </span>
                 <strong>{formatPrice(price.cents, language)}</strong>
@@ -932,7 +935,7 @@ function Review({
             form.recipientPhone.trim(),
             `${destination}${form.destination === "direct" && form.recipientEmail ? ` · ${form.recipientEmail.trim()}` : ""}`,
             `${t("Group gift", "Regalo en grupo")} · ${form.multiple === "Yes" ? t("Yes", "Sí") : "No"}`,
-            form.multiple === "Yes" && form.include === "Yes" ? `${t("Delivery CC", "Copia de la entrega")} · ${form.cc.trim()}` : "",
+            form.multiple === "Yes" && form.include === "Yes" ? `${t("Copy other gifters on the delivery email", "Copiar a otras personas del regalo en el correo de entrega")} · ${form.cc.trim()}` : "",
             form.gifters.trim() ? `${t("From", "De")} ${form.gifters.trim()}` : "",
             form.message.trim() ? `“${form.message.trim()}”` : "",
             form.date ? `${t("Preferred date", "Fecha preferida")} · ${form.date}` : t("After payment and review", "Tras el pago y la revisión"),
@@ -990,7 +993,7 @@ function summaryLine(
 ) {
   if (!price) return "";
   const name = kind === "gift" ? tx(language, "Gift", "Regalo") : tx(language, "Pass", "Bono");
-  return `${name} · ${path.count} × ${path.minutes} min · ${formatPrice(price.cents, language)}`;
+  return `${name} · ${path.count} × ${path.minutes} ${language === "es" ? "minutos" : "minutes"} · ${formatPrice(price.cents, language)}`;
 }
 
 function validate(
