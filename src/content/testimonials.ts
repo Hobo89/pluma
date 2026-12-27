@@ -312,6 +312,22 @@ export const testimonials: readonly TestimonialRecord[] = [
     areas: ["face", "head", "neck", "upperBack"],
     objectPosition: "center top",
   },
+  {
+    id: "theora",
+    name: "Theora",
+    quote:
+      "Stephen is an amazing massage therapist! What I appreciate most is his ability to adapt to your individual preferences and what your body needs, paying extra attention to problem areas rather than just following a standard routine (which he will also do!). I’m incredibly picky when it comes to massages, and I really appreciate his patience, attentiveness, and willingness to work with me. You can tell he genuinely cares about helping you feel better. I could easily spend five hours on his massage table! Highly recommend!",
+    locale: "en",
+    translations: {
+      es: "¡Stephen es un terapeuta de masaje increíble! Lo que más valoro es su capacidad para adaptarse a tus preferencias y a lo que necesita tu cuerpo, prestando especial atención a las zonas problemáticas en lugar de limitarse a seguir una rutina estándar (¡que también hace!). Soy increíblemente exigente con los masajes y aprecio mucho su paciencia, atención y disposición para trabajar conmigo. Se nota que de verdad le importa ayudarte a sentirte mejor. ¡Podría pasar fácilmente cinco horas en su camilla! ¡Lo recomiendo muchísimo!",
+    },
+    image: "/testimonials/theora.jpg",
+    imageSize: { width: 1024, height: 1366 },
+    face: { left: 0.365, top: 0.137, right: 0.59, bottom: 0.365 },
+    flags: [],
+    areas: [],
+    objectPosition: "center 20%",
+  },
 ];
 
 export function testimonialById(id: string): TestimonialRecord {
