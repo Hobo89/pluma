@@ -83,7 +83,7 @@ export function Testimonials() {
       aria-labelledby="testimonials-heading"
       className="psl-testimonial-wall"
     >
-      <h2 id="testimonials-heading" className="psl-sr-only">
+      <h2 id="testimonials-heading" className="psl-title psl-testimonial-wall__title">
         {t("testimonials.title")}
       </h2>
 

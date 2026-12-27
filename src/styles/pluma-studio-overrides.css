@@ -677,8 +677,8 @@ html.dark .psl-field input {
 
 .psl-feature-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--psl-space-6) var(--psl-space-6);
+  grid-template-columns: 1fr;
+  gap: var(--psl-space-4) var(--psl-space-6);
   width: 100%;
   margin: 0;
   padding: 0;
@@ -764,7 +764,7 @@ html.dark .psl-field input {
 
 .psl-feature__media.psl-feature__media--video {
   --psl-studio-map-size: clamp(6.5rem, 34%, 8.25rem);
-  --psl-studio-map-gap: clamp(32px, 4vw, 72px);
+  --psl-studio-map-gap: var(--psl-space-column);
   display: grid;
   justify-self: center;
   width: min(100%, 28rem);
@@ -812,8 +812,8 @@ html.dark .psl-field input {
   border-radius: 1.15rem;
   background: #d7d2c8;
   box-shadow: 0 10px 24px rgb(43 40 35 / 18%);
-  /* The tour’s bottom and right edges pass through the middle of the card. */
-  translate: 50% 50%;
+  /* Hang below the tour; keep the card inside the content column. */
+  translate: 0 50%;
   transition:
     bottom 0.32s var(--psl-ease),
     box-shadow 0.32s var(--psl-ease);
@@ -1046,6 +1046,11 @@ html.dark .psl-field input {
 
 .psl-feature__stills {
   grid-column: 1 / -1;
+  margin-block-start: var(--psl-space-4);
+}
+
+.psl-feature--stills {
+  row-gap: var(--psl-space-16);
 }
 
 .psl-feature__media--cluster {
@@ -1102,6 +1107,17 @@ html.dark .psl-field input {
   flex: 0 0 min(55%, 12.25rem);
   margin: 0;
   scroll-snap-align: start;
+}
+
+@media (min-width: 992px) {
+  .psl-photo-cluster {
+    overflow-x: visible;
+  }
+
+  .psl-photo-cluster__card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 .psl-photo-cluster__card figure {
@@ -1646,13 +1662,18 @@ button.psl-button {
   text-align: center;
 }
 
-.psl-page > .psl-faq > .psl-title {
+.psl-faq > div,
+.psl-faq__group {
+  width: min(100%, 65ch);
+}
+
+.psl-faq details p,
+.psl-faq .psl-copy {
   max-width: none;
 }
 
-.psl-faq > div,
-.psl-faq__group {
-  width: 100%;
+.psl-page > .psl-faq > .psl-title {
+  max-width: none;
 }
 
 .psl-faq__group + .psl-faq__group {
@@ -2118,6 +2139,7 @@ button.psl-button {
   --entered: min(1, var(--psl-scatter, 0) * var(--lag));
   position: absolute;
   height: auto;
+  border-radius: 4% / 6%;
   transform: translate3d(
       calc((1 - var(--entered)) * var(--from-x)),
       calc((1 - var(--entered)) * 18px),
@@ -2125,7 +2147,7 @@ button.psl-button {
     )
     rotate(var(--tilt));
   opacity: calc(0.12 + var(--entered) * 0.88);
-  filter: drop-shadow(0 18px 32px rgb(8 39 7 / 16%));
+  box-shadow: 0 12px 22px #05292655, 0 2px 3px #16282033;
   will-change: transform, opacity;
 }
 
@@ -2137,7 +2159,7 @@ button.psl-button {
   --from-x: 46vw;
 }
 
-.psl-pricing-invite__card--gold {
+.psl-pricing-invite__card--fiery {
   top: 6%;
   left: 3%;
   width: min(15.5rem, 42vw);
@@ -2145,7 +2167,7 @@ button.psl-button {
   --lag: 1.28;
 }
 
-.psl-pricing-invite__card--cyan {
+.psl-pricing-invite__card--fire {
   top: 8%;
   right: 4%;
   width: min(13.75rem, 38vw);
@@ -2153,7 +2175,7 @@ button.psl-button {
   --lag: 1.08;
 }
 
-.psl-pricing-invite__card--green {
+.psl-pricing-invite__card--flower {
   bottom: 12%;
   left: 9%;
   width: min(12.75rem, 36vw);
@@ -2161,7 +2183,7 @@ button.psl-button {
   --lag: 0.92;
 }
 
-.psl-pricing-invite__card--pink {
+.psl-pricing-invite__card--palm {
   bottom: 10%;
   right: 2%;
   width: min(16.25rem, 44vw);
@@ -2210,15 +2232,15 @@ button.psl-button {
     padding-inline: 28px;
   }
 
-  /* Dense canvas wash so type stays readable over nearby cards. */
+  /* Keep type readable without washing out the lighter illustrated cards. */
   .psl-pricing-invite__copy::before {
-    inset: -10% -6%;
+    inset: -6% 10%;
     background: radial-gradient(
-      ellipse 92% 78% at 50% 42%,
+      ellipse 78% 68% at 50% 42%,
       var(--psl-canvas) 0%,
-      var(--psl-canvas) 48%,
-      color-mix(in srgb, var(--psl-canvas) 72%, transparent) 68%,
-      transparent 86%
+      var(--psl-canvas) 42%,
+      color-mix(in srgb, var(--psl-canvas) 58%, transparent) 64%,
+      transparent 82%
     );
   }
 
@@ -2228,27 +2250,27 @@ button.psl-button {
   }
 
   /* Keep cards fully inside the section — no negative top that crops them. */
-  .psl-pricing-invite__card--gold {
+  .psl-pricing-invite__card--fiery {
     top: 4%;
     left: -14%;
     width: min(8.5rem, 38vw);
     --tilt: -18deg;
   }
 
-  .psl-pricing-invite__card--cyan {
+  .psl-pricing-invite__card--fire {
     top: 6%;
     right: -16%;
     width: min(7.5rem, 34vw);
     --tilt: 16deg;
   }
 
-  .psl-pricing-invite__card--green {
+  .psl-pricing-invite__card--flower {
     bottom: 8%;
     left: -8%;
     width: min(8.25rem, 38vw);
   }
 
-  .psl-pricing-invite__card--pink {
+  .psl-pricing-invite__card--palm {
     bottom: 6%;
     right: -12%;
     width: min(9.5rem, 42vw);
@@ -2266,7 +2288,19 @@ button.psl-button {
 }
 
 .psl-pricing-section .psl-section-head {
-  margin-bottom: var(--psl-space-8);
+  margin-bottom: var(--psl-space-12);
+}
+
+.psl-pricing-section .psl-session-cards {
+  gap: var(--psl-space-6);
+}
+
+.psl-pricing-section .psl-legal__table-wrap {
+  margin-block-start: var(--psl-space-12);
+}
+
+.psl-pricing-section .psl-legal__table-wrap > h2 {
+  margin-block-end: var(--psl-space-4);
 }
 
 .psl-pricing-grid {
@@ -2771,8 +2805,7 @@ button.psl-button {
 .psl-session-card__badge-row {
   display: flex;
   align-items: center;
-  /* Badge: 4+21+4 padding/line + 2px border = 31px. */
-  min-height: 31px;
+  min-height: var(--psl-space-8);
   margin-bottom: 16px;
   width: 100%;
 }
@@ -2847,6 +2880,10 @@ button.psl-button {
   text-align: center;
 }
 
+.psl-pricing-terms {
+  margin-top: var(--psl-space-12);
+}
+
 .psl-durations__terms .psl-textlink,
 .psl-pricing-terms .psl-textlink {
   display: inline;
@@ -2855,18 +2892,18 @@ button.psl-button {
 
 @media (max-width: 991px) {
   .psl-session-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 767px) {
-  .psl-session-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 
   /* Drop reserved badge-row space when stacked; keep the real badge. */
   .psl-session-card:not(.psl-session-card--recommended) .psl-session-card__badge-row {
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .psl-session-cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3723,20 +3760,21 @@ html.dark
 
 .psl-meet {
   display: grid;
+  justify-items: stretch;
   /* Intro group → review card: 32px (supported spacing scale). */
   gap: var(--psl-space-8);
+}
+
+.psl-meet__title {
+  max-width: 18ch;
+  margin-inline: auto;
+  text-align: center;
 }
 
 /* Pull Meet Stephen closer to the hero on the homepage. */
 .ph-hero-host + .psl-meet.psl-section--roomy {
   margin-block-start: 0;
-  padding-top: clamp(28px, 3vw, 48px);
-}
-
-@media (max-width: 991px) {
-  .ph-hero-host + .psl-meet.psl-section--roomy {
-    padding-top: var(--psl-space-6);
-  }
+  padding-top: var(--psl-space-12);
 }
 
 .psl-meet__intro {
@@ -3807,12 +3845,12 @@ html.dark
 }
 
 /* The portrait hangs into the text column. Keep the copy clear of it. */
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .psl-meet--with-review .psl-meet__body .psl-copy,
   .psl-meet--with-review .psl-meet__actions {
     padding-right: max(
       0px,
-      calc(min(42%, 11rem) - var(--psl-meet-overlap) - var(--psl-space-12) + 1.25rem)
+      calc(min(42%, 11rem) - var(--psl-meet-overlap) + var(--psl-space-4))
     );
   }
 
@@ -3916,6 +3954,10 @@ html.dark
     width: clamp(6.25rem, 38vw, 8rem);
     transform: translate(-50%, calc(-100% + 0.85rem));
   }
+
+  .psl-meet__stage .psl-meet__review {
+    width: 100%;
+  }
 }
 
 /* The review sits on the photo's bottom edge, 24px inside each side, and hangs below it. */
@@ -3955,7 +3997,7 @@ html.dark
 }
 
 .psl-meet__review .psl-testimonial-card--strip .psl-testimonial-card__copy {
-  padding: 20px 22px;
+  padding: var(--psl-space-4) var(--psl-space-6);
 }
 
 .psl-review-card {
@@ -4035,7 +4077,13 @@ html.dark
 .psl-safety--note {
   display: grid;
   justify-items: center;
+  gap: var(--psl-space-4);
   text-align: center;
+  margin-block-start: var(--psl-space-aside);
+}
+
+.psl-safety--note .psl-title {
+  max-width: 22ch;
 }
 
 .psl-safety--note .psl-copy--lead {
@@ -4090,7 +4138,7 @@ html.dark
   width: min(12.5rem, 58vw);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .psl-meet__intro {
     grid-template-columns: minmax(16rem, 1fr) minmax(16rem, 1fr);
     gap: var(--psl-space-12);
@@ -4136,7 +4184,9 @@ html.dark
   .psl-meet--text-only .psl-meet__intro {
     grid-template-columns: minmax(0, 40rem);
   }
+}
 
+@media (min-width: 768px) {
   .psl-reviews-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4359,15 +4409,24 @@ html.dark
 .psl-testimonial-wall {
   position: relative;
   isolation: isolate;
-  width: min(67%, var(--psl-container-max));
+  display: grid;
+  gap: var(--psl-space-8);
+  width: var(--psl-container-width);
   max-width: 100%;
   min-width: 0;
   margin-inline: auto;
   margin-block-start: var(--psl-section-space);
 }
 
-.psl-testimonial-wall::before,
-.psl-testimonial-wall::after {
+.psl-testimonial-wall__title {
+  max-width: 18ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+
+.psl-testimonial-wall__viewport::before,
+.psl-testimonial-wall__viewport::after {
   content: "";
   position: absolute;
   left: 0;
@@ -4378,7 +4437,7 @@ html.dark
   pointer-events: auto;
 }
 
-.psl-testimonial-wall::before {
+.psl-testimonial-wall__viewport::before {
   top: 0;
   background: linear-gradient(
     to bottom,
@@ -4388,7 +4447,7 @@ html.dark
   );
 }
 
-.psl-testimonial-wall::after {
+.psl-testimonial-wall__viewport::after {
   bottom: 0;
   background: linear-gradient(
     to top,
@@ -4403,9 +4462,10 @@ html.dark
 }
 
 .psl-testimonial-wall__viewport {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--psl-space-4);
   min-width: 0;
   height: clamp(34rem, 78vh, 46rem);
   overflow: hidden;
@@ -5041,8 +5101,8 @@ html.dark
     animation: none;
   }
 
-  .psl-testimonial-wall::before,
-  .psl-testimonial-wall::after {
+  .psl-testimonial-wall__viewport::before,
+  .psl-testimonial-wall__viewport::after {
     display: none;
   }
 
@@ -5202,4 +5262,71 @@ html.dark
 .psl-about-block__media .psl-blur-up__lqip,
 .psl-about-block__media .psl-blur-up__full {
   object-fit: contain;
+}
+
+/* Homepage layout: keep technique labels on a shared baseline when one wraps. */
+.psl-product-grid--types .psl-product__name {
+  display: block;
+  min-height: calc(2 * var(--psl-type-body-lh));
+  text-wrap: balance;
+}
+
+@media (max-width: 359px) {
+  .psl-product-grid--types .psl-product__name {
+    min-height: calc(3 * var(--psl-type-body-lh));
+  }
+}
+
+#retreats.psl-feature {
+  align-items: start;
+}
+
+#retreats .psl-feature__media {
+  max-height: 28rem;
+}
+
+@media (max-width: 699px) {
+  html {
+    scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+  }
+
+  main .psl-title,
+  main .psl-meet__title,
+  main .psl-display,
+  main .psl-page-title {
+    padding-inline-end: 4.5rem;
+  }
+
+  /* Centered titles need the same inset on both sides so they stay on axis. */
+  main .psl-section-head--stack .psl-title,
+  main .psl-section-head--stack .psl-page-title,
+  main .psl-faq > .psl-title,
+  main .psl-safety--note .psl-title,
+  main .psl-testimonial-wall__title,
+  main .psl-meet__title,
+  main .psl-feature__body .psl-title,
+  main .psl-philosophy .psl-page-title,
+  main .psl-philosophy .psl-title,
+  main .psl-about-block__body .psl-title,
+  main .psl-page:not(:has(.psl-legal)):not(.psl-events) > .psl-page-title,
+  main .psl-page:not(:has(.psl-legal)):not(.psl-events) > .psl-title,
+  main .psl-gift-hero .psl-page-title,
+  main .psl-gift-personalize .psl-title,
+  main .psl-gift-process .psl-title,
+  main .psl-pricing-invite__title,
+  main .psl-cta .psl-display,
+  main .psl-cta .psl-page-title {
+    padding-inline: 4.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .psl-meet__stage .psl-meet__review {
+    width: 100%;
+    margin-top: var(--psl-space-4);
+  }
+
+  .psl-meet__review .psl-testimonial-card--strip .psl-testimonial-card__copy {
+    padding: var(--psl-space-6);
+  }
 }

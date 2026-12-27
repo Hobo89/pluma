@@ -53,34 +53,46 @@ export function Footer() {
           </ul>
         </div>
 
-        <nav className="psl-footer__links" aria-label={t("footer.legalTitle")}>
-          <Link className="psl-footer__about" to="/about">{t("nav.about")}</Link>
-          <Link to="/reviews">{t("nav.reviews")}</Link>
-          {retreatsReady ? (
-            <Link to="/retreats">{t("nav.events")}</Link>
-          ) : null}
-          <Link to="/pricing">{t("nav.pricing")}</Link>
-          <Link to="/member-card">{t("nav.bonos")}</Link>
-          {onRetreats ? (
-            <RetreatProposalAction className="psl-footer__book" />
-          ) : (
-            <BookingAction
-              label={t("nav.book")}
-              placement="footer_nav"
-              className="psl-footer__book"
-            />
-          )}
-          {legalLinks
-            .filter(({ to }) => retreatsReady || to !== "/condiciones-retiro")
-            .map(({ to, key }) => (
-              <Link key={to} to={to}>
-                {t(key)}
-              </Link>
-            ))}
-          <a className="psl-footer__email-preferences" href={`${site.clientUpdatesUrl}?lang=${language}`}>
-            {t("legal.emailPreferences")}
-          </a>
-        </nav>
+        <div className="psl-footer__navs">
+          <nav
+            className="psl-footer__links"
+            aria-label={
+              language === "es" ? "Navegación del pie de página" : "Footer navigation"
+            }
+          >
+            <Link className="psl-footer__about" to="/about">{t("nav.about")}</Link>
+            <Link to="/reviews">{t("nav.reviews")}</Link>
+            {retreatsReady ? (
+              <Link to="/retreats">{t("nav.events")}</Link>
+            ) : null}
+            <Link to="/pricing">{t("nav.pricing")}</Link>
+            <Link to="/member-card">{t("nav.bonos")}</Link>
+            {onRetreats ? (
+              <RetreatProposalAction className="psl-footer__book" />
+            ) : (
+              <BookingAction
+                label={t("nav.book")}
+                placement="footer_nav"
+                className="psl-footer__book"
+              />
+            )}
+          </nav>
+          <nav
+            className="psl-footer__links psl-footer__links--legal"
+            aria-label={t("footer.legalTitle")}
+          >
+            {legalLinks
+              .filter(({ to }) => retreatsReady || to !== "/condiciones-retiro")
+              .map(({ to, key }) => (
+                <Link key={to} to={to}>
+                  {t(key)}
+                </Link>
+              ))}
+            <a className="psl-footer__email-preferences" href={`${site.clientUpdatesUrl}?lang=${language}`}>
+              {t("legal.emailPreferences")}
+            </a>
+          </nav>
+        </div>
       </div>
 
       <div className="psl-footer__utility">

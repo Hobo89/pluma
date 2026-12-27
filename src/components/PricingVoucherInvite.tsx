@@ -1,24 +1,36 @@
 import { Link } from "react-router-dom";
-import { bonoStripCards } from "../config/bonos";
 import { useLanguage } from "../context/LanguageContext";
 import { useScrollFill } from "../lib/useScrollFill";
 import { BrandMarkedHeading } from "./BrandMarkedHeading";
 
+/** Same illustrated voucher artwork as the Gifts & Passes page. */
 const inviteCards = [
   {
-    ...bonoStripCards[0],
+    id: "fiery",
+    src: "/vouchers/card4.webp",
+    width: 960,
+    height: 612,
     from: "left",
   },
   {
-    ...bonoStripCards[1],
+    id: "fire",
+    src: "/vouchers/card0.webp",
+    width: 960,
+    height: 610,
     from: "right",
   },
   {
-    ...bonoStripCards[2],
+    id: "flower",
+    src: "/vouchers/card3.webp",
+    width: 960,
+    height: 610,
     from: "left",
   },
   {
-    ...bonoStripCards[3],
+    id: "palm",
+    src: "/vouchers/card1.webp",
+    width: 960,
+    height: 610,
     from: "right",
   },
 ] as const;
@@ -41,7 +53,7 @@ export function PricingVoucherInvite() {
         {inviteCards.map((card) => (
           <img
             key={card.id}
-            src={card.png}
+            src={card.src}
             alt=""
             width={card.width}
             height={card.height}

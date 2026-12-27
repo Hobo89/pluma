@@ -91,10 +91,35 @@
   --psl-space-20: 80px;
   --psl-space-24: 96px;
   --psl-space-30: 120px;
+  /* Role aliases on the 4px scale. */
+  --psl-space-inline: var(--psl-space-2);
+  --psl-space-dense: var(--psl-space-3);
+  --psl-space-text: var(--psl-space-4);
+  --psl-space-group: var(--psl-space-6);
+  --psl-space-block: var(--psl-space-8);
+  --psl-space-column: var(--psl-space-12);
+  --psl-space-section-sm: var(--psl-space-16);
+  --psl-space-chapter: var(--psl-space-30);
+  --psl-space-aside: var(--psl-space-8);
   /* Major content-section separation: 64 mobile / 96 from 768px. */
   --psl-section-space: 64px;
   --psl-container-max: 1240px;
   --psl-container-wide-max: 1360px;
+  --psl-gutter: 20px;
+  /* Keep a usable desktop column before the 67% large-screen measure. */
+  --psl-container-floor: 60rem;
+  --psl-container-wide-floor: 66rem;
+  /* Percent of the layout width so gutters stay even when a scrollbar is present. */
+  --psl-container-width: min(
+    var(--psl-container-max),
+    calc(100% - 2 * var(--psl-gutter)),
+    max(67%, var(--psl-container-floor))
+  );
+  --psl-container-wide-width: min(
+    var(--psl-container-wide-max),
+    calc(100% - 2 * var(--psl-gutter)),
+    max(73%, var(--psl-container-wide-floor))
+  );
   --psl-radius-small: 8px;
   /* Match the hero massage photo corners (34px desktop / 27px phone). */
   --psl-radius-media: 34px;
@@ -113,6 +138,7 @@ html.dark {
 
 @media (min-width: 768px) {
   :root {
+    --psl-gutter: 32px;
     --psl-type-page: 2.75rem; /* 44 */
     --psl-type-page-lh: 3rem; /* 48 */
     --psl-type-section: 2rem; /* 32 */
@@ -120,6 +146,7 @@ html.dark {
     --psl-type-card: 1.5rem; /* 24 */
     --psl-type-card-lh: 1.875rem; /* 30 */
     --psl-section-space: 96px;
+    --psl-space-aside: var(--psl-space-12);
   }
 }
 

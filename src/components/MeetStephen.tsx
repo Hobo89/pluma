@@ -142,15 +142,15 @@ export function MeetStephen({
       className={`psl-meet${nested ? "" : " psl-container psl-section--roomy"}${showReview ? " psl-meet--with-review" : ""}${showMedia ? "" : " psl-meet--text-only"}`}
       aria-labelledby="meet-stephen-heading"
     >
+      <BrandMarkedHeading
+        as={headingLevel}
+        id="meet-stephen-heading"
+        className="psl-title psl-meet__title"
+        text={titleText}
+        word={t("about.meetTitleHighlight")}
+      />
       <div className="psl-meet__intro">
         <div className="psl-meet__body">
-          <BrandMarkedHeading
-            as={headingLevel}
-            id="meet-stephen-heading"
-            className="psl-title psl-meet__title"
-            text={titleText}
-            word={t("about.meetTitleHighlight")}
-          />
           <p className="psl-copy psl-copy--lead">{t("about.facts")}</p>
           <p className="psl-copy">{t("about.adapt")}</p>
           {showAboutLink || featured ? (
