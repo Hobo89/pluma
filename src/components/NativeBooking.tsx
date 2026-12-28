@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { rateFor, sessionRates, type PricingDuration } from "../config/pricing";
 import { useLanguage } from "../context/LanguageContext";
 import { track } from "../lib/analytics";
@@ -14,6 +14,15 @@ type Details = { name: string; email: string; phone: string; notes: string; useB
 type Phase = "choose" | "details" | "checking" | "confirmed";
 const initialDetails: Details = { name: "", email: "", phone: "", notes: "", useBono: false };
 const inputErrors = new Set(["name", "email", "phone", "notes", "duration", "language", "start", "request"]);
+
+function revealModalField({ target }: FocusEvent<HTMLFormElement>) {
+  if (!target.closest("dialog[open]")) return;
+  // The dialog scrolls independently. Reveal the visible checkbox label after native focus settles.
+  const field = target.closest(".pluma-check") ?? target;
+  requestAnimationFrame(() => {
+    if (document.activeElement === target) field.scrollIntoView({ block: "nearest", behavior: "instant" });
+  });
+}
 
 export function NativeBooking({ duration: entryDuration, onBooked }: { duration?: PricingDuration; onBooked?: () => void }) {
   const { t, language, setLanguage } = useLanguage();
@@ -218,7 +227,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
           <button type="button" className="pnb-back" onClick={() => { setIssue(undefined); setPhase("choose"); }}>‹ {copy("changeTime")}</button>
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{copy("detailsTitle")}</h2>
           <div className="pnb-summary"><strong>{durationSummary}</strong><span>{summaryTime}</span><span>{t("booking.payAtStudio")}</span></div>
-          <form className="pnb-form" onSubmit={submit}>
+          <form className="pnb-form" onSubmit={submit} onFocusCapture={revealModalField}>
             <Field label={copy("name")} autoComplete="name" required maxLength={120}
               value={details.name} onChange={value => updateDetails("name", value)} />
             <Field label={copy("email")} type="email" autoComplete="email" required maxLength={254}

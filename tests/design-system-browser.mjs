@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -87,6 +88,16 @@ async function check(width) {
     await page.goto(preview.href);
     await times.first().waitFor();
     await layout();
+    const calendar = booking.getByRole("group", { name: "Available dates" });
+    assert.equal(await calendar.getAttribute("aria-busy"), "false");
+    const date = calendar.getByRole("button", { pressed: true });
+    await date.focus();
+    await page.keyboard.press("Enter");
+    assert.ok(await date.evaluate(el => el === document.activeElement));
+    await booking.getByRole("button", { name: "Next month" }).click();
+    await calendar.getByRole("button", { pressed: true }).waitFor();
+    await booking.getByRole("button", { name: "Previous month" }).click();
+    await times.first().waitFor();
     assert.equal(await duration.count(), 3);
     assert.ok(await duration.first().isChecked());
     assert.ok(await primary.isDisabled());
@@ -126,7 +137,11 @@ async function check(width) {
     await booking.getByText(/No times are available|No hay horas disponibles/).waitFor();
     assert.ok(await primary.isDisabled());
     await scenario("error").click();
-    await booking.locator(".pnb-status button").click();
+    const retry = booking.locator(".pnb-status button");
+    await retry.waitFor();
+    const loading = booking.locator('.pnb-grid[aria-busy="true"]').waitFor({ state: "attached" });
+    await retry.click();
+    await loading;
     await times.first().waitFor();
     await scenario("unavailable").click();
     await choose(0);
@@ -180,10 +195,113 @@ async function check(width) {
   }
 }
 
+async function checkSite(width, modal) {
+  const page = await browser.newPage({ viewport: { width, height: 844 }, locale: "en-GB", offline: true });
+  const dist = new URL("../dist/", import.meta.url);
+  let submission;
+  const headers = {
+    "access-control-allow-origin": "*",
+    "access-control-allow-headers": "content-type",
+    "access-control-allow-methods": "POST",
+  };
+  await page.route("**/*", route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin === "https://review.test") {
+      const file = new URL("." + url.pathname + (url.pathname.endsWith("/") ? "index.html" : ""), dist);
+      if (file.href.startsWith(dist.href) && existsSync(file)) return route.fulfill({ path: fileURLToPath(file) });
+    }
+    if (!url.pathname.startsWith("/public-booking/v1/")) return route.abort();
+    if (request.method() === "OPTIONS") return route.fulfill({ headers });
+    if (url.pathname.endsWith("/slots")) {
+      return route.fulfill({ headers, json: { times: ["2026-03-12T12:00:00.000Z"] } });
+    }
+    if (url.pathname.endsWith("/book")) {
+      submission = request.postDataJSON();
+      return route.fulfill({ headers, json: { ...submission, state: "confirmed" } });
+    }
+    return route.fulfill({ headers, json: { mailEnabled: false } });
+  });
+
+  const booking = page.locator(".pluma-native-booking");
+  const opener = page.locator("button.psl-booking-cta:visible").nth(1);
+  const dialog = page.locator("dialog[open]");
+  const tree = await page.context().newCDPSession(page);
+  const nodes = async () => (await tree.send("Accessibility.getFullAXTree")).nodes.filter(node => !node.ignored);
+  const layout = async () => assert.ok(await page.evaluate(() => {
+    const panel = document.querySelector("dialog[open] .psl-booking-dialog__body");
+    return document.documentElement.scrollWidth <= innerWidth && (!panel || panel.scrollWidth <= panel.clientWidth);
+  }));
+  try {
+    page.setDefaultTimeout(5000);
+    await page.clock.setFixedTime(new Date("2026-03-10T08:00:00Z"));
+    await page.goto("https://review.test/" + (modal ? "pricing/" : "book/?duration=90"));
+    if (modal) {
+      await opener.click();
+      await dialog.waitFor();
+      assert.ok(await dialog.locator(".psl-booking-dialog__close").evaluate(el => el === document.activeElement));
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      assert.ok(await opener.evaluate(el => el === document.activeElement));
+      await opener.click();
+    }
+    const time = booking.locator(".pnb-times button").first();
+    await time.waitFor();
+    await layout();
+    const choices = await nodes();
+    assert.ok(choices.some(node => node.role.value === "group" && node.name.value === "Available dates"));
+    if (modal) assert.ok(choices.some(node => node.role.value === "dialog" && node.name.value));
+    await time.focus();
+    await page.keyboard.press("Enter");
+    await booking.locator(".pnb-primary").click();
+    await booking.locator(".pnb-form").waitFor();
+    await layout();
+    const fields = await nodes();
+    assert.ok(fields.filter(node => node.role.value === "textbox" && node.name.value).length >= 4);
+    await booking.locator("input[autocomplete=name]").fill("Alex Example");
+    await booking.locator("input[type=email]").fill("alex@example.test");
+    await booking.locator("input[type=tel]").fill("+34 600 000 000");
+    await page.keyboard.press("Tab");
+    const notes = booking.locator("textarea");
+    assert.ok(await notes.evaluate(el => el === document.activeElement));
+    if (modal) {
+      await page.waitForFunction(() => {
+        const rect = document.activeElement.getBoundingClientRect();
+        const body = document.querySelector(".psl-booking-dialog__body").getBoundingClientRect();
+        return rect.top >= body.top && rect.bottom <= body.bottom;
+      });
+    }
+    await notes.fill("Sample notes");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Space");
+    await booking.locator(".pnb-primary").click();
+    await booking.locator(".pnb-result .pnb-check").waitFor();
+    assert.equal(submission.duration, 90);
+    assert.equal(submission.useBono, true);
+    assert.equal(submission.notes, "Sample notes");
+    await layout();
+    if (modal) {
+      await dialog.locator(".psl-booking-dialog__close").click();
+      await dialog.waitFor({ state: "hidden" });
+      assert.ok(await opener.evaluate(el => el === document.activeElement));
+    }
+    console.log("Site", width, modal ? "modal" : "page", "passed");
+  } finally {
+    await page.context().close();
+  }
+}
+
 try {
-  console.log("Reviewing", fileURLToPath(preview));
-  await check(1280);
-  await check(390);
+  if (process.argv.includes("--site")) {
+    for (const width of [1280, 390, 320]) {
+      await checkSite(width, false);
+      await checkSite(width, true);
+    }
+  } else {
+    console.log("Reviewing", fileURLToPath(preview));
+    await check(1280);
+    await check(390);
+  }
   assert.deepEqual(requests, [], "External requests attempted");
   assert.deepEqual(errors, [], "Page errors");
   console.log("No external requests or runtime errors.");

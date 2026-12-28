@@ -32,7 +32,7 @@ export function BookingCalendarPicker({month,currentMonth,lastMonth,availability
             <button type="button" aria-label={copy("nextMonth")} disabled={month>=lastMonth} onClick={()=>changeMonth(1)}>›</button>
           </div>
         </div>
-        <div className="pnb-grid" aria-label={copy("calendar")} aria-busy={availability.state==="loading"}>
+        <div className="pnb-grid" role="group" aria-label={copy("calendar")} aria-busy={availability.state==="loading"}>
           {weekdays.map((weekday,index)=><span className="pnb-weekday" key={index}>{weekday}</span>)}
           {monthGrid(month).map((date,index)=>date?(<button type="button" key={date} aria-label={formatDay(date)} aria-pressed={date===day} disabled={availability.state!=="success"||!groups.has(date)} onClick={()=>selectDay(date)}>{Number(date.slice(-2))}</button>):<span key={`empty-${index}`}/>)}
         </div>

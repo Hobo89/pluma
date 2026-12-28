@@ -13,7 +13,7 @@ The website team owns this pilot on `codex/issue-59-design-system`. Review the b
 | PriceAndSessionOption, BookingDetailsAndSummary, StepFlow | ../components/NativeBooking.tsx | Keep pricing, pass eligibility and submission in the booking flow. |
 | AppointmentCalendar | ../components/BookingCalendarPicker.tsx | Reuse the existing date and time picker. It also serves appointment management. |
 
-The pilot replaces the booking duration buttons, detail fields, pass checkbox and primary actions. The catalogue shows the same controls with native HTML for vanilla consumers. The date and time picker keeps its existing behavior. The remaining audit families await separate review.
+The pilot replaces the booking duration buttons, detail fields, pass checkbox and primary actions. The catalogue shows the same controls with native HTML for vanilla consumers. The calendar exposes a named date group and loading state. The modal scrolls the focused field into view. The remaining audit families await separate review.
 
 Use `--pluma-brand` for brand accents. The primary action uses `--pluma-action` and `--pluma-action-text`. Contrast against paper is 4.57:1 at rest, 5.72:1 on hover and 6.33:1 when pressed. Standard controls target 44px. Reduced motion sets transition duration to zero.
 
@@ -41,4 +41,11 @@ Open `../../../outputs/pluma-design-system-phase3/index.html`. Use sample contac
 3. Try No times, Load failure and Time taken. Retry the failed load and choose a new slot after a conflict.
 4. Compare the React and native forms. Switch spacing and inspect computed values under Tokens.
 
-The baseline was website commit `954e186fff2b6630ba2f56900dc18075593777a9`. Its booking HTML, JavaScript and CSS matched the deployed files byte for byte. With the same production flags, the pilot increased compressed JS from 166.64 to 187.93 kB and CSS from 33.03 to 33.82 kB. Review the shared bundle cost before rollout. The website release requires separate approval and the main branch Pages workflow.
+Run the page and modal checks against the local production build. These checks serve files from dist and intercept all booking requests in offline Chrome.
+
+```sh
+VITE_PLUMA_NATIVE_BOOKING=true VITE_PLUMA_FLEX_REGULAR=pluma-massage-studio/60m-massage VITE_CALCOM_LINK=pluma-massage-studio VITE_CALCOM_LINK_60=pluma-massage-studio/60m-massage VITE_READY_RETREATS=true npm run build
+node tests/design-system-browser.mjs --site
+```
+
+The baseline was website commit `954e186fff2b6630ba2f56900dc18075593777a9`. Its booking HTML, JavaScript and CSS matched the deployed files byte for byte. With the same production flags, the pilot increased compressed JS from 166.64 to 188.01 kB and CSS from 33.03 to 33.82 kB. Review the shared bundle cost before rollout. The website release requires separate approval and the main branch Pages workflow.
