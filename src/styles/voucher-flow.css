@@ -6,8 +6,8 @@
   color: #2b2823;
   font: 16px/25px var(--psl-font-body), "Instrument Sans", sans-serif;
 }
-.vflow button,
-.vflow input,
+.vflow button:not(.pluma-action),
+.vflow input:not(.pluma-input),
 .vflow select,
 .vflow textarea {
   font: inherit;
@@ -271,6 +271,14 @@
 .vflow-field textarea:focus-visible { outline: 2px solid #a84200; outline-offset: 2px; }
 .vflow-pair { display: flex; gap: 10px; align-items: flex-start; }
 .vflow-pair .vflow-field { flex: 1; min-width: 0; }
+.vflow-form .pluma-field { margin-bottom: var(--pluma-space-4); }
+.vflow-pair .pluma-field { flex: 1; min-width: 0; }
+.vflow-form .pluma-check { margin-block: var(--pluma-space-3) var(--pluma-space-4); }
+.vflow-form .pluma-action { width: 100%; margin-top: var(--pluma-space-4); }
+.vflow-form.pluma-system :is(input, select, button, .pluma-check) { scroll-margin-block-end: 110px; }
+@media (max-width: 480px) {
+  .vflow-form.pluma-system .vflow-pair { display: block; }
+}
 .vflow-sub { font-size: 19px; line-height: 1.3; margin: 8px 0 14px; }
 .vflow-sample { display: block; width: 66%; margin: 8px auto 0; border-radius: 5%; }
 .vflow-caption {

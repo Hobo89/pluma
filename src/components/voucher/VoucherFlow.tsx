@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router-dom";
+import { ActionButton, Check, Field as DetailsField } from "../../design-system/controls";
 import {
   rateFor,
   voucherRateFor,
@@ -518,7 +519,7 @@ export function VoucherFlow() {
           {price ? <span>{formatPrice(price.cents, language)}</span> : null}
         </aside>
         <form
-          className="vflow-form"
+          className={step === 2 ? "vflow-form pluma-system" : "vflow-form"}
           aria-busy={sending}
           onSubmit={(event) => {
             event.preventDefault();
@@ -575,6 +576,11 @@ export function VoucherFlow() {
                 {sending ? t("Sending request…", "Enviando solicitud…") : gift ? t("Send gift request", "Enviar solicitud de regalo") : t("Send pass request", "Enviar solicitud de bono")}
               </button>
             </>
+          ) : step === 2 ? (
+            <ActionButton type="submit">
+              {returnToReview ? t("Save changes", "Guardar cambios") : t("Continue", "Continuar")}
+              {returnToReview ? "" : " →"}
+            </ActionButton>
           ) : (
             <button className="vflow-cta" type="submit">
               {returnToReview ? t("Save changes", "Guardar cambios") : t("Continue", "Continuar")}
@@ -759,26 +765,20 @@ function DetailsStep({
   return (
     <>
       <div className="vflow-pair">
-        <Field label={t("Your first name", "Tu nombre")}>
-          <input autoComplete="given-name" value={form.first} maxLength={80} onChange={(event) => onChange({ first: event.target.value })} />
-        </Field>
-        <Field label={t("Your last name", "Tus apellidos")}>
-          <input autoComplete="family-name" value={form.last} maxLength={80} onChange={(event) => onChange({ last: event.target.value })} />
-        </Field>
+        <DetailsField label={t("Your first name", "Tu nombre")} autoComplete="given-name"
+          value={form.first} maxLength={80} onChange={first => onChange({ first })} />
+        <DetailsField label={t("Your last name", "Tus apellidos")} autoComplete="family-name"
+          value={form.last} maxLength={80} onChange={last => onChange({ last })} />
       </div>
-      <Field label={t("Your email", "Tu correo electrónico")}>
-        <input type="email" autoComplete="email" value={form.email} maxLength={254} onChange={(event) => onChange({ email: event.target.value })} />
-      </Field>
+      <DetailsField label={t("Your email", "Tu correo electrónico")} type="email" autoComplete="email"
+        value={form.email} maxLength={254} onChange={email => onChange({ email })} />
       {!gift && <div className="vflow-hint">
         <p>{t("If you purchase this bono, pluma may email you about similar massage services. You can object now or in any such email.", "Si compras este bono, pluma podrá enviarte correos sobre servicios de masaje similares. Puedes oponerte ahora o en cualquiera de esos correos.")} <Link to="/privacidad" target="_blank" rel="noopener">{t("Privacy information", "Información de privacidad")}</Link></p>
-        <label style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem" }}>
-          <input type="checkbox" checked={form.similarServiceObjected} onChange={(event) => onChange({ similarServiceObjected: event.target.checked })} />
-          <span>{t("Do not send me emails about similar massage services", "No quiero recibir correos sobre servicios de masaje similares")}</span>
-        </label>
+        <Check label={t("Do not send me emails about similar massage services", "No quiero recibir correos sobre servicios de masaje similares")}
+          selected={form.similarServiceObjected} onChange={similarServiceObjected => onChange({ similarServiceObjected })} />
       </div>}
-      <Field label={`${t("Your phone", "Tu teléfono")} (${t("optional", "opcional")})`}>
-        <input type="tel" autoComplete="tel" value={form.phone} maxLength={32} onChange={(event) => onChange({ phone: event.target.value })} />
-      </Field>
+      <DetailsField label={`${t("Your phone", "Tu teléfono")} (${t("optional", "opcional")})`}
+        type="tel" autoComplete="tel" value={form.phone} maxLength={32} onChange={phone => onChange({ phone })} />
       {gift ? (
         <EmailLanguageField
           label={t("Your confirmation email language", "Idioma de tu correo de confirmación")}
