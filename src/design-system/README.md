@@ -1,0 +1,44 @@
+# pluma design system · Booking review
+
+The website team owns this pilot on `codex/issue-59-design-system`. Review the booking page and the booking modal together. Both use `BookingWidget` with `VITE_PLUMA_NATIVE_BOOKING=true`. The current scope covers duration, time, details, session pass, confirmation and recovery.
+
+## Adoption
+
+| Audit family | Source | Use |
+| --- | --- | --- |
+| BrandTokens, TypographyRoles, LayoutAndMotionTokens | tokens.css | Scope the variables to `.pluma-system`. Use standard spacing for booking. Compact spacing is a catalogue option. |
+| ActionButton | controls.tsx, controls.css | Use a primary button for the next step. Use secondary for restart and inverse on dark surfaces. |
+| Field | controls.tsx, controls.css | Provide a visible label, native type and maximum length. Use rows for notes. |
+| ChoiceControl | controls.tsx, controls.css | Use ChoiceGroup for a single duration and Check for an independent option. |
+| PriceAndSessionOption, BookingDetailsAndSummary, StepFlow | ../components/NativeBooking.tsx | Keep pricing, pass eligibility and submission in the booking flow. |
+| AppointmentCalendar | ../components/BookingCalendarPicker.tsx | Reuse the existing date and time picker. It also serves appointment management. |
+
+The pilot replaces the booking duration buttons, detail fields, pass checkbox and primary actions. The catalogue shows the same controls with native HTML for vanilla consumers. The date and time picker keeps its existing behavior. The remaining audit families await separate review.
+
+Use `--pluma-brand` for brand accents. The primary action uses `--pluma-action` and `--pluma-action-text`. Contrast against paper is 4.57:1 at rest, 5.72:1 on hover and 6.33:1 when pressed. Standard controls target 44px. Reduced motion sets transition duration to zero.
+
+## React and vanilla
+
+React imports the wrappers from `controls.tsx`, which loads the CSS. For example, `<ActionButton type="submit" isDisabled={!selectedTime}>continue</ActionButton>`.
+
+Vanilla interfaces import `controls.css` and use native elements in a `.pluma-system` container. For example, `<button class="pluma-action" type="submit" disabled>continue</button>`. See the native form in `catalogue.tsx` for labels, radio groups and checkbox markup.
+
+## Review locally
+
+Run from the website worktree in the Pluma project. The browser check uses Playwright and axe-core from the Phase 2 pilot or local installation. Set `CHROME_EXECUTABLE` to override the default macOS Chrome path.
+
+```sh
+npm ci
+npm test
+node tests/design-system-review.mjs
+node tests/design-system-browser.mjs
+```
+
+Open `../../../outputs/pluma-design-system-phase3/index.html`. Use sample contact details. The standalone build substitutes `booking-fixture.ts` for the network adapter and blocks connections and form navigation. Restart clears the in-memory booking. The website build uses the production adapter.
+
+1. Choose a duration and time. Check the price, timezone, language switch and keyboard focus.
+2. Enter sample details. Check required fields, pass eligibility and the confirmation summary.
+3. Try No times, Load failure and Time taken. Retry the failed load and choose a new slot after a conflict.
+4. Compare the React and native forms. Switch spacing and inspect computed values under Tokens.
+
+The baseline was website commit `954e186fff2b6630ba2f56900dc18075593777a9`. Its booking HTML, JavaScript and CSS matched the deployed files byte for byte. With the same production flags, the pilot increased compressed JS from 166.64 to 187.93 kB and CSS from 33.03 to 33.82 kB. Review the shared bundle cost before rollout. The website release requires separate approval and the main branch Pages workflow.

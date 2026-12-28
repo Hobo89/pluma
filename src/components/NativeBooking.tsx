@@ -7,6 +7,7 @@ import { mailto } from "../lib/contact";
 import { formatPrice } from "../lib/money";
 import { checkPublicBooking, clearPendingBooking, fetchBookingSlots, getManagementLink, readPendingBooking, rememberPendingBooking, submitPublicBooking, type BookingReceipt, type BookingSubmission, type PendingBooking } from "../lib/nativeBookingApi";
 import { BookingCalendarPicker, type BookingAvailability } from "./BookingCalendarPicker";
+import { ActionButton, Check, ChoiceGroup, Field } from "../design-system/controls";
 import "./NativeBooking.css";
 
 type Details = { name: string; email: string; phone: string; notes: string; useBono: boolean };
@@ -184,7 +185,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
   const summaryTime = selectedTime ? `${formatDay(madridDay(selectedTime))} · ${formatTime(selectedTime)}` : "";
 
   return (
-    <section className="pluma-native-booking" aria-label={t("booking.title")}>
+    <section className="pluma-native-booking pluma-system" aria-label={t("booking.title")}>
       <div className="pnb-top">
         <p className="pnb-step">{phase === "choose" ? copy("chooseStep") : phase === "details" ? copy("detailsStep") : copy("confirmationStep")}</p>
         <div className="pnb-language" role="group" aria-label={copy("language")}>
@@ -195,17 +196,21 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
       {phase === "choose" && (
         <>
           <h2 className="pnb-heading" tabIndex={-1} ref={stepHeading}>{copy("chooseTitle")}</h2>
-          <div className="pnb-duration" role="group" aria-label={copy("duration")}>
-            {sessionRates.map((rate) => (
-              <button key={rate.minutes} type="button" aria-pressed={duration === rate.minutes} onClick={() => changeDuration(rate.minutes)}>
-                <span>{rate.minutes} {copy("minutes")}</span>
-                <strong>{formatPrice(rate.cents, language)}</strong>
-              </button>
-            ))}
+          <div className="pnb-duration">
+            <ChoiceGroup label={copy("duration")} value={String(duration)}
+              options={sessionRates.map(rate => ({
+                value: String(rate.minutes),
+                label: `${rate.minutes} ${copy("minutes")}`,
+                detail: formatPrice(rate.cents, language),
+              }))}
+              onChange={value => {
+                const rate = sessionRates.find(item => String(item.minutes) === value);
+                if (rate) changeDuration(rate.minutes);
+              }} />
           </div>
           {issue && <p className="pnb-error" role="alert">{copy(issue)}</p>}
           <BookingCalendarPicker month={month} currentMonth={currentMonth} lastMonth={lastMonth} availability={availability} groups={groups} day={day} times={times} selectedTime={selectedTime} hour12={hour12} changeMonth={changeMonth} selectDay={(date)=>{setSelectedDay(date);setSelectedTime(undefined);}} selectTime={(time)=>{setSelectedTime(time);setIssue(undefined);}} changeClock={setClock} retry={()=>setReload(value=>value+1)} />
-          <div className="pnb-bottom"><p className="pnb-note">{durationSummary}<br />{t("booking.payAtStudio")}</p><button type="button" className="psl-button pnb-primary" disabled={!selectedTime || !times.includes(selectedTime) || availability.state !== "success"} onClick={() => { setIssue(undefined); setPhase("details"); }}>{copy("continue")}</button></div>
+          <div className="pnb-bottom"><p className="pnb-note">{durationSummary}<br />{t("booking.payAtStudio")}</p><ActionButton type="button" className="pnb-primary" isDisabled={!selectedTime || !times.includes(selectedTime) || availability.state !== "success"} onPress={() => { setIssue(undefined); setPhase("details"); }}>{copy("continue")}</ActionButton></div>
         </>
       )}
       {phase === "details" && (
@@ -214,14 +219,23 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{copy("detailsTitle")}</h2>
           <div className="pnb-summary"><strong>{durationSummary}</strong><span>{summaryTime}</span><span>{t("booking.payAtStudio")}</span></div>
           <form className="pnb-form" onSubmit={submit}>
-            <label>{copy("name")}<input autoComplete="name" required maxLength={120} value={details.name} onChange={(event) => updateDetails("name", event.target.value)} /></label>
-            <label>{copy("email")}<input type="email" autoComplete="email" required maxLength={254} value={details.email} onChange={(event) => updateDetails("email", event.target.value)} /></label>
-            <label>{copy("phone")}<input type="tel" autoComplete="tel" required maxLength={40} value={details.phone} onChange={(event) => updateDetails("phone", event.target.value)} /><span className="pnb-note">{copy("phoneHint")} {t("booking.phonePurpose")}</span></label>
-            <label>{copy("preferences")}<textarea rows={3} maxLength={1000} value={details.notes} onChange={(event) => updateDetails("notes", event.target.value)} /><span className="pnb-note">{t("booking.practicalNote")}</span></label>
-            {duration !== 120 && <label className="pnb-bono"><input type="checkbox" checked={details.useBono} onChange={(event) => updateDetails("useBono", event.target.checked)} /><span>{copy("useBono")}<small>{copy("bonoNote")}</small></span></label>}
+            <Field label={copy("name")} autoComplete="name" required maxLength={120}
+              value={details.name} onChange={value => updateDetails("name", value)} />
+            <Field label={copy("email")} type="email" autoComplete="email" required maxLength={254}
+              value={details.email} onChange={value => updateDetails("email", value)} />
+            <Field label={copy("phone")} type="tel" autoComplete="tel" required maxLength={40}
+              value={details.phone} onChange={value => updateDetails("phone", value)}
+              hint={`${copy("phoneHint")} ${t("booking.phonePurpose")}`} />
+            <Field label={copy("preferences")} rows={3} maxLength={1000}
+              value={details.notes} onChange={value => updateDetails("notes", value)}
+              hint={t("booking.practicalNote")} />
+            {duration !== 120 && <div className="pnb-bono">
+              <Check label={copy("useBono")} hint={copy("bonoNote")} selected={details.useBono}
+                onChange={value => updateDetails("useBono", value)} />
+            </div>}
             <p className="pnb-note">{t("booking.privacyNotice")} <a href="/privacidad" target="_blank" rel="noopener" className="psl-textlink">{t("booking.privacyLink")}</a></p>
             {issue && <p className="pnb-error" role="alert">{copy(issue)}</p>}
-            <div className="pnb-bottom"><p className="pnb-note">{details.useBono && duration !== 120 ? copy("bonoPayment") : `${price} · ${t("booking.payAtStudio")}`}</p><button type="submit" className="psl-button pnb-primary">{copy("confirm")}</button></div>
+            <div className="pnb-bottom"><p className="pnb-note">{details.useBono && duration !== 120 ? copy("bonoPayment") : `${price} · ${t("booking.payAtStudio")}`}</p><ActionButton type="submit" className="pnb-primary">{copy("confirm")}</ActionButton></div>
           </form>
         </>
       )}
@@ -231,7 +245,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
           <p>{busy ? copy("submittingBody") : copy("checkingBody")}</p>
           <p className="pnb-note">{durationSummary}<br />{summaryTime}</p>
           {issue && <p className="pnb-error" role="alert">{copy(issue)}</p>}
-          {!busy && <><button type="button" className="psl-button pnb-primary" onClick={retryChecking}>{copy("checkBooking")}</button>{issue === "notFound" && <button type="button" className="pnb-secondary" onClick={bookAgain}>{copy("startAgain")}</button>}<a href={emailLink} className="psl-textlink">{copy("contact")}</a></>}
+          {!busy && <><ActionButton type="button" className="pnb-primary" onPress={retryChecking}>{copy("checkBooking")}</ActionButton>{issue === "notFound" && <button type="button" className="pnb-secondary" onClick={bookAgain}>{copy("startAgain")}</button>}<a href={emailLink} className="psl-textlink">{copy("contact")}</a></>}
         </div>
       )}
       {phase === "confirmed" && receipt && (

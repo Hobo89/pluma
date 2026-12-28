@@ -1,0 +1,39 @@
+/* Scope the shared roles to adopted surfaces. The site still has its own global theme. */
+.pluma-system {
+  --pluma-brand: #ff5e20;
+  --pluma-ink: #1f1f1f;
+  --pluma-muted: #595650;
+  --pluma-paper: #fffbf5;
+  --pluma-panel: #f4efe7;
+  --pluma-line: #d8cec0;
+  --pluma-control-line: #8b8074;
+  --pluma-selected: #f9ecdf;
+  --pluma-action: #cf430c;
+  --pluma-action-text: var(--pluma-paper);
+  --pluma-action-hover: #b63809;
+  --pluma-action-pressed: #a93608;
+  --pluma-focus: var(--pluma-ink);
+  --pluma-error: #8d2f19;
+  --pluma-error-surface: #f7e9e3;
+  --pluma-display: "Parkinsans", Arial, sans-serif;
+  --pluma-body: "Instrument Sans", Arial, sans-serif;
+  --pluma-space-1: 4px;
+  --pluma-space-2: 8px;
+  --pluma-space-3: 12px;
+  --pluma-space-4: 16px;
+  --pluma-space-6: 24px;
+  --pluma-radius: 8px;
+  --pluma-pill: 999px;
+  --pluma-target: 44px;
+  --pluma-motion: 200ms;
+  --pluma-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+.pluma-system[data-density="compact"] {
+  --pluma-target: 36px;
+  --pluma-space-3: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pluma-system { --pluma-motion: 0ms; }
+}

@@ -1,3 +1,37 @@
+.pluma-native-booking.pluma-system {
+  --psl-panel: var(--pluma-panel);
+  --psl-heading: var(--pluma-ink);
+  --psl-text: var(--pluma-muted);
+  --psl-font-body: var(--pluma-body);
+  --psl-font-display: var(--pluma-display);
+  --psl-line: var(--pluma-line);
+  --psl-canvas: var(--pluma-paper);
+  --psl-radius-media: 20px;
+  --psl-action: var(--pluma-action);
+  --psl-action-text: var(--pluma-action-text);
+  --psl-action-paint: var(--pluma-action);
+  --psl-action-paint-hover: var(--pluma-action-hover);
+  --psl-action-paint-active: var(--pluma-action-pressed);
+  scroll-margin-block-end: 110px;
+}
+.pluma-system .pnb-grid button[aria-pressed=true]:not(:disabled) {
+  color: var(--pluma-action-text);
+  background: var(--pluma-action);
+  border-color: var(--pluma-action);
+}
+.pluma-system .pnb-times button[aria-pressed=true] {
+  background: var(--pluma-selected);
+  border-color: var(--pluma-action);
+  box-shadow: inset 0 0 0 1px var(--pluma-action);
+}
+.pluma-system .pnb-error { background: var(--pluma-error-surface); color: var(--pluma-error); }
+.pluma-system .pnb-form .pluma-input { font-size: 1rem; }
+.pluma-system .pnb-form .pluma-check { font-weight: 400; }
+.pluma-system .pnb-form label:not(.pluma-check) { font-weight: 500; }
+.pluma-system .pnb-bottom .pluma-action { font-weight: 500; }
+.pluma-system .pnb-bottom > *, .pluma-system .pnb-form input, .pluma-system .pnb-form textarea {
+  scroll-margin-block-end: 110px;
+}
 .pluma-native-booking {
   display: grid;
   gap: 1.15rem;
@@ -12,10 +46,10 @@
   font-family: var(--psl-font-body, inherit);
   line-height: 1.45;
 }
-.pluma-native-booking button { font: inherit; cursor: pointer; }
+.pluma-native-booking button:not(.pluma-action) { font: inherit; cursor: pointer; }
 .pluma-native-booking button:disabled { cursor: default; }
 .pluma-native-booking button:focus-visible, .pluma-native-booking input:focus-visible, .pluma-native-booking textarea:focus-visible {
-  outline: 2px solid #f46d10;
+  outline: 2px solid var(--pluma-focus, #f46d10);
   outline-offset: 3px;
 }
 .pnb-top, .pnb-month, .pnb-time-title, .pnb-bottom { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
@@ -27,10 +61,9 @@
 .pnb-month-nav button { font-size: 1.55rem; line-height: 1; }
 .pnb-month-nav button:disabled { opacity: .35; }
 .pnb-heading { margin: 0; font: 400 clamp(1.3rem, 3vw, 1.8rem) / 1.2 var(--psl-font-display); color: var(--psl-heading); outline: none; }
-.pnb-duration { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
-.pnb-duration button { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: .8rem 1rem; text-align: left; border: 1px solid var(--psl-line); border-radius: 10px; background: transparent; color: var(--psl-heading); min-height: 73px; }
-.pnb-duration button strong { font-size: 1.1rem; font-weight: 600; }
-.pnb-duration button[aria-pressed=true] { background: #f9ecdf; border-color: #db5e07; box-shadow: inset 0 0 0 1px #db5e07; }
+
+
+
 .pnb-calendar-layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: clamp(14px, 3vw, 30px); }
 .pnb-calendar { min-width: 0; }
 .pnb-month h3, .pnb-time-title h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; }
@@ -57,12 +90,9 @@
 .pnb-summary strong { font-size: 1.1rem; font-weight: 600; }
 .pnb-summary span { font-size: .85rem; }
 .pnb-form { display: grid; max-width: 100%; gap: 1rem; }
-.pnb-form label { display: grid; gap: .4rem; font-size: .88rem; }
-.pnb-form input:not([type=checkbox]), .pnb-form textarea { width: 100%; min-height: 44px; padding: .65rem .8rem; border: 1px solid var(--psl-line); border-radius: 8px; background: var(--psl-surface); color: var(--psl-heading); font: inherit; font-size: 1rem; }
+
 .pnb-form textarea { resize: vertical; }
-.pnb-form .pnb-bono { display: flex; align-items: flex-start; gap: .6rem; padding: .85rem; border: 1px solid var(--psl-line); border-radius: 8px; }
-.pnb-bono input { appearance: auto; accent-color: #e85c00; width: 20px; height: 20px; margin: .15rem 0; flex-shrink: 0; }
-.pnb-bono small { display: block; color: var(--psl-text); margin-top: .3rem; font-size: .81rem; }
+.pnb-bono small { margin-top: .3rem; }
 .pnb-error { margin: 0; padding: .75rem; background: #f7e9e3; border-radius: 8px; color: #8d2f19; font-size: .9rem; }
 .pnb-result { display: grid; gap: .9rem; justify-items: start; }
 .pnb-result p { margin: 0; }
@@ -73,15 +103,17 @@
   .pnb-calendar-layout { grid-template-columns: 1fr; gap: .75rem; }
   .pnb-availability { border-left: 0; border-top: 1px solid var(--psl-line); padding: .75rem 0 0; }
   .pnb-grid button { aspect-ratio: auto; min-height: 42px; }
-  .pnb-duration button { padding: .65rem .55rem; min-height: 65px; font-size: .85rem; }
+
   .pnb-bottom { align-items: flex-end; gap: .5rem; }
+  .pluma-system .pnb-bottom { display: grid; gap: var(--pluma-space-3); }
+  .pluma-system .pnb-bottom .pnb-primary { width: 100%; max-width: none; }
   .pnb-primary { max-width: 60%; text-align: center; padding-inline: 1.1rem; }
 }
 @media (max-width: 360px) {
   .pnb-grid { gap: 2px; }
   .pnb-grid button { min-height: 38px; }
-  .pnb-duration { gap: .3rem; }
-  .pnb-duration button { padding: .55rem .35rem; }
+  .pnb-duration .pluma-choices { gap: .3rem; }
+
   .pnb-time-title { gap: .3rem; }
 }
 .pnb-management-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
