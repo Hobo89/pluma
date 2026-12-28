@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router-dom";
-import { ActionButton, Check, Field as DetailsField } from "../../design-system/controls";
+import { Button } from "react-aria-components";
+import { ActionButton, Check, ChoiceGroup, Field } from "../../design-system/controls";
 import {
   rateFor,
   voucherRateFor,
@@ -307,7 +308,7 @@ export function VoucherFlow() {
 
   if (step === 5 && result && price) {
     return (
-      <div className={`vflow${gift ? "" : " is-personal"}`}>
+      <div className={`vflow pluma-system${gift ? "" : " is-personal"}`}>
         <section className={`vflow-result${result.ok ? "" : " is-error"}`} aria-labelledby="voucher-result-heading" aria-busy={sending}>
           <div className="vflow-result-mark" aria-hidden="true">{result.ok ? "✓" : "!"}</div>
           <h1 id="voucher-result-heading" tabIndex={-1} ref={headingRef}>
@@ -345,22 +346,22 @@ export function VoucherFlow() {
           <p className="vflow-result-payment">{t("No payment has been taken.", "Aún no se ha realizado ningún cobro.")}</p>
           {result.ok ? (
             <div className="vflow-result-actions">
-              <button className="vflow-cta" type="button" onClick={startAgain}>
+              <ActionButton className="vflow-cta" type="button" onPress={startAgain}>
                 {t("Back to gifts & passes", "Volver a regalos y bonos")}
-              </button>
+              </ActionButton>
               {gift ? <Link className="vflow-secondary" to="/book">{t("Book a massage for myself", "Reservar un masaje para mí")}</Link> : null}
             </div>
           ) : (
             <>
               <div className="vflow-challenge" ref={challengeRef} />
               <div className="vflow-result-actions">
-                <button className="vflow-cta" type="button" onClick={() => void submitRequest()} disabled={sending}>
+                <ActionButton className="vflow-cta" type="button" onPress={() => void submitRequest()} isDisabled={sending}>
                   {sending ? t("Sending request…", "Enviando solicitud…") : t("Try again", "Volver a intentar")}
-                </button>
+                </ActionButton>
                 {result.editable ? (
-                  <button className="vflow-secondary" type="button" onClick={reviewAgain} disabled={sending}>
+                  <ActionButton variant="secondary" className="vflow-secondary" type="button" onPress={reviewAgain} isDisabled={sending}>
                     {t("Review my details", "Revisar mis datos")}
-                  </button>
+                  </ActionButton>
                 ) : null}
               </div>
             </>
@@ -378,7 +379,7 @@ export function VoucherFlow() {
     const counts = gift ? [1, 5, 10] : [5, 10];
     const minutes = path.count === 1 ? [60, 90, 120] : [60, 90];
     return (
-      <div className={`vflow${gift ? "" : " is-personal"}`}>
+      <div className={`vflow pluma-system${gift ? "" : " is-personal"}`}>
         <section className="vflow-home" aria-labelledby="voucher-heading">
           <Scene
             giftVideo={giftVideo}
@@ -391,12 +392,12 @@ export function VoucherFlow() {
               <span id={whoLabel} className="vflow-sr">
                 {t("Who is it for?", "¿Para quién es?")}
               </span>
-              <button type="button" aria-pressed={gift} onClick={() => chooseKind("gift")}>
+              <Button type="button" aria-pressed={gift} onPress={() => chooseKind("gift")}>
                 {t("It’s a gift", "Es un regalo")}
-              </button>
-              <button type="button" aria-pressed={!gift} onClick={() => chooseKind("self")}>
+              </Button>
+              <Button type="button" aria-pressed={!gift} onPress={() => chooseKind("self")}>
                 {t("For me", "Para mí")}
-              </button>
+              </Button>
             </div>
           </Scene>
           <div className="vflow-copy" id="voucher-intro">
@@ -424,35 +425,17 @@ export function VoucherFlow() {
                 {t("Sessions", "Sesiones")}
                 {price && price.discount > 0 ? ` · ${formatPercent(price.discount, language)} ${t("off", "de descuento")}` : ""}
               </legend>
-              <div className="vflow-choices">
-                {counts.map((count) => (
-                  <label className="vflow-opt" key={count}>
-                    <input
-                      type="radio"
-                      name="sessions"
-                      checked={path.count === count}
-                      onChange={() => chooseCount(count)}
-                    />
-                    {count}
-                  </label>
-                ))}
-              </div>
+              <ChoiceGroup label={t("Sessions", "Sesiones")} value={String(path.count)}
+                options={counts.map(count => ({ value: String(count), label: String(count) }))}
+                onChange={value => chooseCount(Number(value))} />
             </fieldset>
             <fieldset>
               <legend>{t("Duration", "Duración")}</legend>
-              <div className="vflow-choices">
-                {minutes.map((value) => (
-                  <label className="vflow-opt" key={value}>
-                    <input
-                      type="radio"
-                      name="minutes"
-                      checked={path.minutes === value}
-                      onChange={() => setPath({ ...path, minutes: value })}
-                    />
-                    {value} {t("minutes", "minutos")}
-                  </label>
-                ))}
-              </div>
+              <ChoiceGroup label={t("Duration", "Duración")} value={String(path.minutes)}
+                options={minutes.map(value => ({
+                  value: String(value), label: `${value} ${t("minutes", "minutos")}`,
+                }))}
+                onChange={value => setPath({ ...path, minutes: Number(value) })} />
             </fieldset>
             {price ? (
               <p className="vflow-total" aria-live="polite">
@@ -463,15 +446,15 @@ export function VoucherFlow() {
                 <strong>{formatPrice(price.cents, language)}</strong>
               </p>
             ) : null}
-            <button
+            <ActionButton
               className="vflow-cta"
               type="button"
-              onClick={() => (returnToReview ? openStep(4) : openStep(1))}
+              onPress={() => (returnToReview ? openStep(4) : openStep(1))}
             >
               {returnToReview
                 ? t("Save changes", "Guardar cambios")
                 : `${gift ? t("Personalize their gift", "Personalizar su regalo") : t("Personalize my pass", "Personalizar mi bono")} →`}
-            </button>
+            </ActionButton>
             <p className="vflow-note">
               {t(
                 "No payment now. I’ll email you within one business day.",
@@ -511,7 +494,7 @@ export function VoucherFlow() {
           : t("Review your request", "Revisa tu solicitud");
 
   return (
-    <div className={`vflow${gift ? "" : " is-personal"}`}>
+    <div className={`vflow pluma-system${gift ? "" : " is-personal"}`}>
       <div className="vflow-flow">
         <aside className="vflow-side">
           <img src={cardSrc(path.design)} alt={DESIGNS[path.design]} />
@@ -519,7 +502,7 @@ export function VoucherFlow() {
           {price ? <span>{formatPrice(price.cents, language)}</span> : null}
         </aside>
         <form
-          className={step === 2 ? "vflow-form pluma-system" : "vflow-form"}
+          className="vflow-form"
           aria-busy={sending}
           onSubmit={(event) => {
             event.preventDefault();
@@ -531,9 +514,9 @@ export function VoucherFlow() {
           }}
         >
           <div className="vflow-top">
-            <button className="vflow-back" type="button" onClick={retreat} disabled={sending}>
+            <Button className="vflow-back" type="button" onPress={retreat} isDisabled={sending}>
               {t("Back", "Atrás")}
-            </button>
+            </Button>
             <span>
               {place} / {sequence.length}
             </span>
@@ -569,24 +552,12 @@ export function VoucherFlow() {
           <p className="vflow-error" role="alert">
             {error}
           </p>
-          {step === 4 ? (
-            <>
-              <div className="vflow-challenge" ref={challengeRef} />
-              <button className="vflow-cta" type="submit" disabled={sending}>
-                {sending ? t("Sending request…", "Enviando solicitud…") : gift ? t("Send gift request", "Enviar solicitud de regalo") : t("Send pass request", "Enviar solicitud de bono")}
-              </button>
-            </>
-          ) : step === 2 ? (
-            <ActionButton type="submit">
-              {returnToReview ? t("Save changes", "Guardar cambios") : t("Continue", "Continuar")}
-              {returnToReview ? "" : " →"}
-            </ActionButton>
-          ) : (
-            <button className="vflow-cta" type="submit">
-              {returnToReview ? t("Save changes", "Guardar cambios") : t("Continue", "Continuar")}
-              {returnToReview ? "" : " →"}
-            </button>
-          )}
+          {step === 4 && <div className="vflow-challenge" ref={challengeRef} />}
+          <ActionButton className="vflow-cta" type="submit" isDisabled={sending}>
+            {step === 4
+              ? sending ? t("Sending request…", "Enviando solicitud…") : gift ? t("Send gift request", "Enviar solicitud de regalo") : t("Send pass request", "Enviar solicitud de bono")
+              : returnToReview ? t("Save changes", "Guardar cambios") : t("Continue →", "Continuar →")}
+          </ActionButton>
         </form>
       </div>
     </div>
@@ -622,7 +593,7 @@ function Scene({
         <img className="vflow-card" src={cardSrc(2)} alt="" />
       </div>
       {children}
-      <button className="vflow-pause" type="button" aria-label={pauseLabel} onClick={onToggle}>
+      <Button className="vflow-pause" type="button" aria-label={pauseLabel} onPress={onToggle}>
         {playing ? (
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path d="M4 3h3v10H4zm5 0h3v10H9z" />
@@ -632,12 +603,12 @@ function Scene({
             <path d="M5 3.5v9l8-4.5z" />
           </svg>
         )}
-      </button>
+      </Button>
     </div>
   );
 }
 
-function Field({
+function NativeField({
   label,
   children,
 }: {
@@ -645,7 +616,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <label className="vflow-field">
+    <label className="pluma-field">
       {label}
       {children}
     </label>
@@ -674,9 +645,9 @@ function DesignStep({
       <img className="vflow-sample" src={cardSrc(path.design)} alt={DESIGNS[path.design]} />
       <div className="vflow-designs">
         {DESIGNS.map((name, index) => (
-          <button key={name} type="button" aria-pressed={path.design === index} aria-label={name} onClick={() => onDesign(index)}>
+          <Button key={name} type="button" aria-pressed={path.design === index} aria-label={name} onPress={() => onDesign(index)}>
             <img src={cardSrc(index)} alt="" />
-          </button>
+          </Button>
         ))}
       </div>
       <p className="vflow-caption" role="status">
@@ -685,9 +656,8 @@ function DesignStep({
           {path.design + 1} / {DESIGNS.length}
         </span>
       </p>
-      <Field label={gift ? t("What do they love?", "¿Qué le gusta?") : t("What do you love?", "¿Qué te gusta?")}>
-        <input value={form.words} maxLength={240} onChange={(event) => onChange({ words: event.target.value })} />
-      </Field>
+      <Field label={gift ? t("What do they love?", "¿Qué le gusta?") : t("What do you love?", "¿Qué te gusta?")} maxLength={240}
+        value={form.words} onChange={words => onChange({ words })} />
       <p className="vflow-hint">
         {t(
           "Add one or more words, separated by commas. Try sea, citrus, sun.",
@@ -700,14 +670,12 @@ function DesignStep({
         <ColorSelect language={language} label={t("Second colour", "Segundo color")} value={form.color1} onChange={(color1) => onChange({ color1 })} />
       </div>
       {form.color0 === "custom" ? (
-        <Field label={t("Custom colour or hex code", "Color o código hexadecimal")}>
-          <input value={form.custom0} maxLength={40} onChange={(event) => onChange({ custom0: event.target.value })} />
-        </Field>
+        <Field label={t("Custom colour or hex code", "Color o código hexadecimal")} maxLength={40}
+          value={form.custom0} onChange={custom0 => onChange({ custom0 })} />
       ) : null}
       {form.color1 === "custom" ? (
-        <Field label={t("Custom colour or hex code", "Color o código hexadecimal")}>
-          <input value={form.custom1} maxLength={40} onChange={(event) => onChange({ custom1: event.target.value })} />
-        </Field>
+        <Field label={t("Custom colour or hex code", "Color o código hexadecimal")} maxLength={40}
+          value={form.custom1} onChange={custom1 => onChange({ custom1 })} />
       ) : null}
     </>
   );
@@ -725,8 +693,8 @@ function ColorSelect({
   onChange: (value: string) => void;
 }) {
   return (
-    <Field label={label}>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
+    <NativeField label={label}>
+      <select className="pluma-input" value={value} onChange={(event) => onChange(event.target.value)}>
         <option value="">{tx(language, "Choose", "Elige")}</option>
         {PALETTE.map((name) => (
           <option key={name} value={name}>
@@ -735,19 +703,19 @@ function ColorSelect({
         ))}
         <option value="custom">{tx(language, "Custom colour", "Otro color")}</option>
       </select>
-    </Field>
+    </NativeField>
   );
 }
 
 function EmailLanguageField({ label, value, onChange }: { label: string; value: EmailLanguage; onChange: (value: EmailLanguage) => void }) {
   return (
-    <Field label={label}>
-      <select value={value} onChange={(event) => onChange(event.target.value as EmailLanguage)}>
+    <NativeField label={label}>
+      <select className="pluma-input" value={value} onChange={(event) => onChange(event.target.value as EmailLanguage)}>
         <option value="English">English</option>
         <option value="Español">Español</option>
         <option value="Français">Français</option>
       </select>
-    </Field>
+    </NativeField>
   );
 }
 
@@ -765,19 +733,19 @@ function DetailsStep({
   return (
     <>
       <div className="vflow-pair">
-        <DetailsField label={t("Your first name", "Tu nombre")} autoComplete="given-name"
+        <Field label={t("Your first name", "Tu nombre")} autoComplete="given-name"
           value={form.first} maxLength={80} onChange={first => onChange({ first })} />
-        <DetailsField label={t("Your last name", "Tus apellidos")} autoComplete="family-name"
+        <Field label={t("Your last name", "Tus apellidos")} autoComplete="family-name"
           value={form.last} maxLength={80} onChange={last => onChange({ last })} />
       </div>
-      <DetailsField label={t("Your email", "Tu correo electrónico")} type="email" autoComplete="email"
+      <Field label={t("Your email", "Tu correo electrónico")} type="email" autoComplete="email"
         value={form.email} maxLength={254} onChange={email => onChange({ email })} />
       {!gift && <div className="vflow-hint">
         <p>{t("If you purchase this bono, pluma may email you about similar massage services. You can object now or in any such email.", "Si compras este bono, pluma podrá enviarte correos sobre servicios de masaje similares. Puedes oponerte ahora o en cualquiera de esos correos.")} <Link to="/privacidad" target="_blank" rel="noopener">{t("Privacy information", "Información de privacidad")}</Link></p>
         <Check label={t("Do not send me emails about similar massage services", "No quiero recibir correos sobre servicios de masaje similares")}
           selected={form.similarServiceObjected} onChange={similarServiceObjected => onChange({ similarServiceObjected })} />
       </div>}
-      <DetailsField label={`${t("Your phone", "Tu teléfono")} (${t("optional", "opcional")})`}
+      <Field label={`${t("Your phone", "Tu teléfono")} (${t("optional", "opcional")})`}
         type="tel" autoComplete="tel" value={form.phone} maxLength={32} onChange={phone => onChange({ phone })} />
       {gift ? (
         <EmailLanguageField
@@ -809,63 +777,44 @@ function DeliveryStep({
   onChange: (partial: Partial<FormState>) => void;
   t: (en: string, es: string) => string;
 }) {
+  const yesNo = [{ value: "No", label: "No" }, { value: "Yes", label: t("Yes", "Sí") }];
   return (
     <>
       <div className="vflow-pair">
-        <Field label={t("Recipient’s first name", "Nombre de quien recibe el regalo")}>
-          <input value={form.recipient} maxLength={80} onChange={(event) => onChange({ recipient: event.target.value })} />
-        </Field>
-        <Field label={`${t("Recipient’s last name", "Apellidos de quien recibe el regalo")} (${t("optional", "opcional")})`}>
-          <input value={form.surname} maxLength={80} onChange={(event) => onChange({ surname: event.target.value })} />
-        </Field>
+        <Field label={t("Recipient’s first name", "Nombre de quien recibe el regalo")} maxLength={80}
+          value={form.recipient} onChange={recipient => onChange({ recipient })} />
+        <Field label={`${t("Recipient’s last name", "Apellidos de quien recibe el regalo")} (${t("optional", "opcional")})`} maxLength={80}
+          value={form.surname} onChange={surname => onChange({ surname })} />
       </div>
       <fieldset>
         <legend>{t("Who gets the email?", "¿Quién recibe el correo?")}</legend>
-        <div className="vflow-choices">
-          <label className="vflow-opt">
-            <input type="radio" name="destination" checked={form.destination === "buyer"} onChange={() => onChange({ destination: "buyer" })} />
-            {t("Send it to me", "Enviármelo a mí")}
-          </label>
-          <label className="vflow-opt">
-            <input type="radio" name="destination" checked={form.destination === "direct"} onChange={() => onChange({ destination: "direct" })} />
-            {t("Send it to them", "Enviárselo a quien recibe el regalo")}
-          </label>
-        </div>
+        <ChoiceGroup label={t("Who gets the email?", "¿Quién recibe el correo?")} value={form.destination}
+          options={[
+            { value: "buyer", label: t("Send it to me", "Enviármelo a mí") },
+            { value: "direct", label: t("Send it to them", "Enviárselo a quien recibe el regalo") },
+          ]}
+          onChange={value => onChange({ destination: value === "direct" ? "direct" : "buyer" })} />
       </fieldset>
       {form.destination === "direct" ? (
-        <Field label={t("Recipient’s email", "Correo de quien recibe el regalo")}>
-          <input type="email" value={form.recipientEmail} maxLength={254} onChange={(event) => onChange({ recipientEmail: event.target.value })} />
-        </Field>
+        <Field label={t("Recipient’s email", "Correo de quien recibe el regalo")} type="email" maxLength={254}
+          value={form.recipientEmail} onChange={recipientEmail => onChange({ recipientEmail })} />
       ) : null}
-      <Field label={`${t("Recipient’s phone", "Teléfono de quien recibe el regalo")} (${t("optional", "opcional")})`}>
-        <input type="tel" value={form.recipientPhone} maxLength={32} onChange={(event) => onChange({ recipientPhone: event.target.value })} />
-      </Field>
+      <Field label={`${t("Recipient’s phone", "Teléfono de quien recibe el regalo")} (${t("optional", "opcional")})`} type="tel" maxLength={32}
+        value={form.recipientPhone} onChange={recipientPhone => onChange({ recipientPhone })} />
       <fieldset>
         <legend>{t("Is this a group gift?", "¿Es un regalo en grupo?")}</legend>
-        <div className="vflow-choices">
-          {(["No", "Yes"] as const).map((value) => (
-            <label className="vflow-opt" key={value}>
-              <input type="radio" name="multiple" checked={form.multiple === value} onChange={() => onChange({ multiple: value })} />
-              {value === "Yes" ? t("Yes", "Sí") : "No"}
-            </label>
-          ))}
-        </div>
+        <ChoiceGroup label={t("Is this a group gift?", "¿Es un regalo en grupo?")} value={form.multiple}
+          options={yesNo} onChange={value => onChange({ multiple: value === "Yes" ? "Yes" : "No" })} />
       </fieldset>
-      <Field label={t("Who’s it from?", "¿De parte de quién?")}>
-        <input value={form.gifters} maxLength={240} onChange={(event) => onChange({ gifters: event.target.value })} />
-      </Field>
+      <Field label={t("Who’s it from?", "¿De parte de quién?")} maxLength={240}
+        value={form.gifters} onChange={gifters => onChange({ gifters })} />
       {form.multiple === "Yes" ? (
         <>
           <fieldset>
             <legend>{t("Copy gifters on the delivery email?", "¿Poner en copia a quienes regalan?")}</legend>
-            <div className="vflow-choices">
-              {(["No", "Yes"] as const).map((value) => (
-                <label className="vflow-opt" key={value}>
-                  <input type="radio" name="include" checked={form.include === value} onChange={() => onChange({ include: value })} />
-                  {value === "Yes" ? t("Yes", "Sí") : "No"}
-                </label>
-              ))}
-            </div>
+            <ChoiceGroup label={t("Copy gifters on the delivery email?", "¿Poner en copia a quienes regalan?")}
+              value={form.include} options={yesNo}
+              onChange={value => onChange({ include: value === "Yes" ? "Yes" : "No" })} />
           </fieldset>
           {form.include === "Yes" ? (
             <>
@@ -875,19 +824,17 @@ function DeliveryStep({
                   "Incluye solo a quienes hayan dado permiso. Todos verán las direcciones y podrán abrir el regalo. Excluye la dirección de entrega.",
                 )}
               </p>
-              <Field label={t("Gifter emails, separated by commas", "Correos para copia, separados por comas")}>
-                <textarea value={form.cc} maxLength={1800} onChange={(event) => onChange({ cc: event.target.value })} />
-              </Field>
+              <Field label={t("Gifter emails, separated by commas", "Correos para copia, separados por comas")} rows={3} maxLength={1800}
+                value={form.cc} onChange={cc => onChange({ cc })} />
             </>
           ) : null}
         </>
       ) : null}
-      <Field label={`${t("Personal message", "Mensaje personal")} (${t("optional", "opcional")})`}>
-        <textarea value={form.message} maxLength={800} onChange={(event) => onChange({ message: event.target.value })} />
-      </Field>
-      <Field label={`${t("Preferred delivery date", "Fecha de entrega preferida")} (${t("optional", "opcional")})`}>
-        <input type="date" min={madridDay()} value={form.date} onChange={(event) => onChange({ date: event.target.value })} />
-      </Field>
+      <Field label={`${t("Personal message", "Mensaje personal")} (${t("optional", "opcional")})`} rows={3} maxLength={800}
+        value={form.message} onChange={message => onChange({ message })} />
+      <NativeField label={`${t("Preferred delivery date", "Fecha de entrega preferida")} (${t("optional", "opcional")})`}>
+        <input className="pluma-input" type="date" min={madridDay()} value={form.date} onChange={(event) => onChange({ date: event.target.value })} />
+      </NativeField>
       <p className="vflow-hint">
         {t(
           "I’ll confirm your preferred date by email, Valencia time. Leave blank for delivery after payment and review.",
@@ -985,9 +932,9 @@ function Group({
     <section className="vflow-group">
       <div className="vflow-group-head">
         <h2>{title}</h2>
-        <button className="vflow-edit" type="button" onClick={onEdit} aria-label={`${editLabel} ${title}`} disabled={disabled}>
+        <Button className="vflow-edit" type="button" onPress={onEdit} aria-label={`${editLabel} ${title}`} isDisabled={disabled}>
           {editLabel}
-        </button>
+        </Button>
       </div>
       <p>{children}</p>
     </section>

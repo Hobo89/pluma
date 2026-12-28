@@ -10,6 +10,11 @@ const candidate = resolve("dist");
 const origin = "https://review.test";
 const endpoint = "https://pluma-vouchers.pluma-life.workers.dev/api/vouchers";
 const reference = "PL-00000000000000000001";
+const prices = [
+  [1, 60, "€45"], [1, 90, "€65"], [1, 120, "€85"],
+  [5, 60, "€202.50"], [5, 90, "€292.50"],
+  [10, 60, "€382.50"], [10, 90, "€552.50"],
+];
 
 async function exercise(browser, root, width, gift, spanish) {
   const page = await browser.newPage({
@@ -22,6 +27,8 @@ async function exercise(browser, root, width, gift, spanish) {
   });
   const errors = [];
   const submissions = [];
+  const directGift = gift && spanish && width === 390;
+  const recovery = width === 1280 && spanish;
   page.on("pageerror", error => errors.push(error.message));
   page.setDefaultTimeout(5000);
   await page.route("**/*", route => {
@@ -41,9 +48,12 @@ async function exercise(browser, root, width, gift, spanish) {
       const { order, token } = request.postDataJSON();
       submissions.push({ order, token, key: request.headers()["idempotency-key"] });
       const notification = gift ? "sent" : "queued";
+      const failure = gift ? { code: "checking", reference } : { editable: true, code: "invalid" };
       return route.fulfill({
         headers: { "access-control-allow-origin": "*" },
-        json: { reference, notification, buyerConfirmation: notification },
+        json: recovery && submissions.length === 1
+          ? failure
+          : { reference, notification, buyerConfirmation: notification },
       });
     }
     return route.abort();
@@ -59,11 +69,53 @@ async function exercise(browser, root, width, gift, spanish) {
   const consent = flow.getByRole("checkbox");
   const details = text("Your details", "Tus datos");
   const layout = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const choices = flow.locator(".vflow-choices, .pluma-choices");
+  const sharedFields = flow.locator("input.pluma-input:not([type=date]), textarea.pluma-input");
+  const choose = (group, index) => choices.nth(group).locator("label").nth(index).click();
+  const edit = title => flow.locator(".vflow-group").filter({ hasText: title }).getByRole("button").click();
   try {
     await page.goto(origin + "/member-card/");
     if (!gift) await flow.locator(".vflow-tabs button").last().click();
+    if (root === candidate) {
+      assert.equal(await flow.locator(".vflow-rates .pluma-choices").count(), 2);
+      assert.equal(await flow.locator(".vflow-rates .pluma-action").count(), 1);
+    }
+    if (!spanish && width === 1280) {
+      const counts = gift ? [1, 5, 10] : [5, 10];
+      assert.equal(await choices.first().getByRole("radio").count(), counts.length);
+      for (const [count, minutes, price] of prices) {
+        if (!counts.includes(count)) continue;
+        await choose(0, counts.indexOf(count));
+        assert.equal(await choices.nth(1).getByRole("radio").count(), count === 1 ? 3 : 2);
+        await choose(1, [60, 90, 120].indexOf(minutes));
+        assert.equal(await flow.locator(".vflow-total strong").innerText(), price);
+      }
+      await choose(0, 0);
+      await choose(1, 0);
+      console.log(gift ? "Seven gift prices passed" : "Four self-pass prices passed");
+    }
+    await layout();
     await flow.locator(".vflow-rates .vflow-cta").click();
-    await flow.locator(".vflow-field input").first().fill("sea, sun");
+    const design = flow.locator(".vflow-designs button");
+    const words = flow.locator('input[maxlength="240"]');
+    if (!spanish && width === 1280) {
+      assert.equal(await design.count(), 5);
+      for (const card of await design.all()) {
+        await card.click();
+        assert.equal(await card.getAttribute("aria-pressed"), "true");
+        assert.equal(await flow.locator(".vflow-sample").getAttribute("alt"), await card.getAttribute("aria-label"));
+      }
+      await design.nth(gift ? 0 : 2).click();
+      await next.click();
+      assert.equal(await alert.innerText(), "Add a word or two for the design.");
+    }
+    if (directGift) {
+      await flow.locator("select").first().selectOption("custom");
+      await flow.locator('input[maxlength="40"]').fill("#ac3410");
+      await flow.locator("select").last().selectOption("Blue");
+    }
+    await words.fill("sea, sun");
+    await layout();
     await next.click();
     assert.equal(await heading.innerText(), details);
     assert.ok(await heading.evaluate(el => el === document.activeElement));
@@ -71,7 +123,7 @@ async function exercise(browser, root, width, gift, spanish) {
     assert.equal(await consent.count(), gift ? 0 : 1);
     assert.equal(await flow.locator("select").count(), gift ? 2 : 1);
     if (root === candidate) {
-      assert.equal(await flow.locator(".pluma-input").count(), 4);
+      assert.equal(await sharedFields.count(), 4);
       assert.equal(await flow.locator(".pluma-check").count(), gift ? 0 : 1);
       assert.equal(await flow.locator("button.pluma-action[type=submit]").count(), 1);
       assert.ok(await flow.locator(".pluma-input").evaluateAll(inputs => inputs.every(input => input.labels.length > 0)));
@@ -104,15 +156,34 @@ async function exercise(browser, root, width, gift, spanish) {
     }
     await languages.last().selectOption("Français");
     await next.click();
-    assert.equal(await flow.locator(".pluma-input").count(), 0);
     if (gift) {
       assert.equal(await heading.innerText(), text("Gift delivery", "Entrega del regalo"));
-      const delivery = flow.locator(".vflow-field input");
-      await delivery.first().fill("Morgan");
-      await flow.locator('.vflow-field input[maxlength="240"]').fill("Alex");
+      if (root === candidate) {
+        assert.equal(await flow.locator(".pluma-choices").count(), 2);
+        assert.equal(await sharedFields.count(), 5);
+      }
+      await flow.locator('input[maxlength="80"]').first().fill("Morgan");
+      await words.fill("Alex");
+      if (directGift) {
+        await choose(0, 1);
+        await flow.locator('input[type="email"]').fill("morgan@example.test");
+        await choose(1, 1);
+        await choose(2, 1);
+        const cc = flow.locator('textarea[maxlength="1800"]');
+        await cc.fill("morgan@example.test");
+        await next.click();
+        assert.equal(await alert.innerText(), "Añade correos de copia válidos y excluye la dirección de entrega.");
+        await cc.fill("first@example.test, second@example.test");
+        await flow.locator('textarea[maxlength="800"]').fill("Enjoy!");
+        const date = flow.locator('input[type="date"]');
+        assert.equal(await date.getAttribute("min"), new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date()));
+        await date.fill("2099-01-01");
+      }
+      await layout();
       await next.click();
     }
-    await flow.locator(".vflow-group").filter({ hasText: details }).getByRole("button").click();
+    await layout();
+    await edit(details);
     assert.equal(await heading.innerText(), details);
     assert.equal(await languages.last().inputValue(), "Français");
     if (!gift) assert.equal(await consent.isChecked(), spanish);
@@ -120,11 +191,36 @@ async function exercise(browser, root, width, gift, spanish) {
     await next.click();
     await flow.locator(".vflow-group").filter({ hasText: details }).getByText(/Alicia Example/).waitFor();
     assert.equal(submissions.length, 0);
-    await next.click();
-    await flow.locator(".vflow-result").waitFor();
-    assert.ok(await flow.locator(".vflow-result-email").isVisible());
-    assert.equal(submissions.length, 1);
-    const { order, token, key } = submissions[0];
+    if (recovery) {
+      await next.evaluate(button => {
+        button.form.requestSubmit();
+        button.form.requestSubmit();
+      });
+      await flow.locator(".vflow-result.is-error").waitFor();
+      assert.equal(submissions.length, 1, "Duplicate submit must be suppressed");
+      const review = flow.locator(".vflow-result-actions button").nth(1);
+      assert.equal(await review.count(), gift ? 0 : 1);
+      if (gift) {
+        await flow.locator(".vflow-result-actions button").first().click();
+      } else {
+        await review.click();
+        await edit(details);
+        await field("given-name").fill("Alice");
+        await next.click();
+        await next.click();
+      }
+    } else {
+      await next.click();
+    }
+    await flow.locator(".vflow-result-email").waitFor();
+    await layout();
+    assert.equal(submissions.length, recovery ? 2 : 1);
+    const { order, token, key } = submissions.at(-1);
+    if (recovery && gift) assert.deepEqual(submissions[0], submissions[1], "Uncertain retry must preserve order and key");
+    if (recovery && !gift) {
+      assert.notEqual(key, submissions[0].key);
+      assert.equal(submissions[0].order.first, "Alicia");
+    }
     assert.match(key, /^[a-f0-9-]{36}$/);
     assert.equal(token, "review-token");
     assert.deepEqual(order, {
@@ -135,8 +231,8 @@ async function exercise(browser, root, width, gift, spanish) {
       lang: spanish ? "es" : "en",
       design: gift ? "Fire Sea" : "Tree Light",
       words: "sea, sun",
-      colors: [],
-      first: "Alicia",
+      colors: directGift ? ["#ac3410", "Blue"] : [],
+      first: recovery && !gift ? "Alice" : "Alicia",
       last: "Example",
       email: "alex@example.test",
       phone: gift ? "+34 600 000 000" : "",
@@ -145,6 +241,10 @@ async function exercise(browser, root, width, gift, spanish) {
       ...(gift ? {
         recipient: "Morgan", surname: "", destination: "buyer", recipientPhone: "",
         message: "", gifters: "Alex", multiple: "No", date: "",
+        ...(directGift ? {
+          destination: "direct", recipientEmail: "morgan@example.test", message: "Enjoy!",
+          multiple: "Yes", include: "Yes", cc: "first@example.test, second@example.test", date: "2099-01-01",
+        } : {}),
       } : {
         similarServiceEmail: { notice: "pluma-similar-services-v1", objected: spanish },
       }),
