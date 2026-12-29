@@ -1,0 +1,14 @@
+@import "../design-system/tokens.css";
+
+.psl-session-cards.pluma-system .psl-session-card__badge {
+  color: var(--pluma-ink);
+  border-color: var(--pluma-action);
+  background: var(--pluma-paper);
+  border-radius: var(--pluma-pill);
+  padding: var(--pluma-space-1) var(--pluma-space-3);
+}
+
+.psl-session-cards.pluma-system .psl-session-card__action :focus-visible {
+  outline: 2px solid var(--pluma-focus);
+  outline-offset: 3px;
+}

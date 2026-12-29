@@ -4,6 +4,7 @@ import { formatPrice } from "../lib/money";
 import type { AnalyticsEvent } from "../lib/analytics";
 import { AnimatedGradient } from "./AnimatedGradient";
 import { BookingAction } from "./BookingAction";
+import "./SessionCards.css";
 
 type Placement = Extract<
   AnalyticsEvent,
@@ -29,7 +30,7 @@ export function SessionCards({
   const { t, language } = useLanguage();
 
   return (
-    <ul className="psl-session-cards">
+    <ul className="psl-session-cards pluma-system">
       {sessionRates.map((rate) => {
         const headingId = `${headingIdPrefix}-${rate.minutes}`;
         const recommended = rate.recommended;
@@ -51,13 +52,17 @@ export function SessionCards({
             <div className="psl-session-card__content">
               <div className="psl-session-card__badge-row">
                 {recommended ? (
-                  <span className="psl-session-card__badge">
+                  <span className="psl-session-card__badge" id={`${headingId}-recommended`}>
                     {t("durations.recommended")}
                   </span>
                 ) : null}
               </div>
 
-              <h3 id={headingId} className="psl-session-card__title">
+              <h3
+                id={headingId}
+                className="psl-session-card__title"
+                aria-describedby={recommended ? `${headingId}-recommended` : undefined}
+              >
                 <span>
                   {t("durations.cardTitle", { minutes: rate.minutes })} /
                 </span>{" "}
