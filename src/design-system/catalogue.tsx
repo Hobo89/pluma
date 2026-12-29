@@ -9,7 +9,10 @@ import tokenStyles from "./tokens.css?raw";
 import "./catalogue.css";
 
 const views = { workflow: "Booking", components: "Components", tokens: "Tokens" };
-const scenarios = { normal: "Available", empty: "No times", error: "Load failure", unavailable: "Time taken" };
+const scenarios = {
+  normal: "Available", empty: "No times", error: "Load failure",
+  unavailable: "Time taken", phone: "Invalid phone", checking: "Unconfirmed booking",
+};
 type Scenario = keyof typeof scenarios;
 const options = sessionRates.map(({ minutes }) => ({ value: String(minutes), label: minutes + " min" }));
 
@@ -117,7 +120,7 @@ function Catalogue() {
           <aside>
             <h1>Book a massage</h1>
             <p>Offline preview of <code>/book/</code>. Use sample details. No appointment or email will be created.</p>
-            <h2>Availability</h2>
+            <h2>Booking scenarios</h2>
             <div className="scenarios">
               {Object.entries(scenarios).map(([id, title]) => (
                 <button key={id} data-scenario={id} aria-pressed={scenario === id}
@@ -129,6 +132,8 @@ function Catalogue() {
               empty: "The calendar has no open times.",
               error: "The first load fails. Retry to see available times.",
               unavailable: "The first confirmation loses its time slot. Pick another time to finish.",
+              phone: "The first submission returns a phone error. Correct the number and confirm again.",
+              checking: "The first submission leaves the booking unconfirmed. Check its status to finish.",
             }[scenario]}</p>
             <ActionButton variant="secondary" data-testid="restart" onPress={() => restart(scenario)}>Restart booking</ActionButton>
           </aside>

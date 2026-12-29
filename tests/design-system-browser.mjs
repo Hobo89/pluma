@@ -151,6 +151,19 @@ async function check(width) {
     await choose(1);
     await submit();
     await booking.locator(".pnb-result .pnb-check").waitFor();
+    await scenario("phone").click();
+    await choose(0);
+    await submit();
+    await booking.locator(".pnb-error").waitFor();
+    assert.equal(await name.inputValue(), "Alex Example");
+    await form.locator("input[type=tel]").fill("+34 600 000 001");
+    await primary.click();
+    await booking.locator(".pnb-result .pnb-check").waitFor();
+    await scenario("checking").click();
+    await choose(0);
+    await submit();
+    await booking.locator(".pnb-result .pnb-primary").click();
+    await booking.locator(".pnb-result .pnb-check").waitFor();
     await scenario("normal").click();
     await times.first().waitFor();
     if (width === 1280 && axePath) {
@@ -196,9 +209,20 @@ async function check(width) {
 }
 
 async function checkSite(width, modal) {
-  const page = await browser.newPage({ viewport: { width, height: 844 }, locale: "en-GB", offline: true });
+  const touch = width === 390;
+  const language = touch ? "es" : "en";
+  const page = await browser.newPage({
+    viewport: { width, height: 844 }, locale: touch ? "es-ES" : "en-GB", hasTouch: touch, offline: true,
+  });
+  page.on("pageerror", error => errors.push(error.message));
   const dist = new URL("../dist/", import.meta.url);
-  let submission;
+  const submissions = [];
+  const statuses = [];
+  const links = [];
+  const fixedTime = new Date("2026-03-10T08:00:00Z");
+  const managementUrl = "https://pluma.life/book/#manage=abc123";
+  const times = ["2026-03-12T12:00:00.000Z", "2026-03-12T14:00:00.000Z"];
+  const pending = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("pluma-public-booking-pending")));
   const headers = {
     "access-control-allow-origin": "*",
     "access-control-allow-headers": "content-type",
@@ -211,16 +235,26 @@ async function checkSite(width, modal) {
       const file = new URL("." + url.pathname + (url.pathname.endsWith("/") ? "index.html" : ""), dist);
       if (file.href.startsWith(dist.href) && existsSync(file)) return route.fulfill({ path: fileURLToPath(file) });
     }
-    if (!url.pathname.startsWith("/public-booking/v1/")) return route.abort();
+    if (url.origin !== "https://pluma-wallet-studio-pilot.pluma-life.workers.dev" ||
+        !url.pathname.startsWith("/public-booking/v1/")) return route.abort();
     if (request.method() === "OPTIONS") return route.fulfill({ headers });
+    if (request.method() !== "POST") return route.abort();
     if (url.pathname.endsWith("/slots")) {
-      return route.fulfill({ headers, json: { times: ["2026-03-12T12:00:00.000Z"] } });
+      return route.fulfill({ headers, json: { times } });
     }
     if (url.pathname.endsWith("/book")) {
-      submission = request.postDataJSON();
-      return route.fulfill({ headers, json: { ...submission, state: "confirmed" } });
+      submissions.push(request.postDataJSON());
+      if (touch && submissions.length === 1) return route.fulfill({ headers, json: { state: "slot_unavailable" } });
+      if (width === 320) return route.fulfill({ headers, json: { state: "checking" } });
     }
-    return route.fulfill({ headers, json: { mailEnabled: false } });
+    if (url.pathname.endsWith("/status")) statuses.push(request.postDataJSON());
+    if (url.pathname.endsWith("/manage-link")) {
+      links.push(request.postDataJSON());
+      const link = links.length === 1 ? undefined : managementUrl;
+      return route.fulfill({ headers, json: { mailEnabled: true, url: link } });
+    }
+    if (!url.pathname.endsWith("/book") && !url.pathname.endsWith("/status")) return route.abort();
+    return route.fulfill({ headers, json: { ...submissions.at(-1), state: "confirmed" } });
   });
 
   const booking = page.locator(".pluma-native-booking");
@@ -234,7 +268,7 @@ async function checkSite(width, modal) {
   }));
   try {
     page.setDefaultTimeout(5000);
-    await page.clock.setFixedTime(new Date("2026-03-10T08:00:00Z"));
+    await page.clock.setFixedTime(fixedTime);
     await page.goto("https://review.test/" + (modal ? "pricing/" : "book/?duration=90"));
     if (modal) {
       await opener.click();
@@ -249,10 +283,15 @@ async function checkSite(width, modal) {
     await time.waitFor();
     await layout();
     const choices = await nodes();
-    assert.ok(choices.some(node => node.role.value === "group" && node.name.value === "Available dates"));
+    assert.ok(choices.some(node => node.role.value === "group" &&
+      node.name.value === (touch ? "Fechas disponibles" : "Available dates")));
     if (modal) assert.ok(choices.some(node => node.role.value === "dialog" && node.name.value));
-    await time.focus();
-    await page.keyboard.press("Enter");
+    if (touch) {
+      await time.tap();
+    } else {
+      await time.focus();
+      await page.keyboard.press("Enter");
+    }
     await booking.locator(".pnb-primary").click();
     await booking.locator(".pnb-form").waitFor();
     await layout();
@@ -274,8 +313,42 @@ async function checkSite(width, modal) {
     await notes.fill("Sample notes");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Space");
-    await booking.locator(".pnb-primary").click();
+    // Two synchronous submits must produce only one booking request.
+    await booking.locator(".pnb-form").evaluate(form => {
+      form.requestSubmit();
+      form.requestSubmit();
+    });
+    if (touch) {
+      await booking.locator(".pnb-error").waitFor();
+      assert.equal(submissions.length, 1);
+      assert.equal(await pending(), null);
+      assert.ok(await booking.locator(".pnb-primary").isDisabled());
+      await booking.locator(".pnb-times button").last().tap();
+      await booking.locator(".pnb-primary").tap();
+      assert.equal(await notes.inputValue(), "Sample notes");
+      await booking.locator(".pnb-primary").tap();
+    }
+    if (width === 320) {
+      await booking.locator(".pnb-result .pnb-primary").waitFor();
+      const { id, start, duration, useBono } = submissions[0];
+      assert.deepEqual(await pending(), { id, start, duration, useBono, language, created: fixedTime.getTime() });
+      await page.reload();
+      if (modal) await opener.click();
+      await booking.locator(".pnb-result .pnb-primary").click();
+    }
     await booking.locator(".pnb-result .pnb-check").waitFor();
+    const submission = submissions.at(-1);
+    assert.equal(submissions.length, touch ? 2 : 1);
+    assert.equal(submission.language, language);
+    assert.equal(submission.start, times[touch ? 1 : 0]);
+    assert.match(submission.id, /^[a-f0-9-]{36}$/);
+    if (touch) assert.notEqual(submission.id, submissions[0].id);
+    assert.deepEqual(statuses, width === 320 ? [{ id: submission.id }] : []);
+    assert.equal(await pending(), null);
+    const link = booking.locator(".pnb-manage-link");
+    await link.waitFor({ timeout: 8000 });
+    assert.equal(await link.getAttribute("href"), managementUrl);
+    assert.deepEqual(links, [{ id: submission.id }, { id: submission.id }]);
     assert.equal(submission.duration, 90);
     assert.equal(submission.useBono, true);
     assert.equal(submission.notes, "Sample notes");
@@ -285,7 +358,9 @@ async function checkSite(width, modal) {
       await dialog.waitFor({ state: "hidden" });
       assert.ok(await opener.evaluate(el => el === document.activeElement));
     }
-    console.log("Site", width, modal ? "modal" : "page", "passed");
+    console.log("Site", width, language, modal ? "modal" : "page",
+      touch ? "touch and slot conflict" : width === 320 ? "pending status recovery" : "confirmation",
+      "and delayed management link passed");
   } finally {
     await page.context().close();
   }

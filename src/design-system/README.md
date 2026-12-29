@@ -38,7 +38,7 @@ Open `../../../outputs/pluma-design-system-phase3/index.html`. Use sample contac
 
 1. Choose a duration and time. Check the price, timezone, language switch and keyboard focus.
 2. Enter sample details. Check required fields, pass eligibility and the confirmation summary.
-3. Try No times, Load failure and Time taken. Retry the failed load and choose a new slot after a conflict.
+3. Try No times, Load failure and Time taken. Retry the failed load and choose a new slot after a conflict. For Invalid phone, correct the number. For Unconfirmed booking, check the booking status.
 4. Compare the React and native forms. Switch spacing and inspect computed values under Tokens.
 
 Run the page and modal checks against the local production build. These checks serve files from dist and intercept all booking requests in offline Chrome.
@@ -48,4 +48,6 @@ VITE_PLUMA_NATIVE_BOOKING=true VITE_PLUMA_FLEX_REGULAR=pluma-massage-studio/60m-
 node tests/design-system-browser.mjs --site
 ```
 
-The baseline was website commit `954e186fff2b6630ba2f56900dc18075593777a9`. Its booking HTML, JavaScript and CSS matched the deployed files byte for byte. With the same production flags, the pilot increased compressed JS from 166.64 to 188.01 kB and CSS from 33.03 to 33.82 kB. Review the shared bundle cost before rollout. The website release requires separate approval and the main branch Pages workflow.
+The release baseline is website commit `5247ed261f22e8dae2d767f7d61e5ead12c6d918`. It includes the live voucher controls. The booking and voucher HTML, JavaScript and CSS matched production byte for byte. The combined build adds 0.08 kB JavaScript and 0.01 kB CSS to the Vite gzip estimates.
+
+Run `VOUCHER_BASELINE=../issue-60-voucher-details/dist node tests/voucher-details-browser.mjs` to compare both voucher paths against the live-matched build. Production release requires the main branch Pages workflow and separate approval.

@@ -7,7 +7,7 @@ import type {
   PendingBooking,
 } from "../lib/nativeBookingApi";
 
-type Scenario = "normal" | "unavailable" | "empty" | "error";
+type Scenario = "normal" | "unavailable" | "empty" | "error" | "phone" | "checking";
 let scenario: Scenario = "normal";
 let pending: PendingBooking | undefined;
 
@@ -70,10 +70,12 @@ export function clearPendingBooking() {
 }
 
 export async function submitPublicBooking(input: BookingSubmission): Promise<BookingResult> {
-  const unavailable = scenario === "unavailable";
-  if (unavailable) scenario = "normal";
+  const outcome = scenario;
+  scenario = "normal";
   await new Promise(resolve => setTimeout(resolve, 600));
-  if (unavailable) return { state: "slot_unavailable" };
+  if (outcome === "unavailable") return { state: "slot_unavailable" };
+  if (outcome === "phone") return { error: "phone" };
+  if (outcome === "checking") return { state: "checking" };
   return checkPublicBooking(input);
 }
 
