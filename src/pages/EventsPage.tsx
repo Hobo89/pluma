@@ -4,9 +4,10 @@ import {
   useRef,
   useState,
   type FormEvent,
-  type ReactNode,
 } from "react";
 import { Link } from "react-router-dom";
+import { Button, FieldError, Input, Label, TextArea, TextField } from "react-aria-components";
+import { ActionButton } from "../design-system/controls";
 import { BlurUpImage } from "../components/BlurUpImage";
 import { PageMeta } from "../components/PageMeta";
 import { site } from "../config/site";
@@ -50,7 +51,7 @@ const SOCIALS = [
 export function EventsPage() {
   const { t, language } = useLanguage();
   const formId = useId();
-  const nameRef = useRef<HTMLInputElement>(null);
+  const firstInvalidRef = useRef<EventEnquiryField | undefined>(undefined);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const submittingRef = useRef(false);
   const [formOpen, setFormOpen] = useState(false);
@@ -67,23 +68,32 @@ export function EventsPage() {
         ? document.activeElement
         : null);
     setFormOpen(true);
+  };
+
+  useEffect(() => {
+    if (!formOpen) {
+      restoreFocusRef.current?.focus();
+      restoreFocusRef.current = null;
+      return;
+    }
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
       .matches
       ? "auto"
       : "smooth";
-    window.setTimeout(() => {
-      document.getElementById(formId)?.scrollIntoView({
-        behavior,
-        block: "start",
-      });
-      nameRef.current?.focus();
-    }, 0);
-  };
+    document.getElementById(formId)?.scrollIntoView({ behavior, block: "start" });
+    document.getElementById("events-name")?.focus({ preventScroll: true });
+  }, [formId, formOpen]);
+
+  useEffect(() => {
+    if (!firstInvalidRef.current) return;
+    document.getElementById(`events-${firstInvalidRef.current}`)?.focus();
+    firstInvalidRef.current = undefined;
+  }, [errors]);
 
   const closeForm = () => {
     setFormOpen(false);
-    restoreFocusRef.current?.focus({ preventScroll: true });
-    restoreFocusRef.current = null;
+    submittingRef.current = false;
+    setDraftOpened(false);
   };
 
   const openFormRef = useRef(openForm);
@@ -116,7 +126,7 @@ export function EventsPage() {
       ["name", "email", "location", "when", "guests"] as const
     ).find((field) => nextErrors[field]);
     if (firstInvalid) {
-      document.getElementById(`events-${firstInvalid}`)?.focus();
+      firstInvalidRef.current = firstInvalid;
       return;
     }
 
@@ -127,7 +137,7 @@ export function EventsPage() {
   };
 
   return (
-    <div className="psl-page psl-container psl-events">
+    <div className="psl-page psl-container psl-events pluma-system">
       <PageMeta page="events" />
 
       <section className="psl-events__hero">
@@ -136,15 +146,14 @@ export function EventsPage() {
           <h1 className="psl-display psl-events__title">{t("events.hero.title")}</h1>
           <p className="psl-copy psl-events__lead">{t("events.hero.support")}</p>
           <p className="psl-events__facts">{t("events.hero.facts")}</p>
-          <button
+          <ActionButton
             type="button"
-            className="psl-button"
             aria-expanded={formOpen}
             aria-controls={formId}
-            onClick={(event) => openForm(event.currentTarget)}
+            onPress={event => openForm(event.target instanceof HTMLElement ? event.target : null)}
           >
             {t("events.request.button")}
-          </button>
+          </ActionButton>
         </div>
         <BlurUpImage
           className="psl-events__hero-photo"
@@ -234,17 +243,16 @@ export function EventsPage() {
           {t("events.request.title")}
         </h2>
         <p className="psl-copy">{t("events.request.body")}</p>
-        {formOpen ? null : (
-          <button
+        <div hidden={formOpen}>
+          <ActionButton
             type="button"
-            className="psl-button"
             aria-expanded={formOpen}
             aria-controls={formId}
-            onClick={(event) => openForm(event.currentTarget)}
+            onPress={event => openForm(event.target instanceof HTMLElement ? event.target : null)}
           >
             {t("events.request.button")}
-          </button>
-        )}
+          </ActionButton>
+        </div>
       </section>
 
       <section
@@ -264,122 +272,52 @@ export function EventsPage() {
             <h2 id="events-form-title">{t("events.form.title")}</h2>
             <p className="psl-copy">{t("events.form.intro")}</p>
           </div>
-          <button
+          <Button
             type="button"
             className="psl-events__close"
             aria-label={t("events.form.close")}
-            onClick={closeForm}
+            onPress={closeForm}
           >
             ×
-          </button>
+          </Button>
         </div>
 
         <form noValidate onSubmit={onSubmit}>
           <div className="psl-events__fields">
-            <Field
-              id="events-name"
-              label={t("events.form.name")}
-              error={errors.name ? t(errors.name) : undefined}
-            >
-              <input
-                ref={nameRef}
-                id="events-name"
-                name="name"
-                autoComplete="name"
-                value={values.name}
-                placeholder={t("events.form.namePlaceholder")}
-                aria-invalid={errors.name ? true : undefined}
-                aria-describedby={errors.name ? "events-name-error" : undefined}
-                onChange={(event) => update("name", event.target.value)}
-              />
-            </Field>
-            <Field
-              id="events-email"
-              label={t("events.form.email")}
-              error={errors.email ? t(errors.email) : undefined}
-            >
-              <input
-                id="events-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                value={values.email}
-                placeholder={t("events.form.emailPlaceholder")}
-                aria-invalid={errors.email ? true : undefined}
-                aria-describedby={errors.email ? "events-email-error" : undefined}
-                onChange={(event) => update("email", event.target.value)}
-              />
-            </Field>
-            <Field
-              id="events-location"
-              label={t("events.form.where")}
-              error={errors.location ? t(errors.location) : undefined}
-            >
-              <input
-                id="events-location"
-                name="location"
-                value={values.location}
-                placeholder={t("events.form.wherePlaceholder")}
-                aria-invalid={errors.location ? true : undefined}
-                aria-describedby={
-                  errors.location ? "events-location-error" : undefined
-                }
-                onChange={(event) => update("location", event.target.value)}
-              />
-            </Field>
-            <Field
-              id="events-when"
-              label={t("events.form.when")}
-              error={errors.when ? t(errors.when) : undefined}
-            >
-              <input
-                id="events-when"
-                name="when"
-                value={values.when}
-                placeholder={t("events.form.whenPlaceholder")}
-                aria-invalid={errors.when ? true : undefined}
-                aria-describedby={errors.when ? "events-when-error" : undefined}
-                onChange={(event) => update("when", event.target.value)}
-              />
-            </Field>
-            <Field
-              id="events-guests"
-              label={t("events.form.guests")}
-              error={errors.guests ? t(errors.guests) : undefined}
-            >
-              <input
-                id="events-guests"
-                name="guests"
-                inputMode="numeric"
-                value={values.guests}
-                placeholder={t("events.form.guestsPlaceholder")}
-                aria-invalid={errors.guests ? true : undefined}
-                aria-describedby={
-                  errors.guests ? "events-guests-error" : undefined
-                }
-                onChange={(event) => update("guests", event.target.value)}
-              />
-            </Field>
-            <Field
-              id="events-plans"
-              className="psl-events__field--wide"
-              label={t("events.form.plans")}
-            >
-              <textarea
-                id="events-plans"
-                name="plans"
-                value={values.plans}
-                placeholder={t("events.form.plansPlaceholder")}
-                onChange={(event) => update("plans", event.target.value)}
-              />
-            </Field>
+            {(["name", "email", "location", "when", "guests", "plans"] as const).map(field => {
+              const key = field === "location" ? "where" : field;
+              const error = errors[field];
+              const props = {
+                id: `events-${field}`,
+                className: "pluma-input",
+                placeholder: t(`events.form.${key}Placeholder`),
+              };
+              return (
+                <TextField
+                  key={field}
+                  className={field === "plans" ? "pluma-field psl-events__field--wide" : "pluma-field"}
+                  name={field}
+                  type={field === "email" ? "email" : "text"}
+                  autoComplete={field === "name" || field === "email" ? field : undefined}
+                  inputMode={field === "guests" ? "numeric" : field === "email" ? "email" : undefined}
+                  isRequired={field !== "plans"}
+                  isInvalid={Boolean(error)}
+                  validationBehavior="aria"
+                  value={values[field]}
+                  onChange={value => update(field, value)}
+                >
+                  <Label>{t(`events.form.${key}`)}</Label>
+                  {field === "plans" ? <TextArea {...props} rows={3} /> : <Input {...props} />}
+                  {error && <FieldError className="psl-events__error">{t(error)}</FieldError>}
+                </TextField>
+              );
+            })}
           </div>
 
           <div className="psl-events__submit">
-            <button type="submit" className="psl-button">
+            <ActionButton type="submit">
               {t("events.form.submit")}
-            </button>
+            </ActionButton>
             <p>{t("events.form.deposit")}</p>
           </div>
           <p className="psl-events__preview">
@@ -457,31 +395,5 @@ function WebsiteIcon() {
       <ellipse cx="12" cy="12" rx="4" ry="9" />
       <path d="M3 12h18" />
     </svg>
-  );
-}
-
-function Field({
-  id,
-  label,
-  error,
-  className,
-  children,
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className={["psl-field", className].filter(Boolean).join(" ")}>
-      <label htmlFor={id}>{label}</label>
-      {children}
-      {error ? (
-        <p id={`${id}-error`} className="psl-field__error">
-          {error}
-        </p>
-      ) : null}
-    </div>
   );
 }
