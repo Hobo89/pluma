@@ -1,0 +1,28 @@
+@import "../design-system/tokens.css";
+
+/* Let either face set the height when the translated copy needs more space. */
+.psl-types .psl-product__flip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.psl-types .psl-product__face {
+  grid-area: 1 / 1;
+  align-self: stretch;
+}
+
+.psl-types .psl-product__face--back {
+  position: relative;
+}
+
+.psl-types .psl-product--flip[data-focus-visible] {
+  outline: 2px solid var(--pluma-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psl-types .psl-product__stage,
+  .psl-types .psl-product__face {
+    transition: none;
+  }
+}

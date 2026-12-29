@@ -1,12 +1,14 @@
 import {
+  Fragment,
   useEffect,
   useRef,
   useState,
   type ComponentType,
-  type PointerEvent,
 } from "react";
+import { Button, type HoverEvent } from "react-aria-components";
 import { useLanguage } from "../context/LanguageContext";
 import { BrandMarkedHeading } from "./BrandMarkedHeading";
+import "./MassageTypes.css";
 import {
   MassageIllustrationDeepTissue,
   MassageIllustrationPregnancy,
@@ -78,7 +80,7 @@ export function MassageTypes() {
     });
   }
 
-  function onPointerEnter(id: TechniqueId, event: PointerEvent<HTMLButtonElement>) {
+  function startPreview(id: TechniqueId, event: HoverEvent) {
     if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
     if (!canHoverPreview()) return;
     if (suppressHoverId.current === id) return;
@@ -89,7 +91,7 @@ export function MassageTypes() {
     }, HOVER_PREVIEW_MS);
   }
 
-  function onPointerLeave(id: TechniqueId) {
+  function endPreview(id: TechniqueId) {
     clearHoverTimer();
     if (suppressHoverId.current === id) suppressHoverId.current = null;
     setHoverPreviewId((current) => (current === id ? null : current));
@@ -97,7 +99,7 @@ export function MassageTypes() {
 
   return (
     <section
-      className="psl-container psl-section psl-types"
+      className="psl-container psl-section psl-types pluma-system"
       aria-labelledby="massage-types-heading"
     >
       <div className="psl-section-head psl-section-head--stack">
@@ -125,41 +127,42 @@ export function MassageTypes() {
           const flipped = persistentOpenId === id || hoverPreviewId === id;
 
           return (
-            <button
-              key={id}
-              type="button"
-              className={`psl-product psl-product--flip${flipped ? " is-flipped" : ""}`}
-              aria-expanded={flipped}
-              aria-label={title}
-              aria-describedby={flipped ? copyId : undefined}
-              onClick={() => togglePersistent(id)}
-              onPointerEnter={(event) => onPointerEnter(id, event)}
-              onPointerLeave={() => onPointerLeave(id)}
-            >
-              <span className="psl-product__stage">
-                <span className="psl-product__flip">
-                  <span
-                    className="psl-product__face psl-product__face--front psl-product__image psl-product__image--illustration psl-product__image--drawing"
-                    aria-hidden="true"
-                  >
-                    <Illustration />
-                  </span>
-                  <span
-                    className="psl-product__face psl-product__face--back"
-                    aria-hidden={!flipped}
-                  >
-                    <span className="psl-product__back-title">{title}</span>
-                    <span id={copyId} className="psl-product__copy">
-                      {copy}
+            <Fragment key={id}>
+              <Button
+                type="button"
+                className={`psl-product psl-product--flip${flipped ? " is-flipped" : ""}`}
+                aria-expanded={flipped}
+                aria-describedby={flipped ? copyId : undefined}
+                onPress={() => togglePersistent(id)}
+                onHoverStart={(event) => startPreview(id, event)}
+                onHoverEnd={() => endPreview(id)}
+              >
+                <span className="psl-product__stage">
+                  <span className="psl-product__flip">
+                    <span
+                      className="psl-product__face psl-product__face--front psl-product__image psl-product__image--illustration psl-product__image--drawing"
+                      aria-hidden="true"
+                    >
+                      <Illustration />
+                    </span>
+                    <span
+                      className="psl-product__face psl-product__face--back"
+                      aria-hidden="true"
+                    >
+                      <span className="psl-product__back-title">{title}</span>
+                      <span className="psl-product__copy">
+                        {copy}
+                      </span>
                     </span>
                   </span>
+                  <span className="psl-product__shine" aria-hidden="true" />
                 </span>
-                <span className="psl-product__shine" aria-hidden="true" />
-              </span>
-              <span className="psl-product__meta">
-                <span className="psl-product__name">{title}</span>
-              </span>
-            </button>
+                <span className="psl-product__meta">
+                  <span className="psl-product__name">{title}</span>
+                </span>
+              </Button>
+              <span hidden id={copyId}>{copy}</span>
+            </Fragment>
           );
         })}
       </div>
