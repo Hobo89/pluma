@@ -1,0 +1,28 @@
+@import "../design-system/tokens.css";
+
+.ph-nav--site.pluma-system .ph-languages button {
+  min-width: var(--pluma-target);
+  color: var(--pluma-ink);
+}
+
+.ph-nav--site.pluma-system .ph-languages button:focus-visible {
+  outline: 2px solid var(--pluma-focus);
+  outline-offset: -4px;
+}
+
+.ph-nav--site.pluma-system .ph-drawer nav a:focus-visible,
+.ph-nav--site.pluma-system .ph-menu[data-focus-visible] {
+  outline: 2px solid var(--pluma-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 390px) {
+  .ph-nav--site.pluma-system .ph-book {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: var(--pluma-space-1);
+    font-size: .875rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}

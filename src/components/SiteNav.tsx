@@ -7,6 +7,8 @@ import {
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
+import { Button, ToggleButton } from "react-aria-components";
+import "./SiteNav.css";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { BookingAction } from "./BookingAction";
@@ -174,7 +176,7 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
       </Link>
       <header
         ref={setRefs}
-        className="ph-nav ph-nav--site"
+        className="ph-nav ph-nav--site pluma-system"
         data-ph-nav
         data-ph-hero-navigation={heroLinked ? "" : undefined}
         data-open={open ? "true" : "false"}
@@ -244,16 +246,15 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
           aria-label={t("language.label")}
         >
           {(["en", "es"] as const).map((code) => (
-            <button
+            <ToggleButton
               key={code}
-              type="button"
               lang={code}
-              aria-label={code === "en" ? "English" : "Español"}
-              aria-pressed={language === code}
-              onClick={() => setLanguage(code)}
+              aria-label={code === "en" ? "EN English" : "ES Español"}
+              isSelected={language === code}
+              onPress={() => setLanguage(code)}
             >
               {code}
-            </button>
+            </ToggleButton>
           ))}
         </div>
         {location.pathname.replace(/\/+$/, "") === "/retreats" ? (
@@ -261,14 +262,14 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
         ) : (
           <BookingAction label={t("sticky.label")} placement="header" className="ph-book" />
         )}
-        <button
+        <Button
           ref={menuRef}
           className="ph-menu"
           type="button"
-          aria-label={t("nav.openMenu")}
+          aria-label={t(open ? "nav.closeMenu" : "nav.openMenu")}
           aria-expanded={open}
           aria-controls={drawerId}
-          onClick={() => setOpen((value) => !value)}
+          onPress={() => setOpen((value) => !value)}
         >
           <img
             src={asset("menu-01.svg")}
@@ -277,7 +278,7 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
             alt=""
             aria-hidden="true"
           />
-        </button>
+        </Button>
       </div>
     </header>
     </>
