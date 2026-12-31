@@ -27,11 +27,12 @@ async function exercise(browser, root, width, gift, spanish) {
   });
   const errors = [];
   const submissions = [];
+  let holdResponse;
   const directGift = gift && spanish && width === 390;
   const recovery = width === 1280 && spanish;
   page.on("pageerror", error => errors.push(error.message));
   page.setDefaultTimeout(5000);
-  await page.route("**/*", route => {
+  await page.route("**/*", async route => {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin === origin) {
@@ -49,6 +50,7 @@ async function exercise(browser, root, width, gift, spanish) {
       submissions.push({ order, token, key: request.headers()["idempotency-key"] });
       const notification = gift ? "sent" : "queued";
       const failure = gift ? { code: "checking", reference } : { editable: true, code: "invalid" };
+      await holdResponse;
       return route.fulfill({
         headers: { "access-control-allow-origin": "*" },
         json: recovery && submissions.length === 1
@@ -73,6 +75,25 @@ async function exercise(browser, root, width, gift, spanish) {
   const sharedFields = flow.locator("input.pluma-input:not([type=date]), textarea.pluma-input");
   const choose = (group, index) => choices.nth(group).locator("label").nth(index).click();
   const edit = title => flow.locator(".vflow-group").filter({ hasText: title }).getByRole("button").click();
+  const submit = async action => {
+    if (root !== candidate) return action();
+    let release;
+    holdResponse = new Promise(resolve => { release = resolve; });
+    try {
+      await action();
+      await flow.locator('[aria-busy="true"]').waitFor();
+      const status = flow.getByRole("status");
+      assert.equal(await status.textContent(), text("Sending request…", "Enviando solicitud…"));
+      assert.ok(await status.evaluate(el => !el.closest('[aria-busy="true"]')));
+    } finally {
+      release();
+    }
+  };
+  const checkResult = async () => {
+    assert.equal(await flow.getByRole("status").textContent(), "");
+    assert.ok(await flow.locator("#voucher-result-heading").evaluate(el => el === document.activeElement));
+    assert.equal(await flow.locator(".vflow-result").getAttribute("aria-busy"), "false");
+  };
   try {
     await page.goto(origin + "/member-card/");
     if (!gift) await flow.locator(".vflow-tabs button").last().click();
@@ -192,27 +213,34 @@ async function exercise(browser, root, width, gift, spanish) {
     await flow.locator(".vflow-group").filter({ hasText: details }).getByText(/Alicia Example/).waitFor();
     assert.equal(submissions.length, 0);
     if (recovery) {
-      await next.evaluate(button => {
+      await submit(() => next.evaluate(button => {
         button.form.requestSubmit();
         button.form.requestSubmit();
-      });
+      }));
       await flow.locator(".vflow-result.is-error").waitFor();
+      if (root === candidate) await checkResult();
       assert.equal(submissions.length, 1, "Duplicate submit must be suppressed");
       const review = flow.locator(".vflow-result-actions button").nth(1);
       assert.equal(await review.count(), gift ? 0 : 1);
       if (gift) {
-        await flow.locator(".vflow-result-actions button").first().click();
+        await submit(() => flow.locator(".vflow-result-actions button").first().click());
       } else {
         await review.click();
         await edit(details);
         await field("given-name").fill("Alice");
         await next.click();
-        await next.click();
+        await submit(() => next.click());
       }
     } else {
-      await next.click();
+      await submit(() => next.click());
     }
     await flow.locator(".vflow-result-email").waitFor();
+    if (root === candidate) {
+      await checkResult();
+      const panel = flow.locator(".vflow-result-summary");
+      assert.equal(await panel.evaluate(el => getComputedStyle(el).padding), width === 390 ? "12px" : "16px");
+      assert.equal(await panel.evaluate(el => getComputedStyle(el).borderRadius), "8px");
+    }
     await layout();
     assert.equal(submissions.length, recovery ? 2 : 1);
     const { order, token, key } = submissions.at(-1);

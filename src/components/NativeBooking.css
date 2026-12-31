@@ -77,6 +77,7 @@
 .pnb-availability { min-width: 0; border-left: 1px solid var(--psl-line); padding-left: clamp(12px, 2vw, 24px); display: flex; flex-direction: column; gap: .75rem; }
 .pnb-note { margin: 0; color: var(--psl-text); font-size: .81rem; line-height: 1.45; }
 .pnb-status { display: grid; gap: .7rem; margin: 0; padding-block: .5rem; font-size: .92rem; color: var(--psl-text); }
+.pnb-status:empty { position: absolute; padding: 0; }
 .pnb-status p { margin: 0; }
 .pnb-times { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
 .pnb-times button { padding: .5rem .3rem; min-height: 44px; border: 1px solid var(--psl-line); border-radius: 8px; background: transparent; color: var(--psl-heading); font-size: .88rem; }
@@ -86,7 +87,7 @@
 .pnb-primary:disabled { opacity: .45; pointer-events: none; }
 .pnb-secondary, .pnb-back { width: fit-content; min-height: 44px; color: var(--psl-heading); background: transparent; border: 1px solid var(--psl-line); border-radius: 999px; padding: .5rem 1rem; }
 .pnb-back { border: 0; padding-left: 0; min-height: 32px; }
-.pnb-summary { display: grid; gap: .3rem; background: var(--psl-panel); border-radius: 10px; padding: .9rem 1rem; }
+.pnb-summary { display: grid; gap: .3rem; background: var(--pluma-panel); border-radius: var(--pluma-radius); padding: var(--pluma-space-4); }
 .pnb-summary strong { font-size: 1.1rem; font-weight: 600; }
 .pnb-summary span { font-size: .85rem; }
 .pnb-form { display: grid; max-width: 100%; gap: 1rem; }

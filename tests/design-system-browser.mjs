@@ -220,6 +220,8 @@ async function checkSite(width, modal) {
   const statuses = [];
   const links = [];
   const fixedTime = new Date("2026-03-10T08:00:00Z");
+  let releaseCalendar;
+  const firstCalendar = new Promise(resolve => { releaseCalendar = resolve; });
   const managementUrl = "https://pluma.life/book/#manage=abc123";
   const times = ["2026-03-12T12:00:00.000Z", "2026-03-12T14:00:00.000Z"];
   const pending = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("pluma-public-booking-pending")));
@@ -228,7 +230,7 @@ async function checkSite(width, modal) {
     "access-control-allow-headers": "content-type",
     "access-control-allow-methods": "POST",
   };
-  await page.route("**/*", route => {
+  await page.route("**/*", async route => {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin === "https://review.test") {
@@ -240,6 +242,10 @@ async function checkSite(width, modal) {
     if (request.method() === "OPTIONS") return route.fulfill({ headers });
     if (request.method() !== "POST") return route.abort();
     if (url.pathname.endsWith("/slots")) {
+      if (releaseCalendar) {
+        await firstCalendar;
+        return route.fulfill({ headers, json: { error: "unavailable" } });
+      }
       return route.fulfill({ headers, json: { times } });
     }
     if (url.pathname.endsWith("/book")) {
@@ -278,9 +284,36 @@ async function checkSite(width, modal) {
       await dialog.waitFor({ state: "hidden" });
       assert.ok(await opener.evaluate(el => el === document.activeElement));
       await opener.click();
+      if (width === 1280) {
+        await dialog.waitFor();
+        const panel = await dialog.boundingBox();
+        assert.ok(panel.x > 0);
+        await page.mouse.move(panel.x + 30, panel.y + 30);
+        await page.mouse.down();
+        await page.mouse.move(1, 1);
+        await page.mouse.up();
+        assert.ok(await dialog.isVisible(), "A drag starting inside must keep the dialog open");
+        await page.mouse.click(1, 1);
+        await dialog.waitFor({ state: "hidden" });
+        assert.ok(await opener.evaluate(el => el === document.activeElement));
+        await opener.click();
+      }
     }
+    const loading = booking.getByRole("status");
+    await loading.waitFor();
+    assert.equal(await loading.innerText(), touch ? "Cargando el calendario…" : "Loading the calendar…");
+    assert.equal(await booking.locator(".pnb-grid").getAttribute("aria-busy"), "true");
+    releaseCalendar();
+    releaseCalendar = undefined;
+    await booking.getByRole("alert").waitFor();
+    assert.equal(await booking.getByRole("alert").innerText(), touch
+      ? "No he podido cargar el calendario. Inténtalo de nuevo."
+      : "I couldn’t load the calendar. Please try again.");
+    await booking.locator(".pnb-status button").click();
     const time = booking.locator(".pnb-times button").first();
     await time.waitFor();
+    assert.equal(await booking.getByRole("status").count(), 1);
+    assert.equal(await booking.getByRole("status").textContent(), "");
     await layout();
     const choices = await nodes();
     assert.ok(choices.some(node => node.role.value === "group" &&
@@ -320,6 +353,7 @@ async function checkSite(width, modal) {
     });
     if (touch) {
       await booking.locator(".pnb-error").waitFor();
+      assert.equal(await booking.getByRole("alert").count(), 1);
       assert.equal(submissions.length, 1);
       assert.equal(await pending(), null);
       assert.ok(await booking.locator(".pnb-primary").isDisabled());
@@ -330,6 +364,7 @@ async function checkSite(width, modal) {
     }
     if (width === 320) {
       await booking.locator(".pnb-result .pnb-primary").waitFor();
+      assert.ok(await booking.getByRole("status").innerText());
       const { id, start, duration, useBono } = submissions[0];
       assert.deepEqual(await pending(), { id, start, duration, useBono, language, created: fixedTime.getTime() });
       await page.reload();
@@ -337,6 +372,10 @@ async function checkSite(width, modal) {
       await booking.locator(".pnb-result .pnb-primary").click();
     }
     await booking.locator(".pnb-result .pnb-check").waitFor();
+    assert.ok(await booking.getByRole("status").innerText());
+    const panel = booking.locator(".pnb-summary");
+    assert.equal(await panel.evaluate(el => getComputedStyle(el).padding), "16px");
+    assert.equal(await panel.evaluate(el => getComputedStyle(el).borderRadius), "8px");
     const submission = submissions.at(-1);
     assert.equal(submissions.length, touch ? 2 : 1);
     assert.equal(submission.language, language);
@@ -362,6 +401,7 @@ async function checkSite(width, modal) {
       touch ? "touch and slot conflict" : width === 320 ? "pending status recovery" : "confirmation",
       "and delayed management link passed");
   } finally {
+    releaseCalendar?.();
     await page.context().close();
   }
 }

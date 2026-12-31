@@ -306,9 +306,14 @@ export function VoucherFlow() {
     window.scrollTo({ top: 0, behavior: reduce.current ? "instant" : "smooth" });
   };
 
+  const sendingLabel = t("Sending request…", "Enviando solicitud…");
+  // Keep the live region outside the busy form or result, including during retries.
+  const requestStatus = <span className="vflow-sr" role="status">{sending ? sendingLabel : ""}</span>;
+
   if (step === 5 && result && price) {
     return (
       <div className={`vflow pluma-system${gift ? "" : " is-personal"}`}>
+        {requestStatus}
         <section className={`vflow-result${result.ok ? "" : " is-error"}`} aria-labelledby="voucher-result-heading" aria-busy={sending}>
           <div className="vflow-result-mark" aria-hidden="true">{result.ok ? "✓" : "!"}</div>
           <h1 id="voucher-result-heading" tabIndex={-1} ref={headingRef}>
@@ -356,7 +361,7 @@ export function VoucherFlow() {
               <div className="vflow-challenge" ref={challengeRef} />
               <div className="vflow-result-actions">
                 <ActionButton className="vflow-cta" type="button" onPress={() => void submitRequest()} isDisabled={sending}>
-                  {sending ? t("Sending request…", "Enviando solicitud…") : t("Try again", "Volver a intentar")}
+                  {sending ? sendingLabel : t("Try again", "Volver a intentar")}
                 </ActionButton>
                 {result.editable ? (
                   <ActionButton variant="secondary" className="vflow-secondary" type="button" onPress={reviewAgain} isDisabled={sending}>
@@ -495,6 +500,7 @@ export function VoucherFlow() {
 
   return (
     <div className={`vflow pluma-system${gift ? "" : " is-personal"}`}>
+      {requestStatus}
       <div className="vflow-flow">
         <aside className="vflow-side">
           <img src={cardSrc(path.design)} alt={DESIGNS[path.design]} />
@@ -555,7 +561,7 @@ export function VoucherFlow() {
           {step === 4 && <div className="vflow-challenge" ref={challengeRef} />}
           <ActionButton className="vflow-cta" type="submit" isDisabled={sending}>
             {step === 4
-              ? sending ? t("Sending request…", "Enviando solicitud…") : gift ? t("Send gift request", "Enviar solicitud de regalo") : t("Send pass request", "Enviar solicitud de bono")
+              ? sending ? sendingLabel : gift ? t("Send gift request", "Enviar solicitud de regalo") : t("Send pass request", "Enviar solicitud de bono")
               : returnToReview ? t("Save changes", "Guardar cambios") : t("Continue →", "Continuar →")}
           </ActionButton>
         </form>

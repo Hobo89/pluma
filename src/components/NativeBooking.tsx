@@ -249,20 +249,20 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
         </>
       )}
       {phase === "checking" && (
-        <div className="pnb-result" aria-live="polite">
+        <div className="pnb-result">
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{busy ? copy("submitting") : copy("checkingTitle")}</h2>
-          <p>{busy ? copy("submittingBody") : copy("checkingBody")}</p>
+          <p role="status">{busy ? copy("submittingBody") : copy("checkingBody")}</p>
           <p className="pnb-note">{durationSummary}<br />{summaryTime}</p>
           {issue && <p className="pnb-error" role="alert">{copy(issue)}</p>}
           {!busy && <><ActionButton type="button" className="pnb-primary" onPress={retryChecking}>{copy("checkBooking")}</ActionButton>{issue === "notFound" && <button type="button" className="pnb-secondary" onClick={bookAgain}>{copy("startAgain")}</button>}<a href={emailLink} className="psl-textlink">{copy("contact")}</a></>}
         </div>
       )}
       {phase === "confirmed" && receipt && (
-        <div className="pnb-result" aria-live="polite">
+        <div className="pnb-result">
           <div className="pnb-check" aria-hidden="true">✓</div>
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{copy("confirmedTitle")}</h2>
           <div className="pnb-summary"><strong>{receipt.duration} {copy("minutes")} · {formatPrice(rateFor(receipt.duration).cents, language)}</strong><span>{formatDay(madridDay(receipt.start))} · {formatTime(receipt.start)}</span><span>{receipt.useBono ? copy("bonoPayment") : t("booking.payAtStudio")}</span></div>
-          <p>{t(management.mailEnabled ? "booking.calendarInvitation" : "booking.confirmation")}</p>
+          <p role="status">{t(management.mailEnabled ? "booking.calendarInvitation" : "booking.confirmation")}</p>
           <p className="pnb-note">{copy(management.mailEnabled?"manageEmailPluma":"manageEmail")}</p>
           {management.url&&<a href={management.url} className="psl-button pnb-primary pnb-manage-link">{copy("manageLink")}</a>}
           <button type="button" className="pnb-secondary" onClick={bookAgain}>{copy("anotherBooking")}</button>

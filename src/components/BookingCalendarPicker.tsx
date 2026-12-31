@@ -37,7 +37,7 @@ export function BookingCalendarPicker({month,currentMonth,lastMonth,availability
           {monthGrid(month).map((date,index)=>date?(<button type="button" key={date} aria-label={formatDay(date)} aria-pressed={date===day} disabled={availability.state!=="success"||!groups.has(date)} onClick={()=>selectDay(date)}>{Number(date.slice(-2))}</button>):<span key={`empty-${index}`}/>)}
         </div>
       </div>
-      <div className="pnb-availability" aria-live="polite">
+      <div className="pnb-availability">
         <div className="pnb-time-title">
           <h3>{day&&availability.state==="success"?formatDay(day):copy("times")}</h3>
           <div className="pnb-clock" role="group" aria-label={copy("timeFormat")}>
@@ -46,9 +46,11 @@ export function BookingCalendarPicker({month,currentMonth,lastMonth,availability
           </div>
         </div>
         <p className="pnb-note">{t("booking.timezone")}</p>
-        {availability.state==="loading"&&<p className="pnb-status" role="status">{t("booking.loading")}</p>}
-        {availability.state==="error"&&<div className="pnb-status"><p>{copy("calendarError")}</p><button className="pnb-secondary" type="button" onClick={retry}>{t("booking.retry")}</button><a href={emailLink} className="psl-textlink">{copy("contact")}</a></div>}
-        {availability.state==="success"&&times.length===0&&<p className="pnb-status">{copy("noTimes")}</p>}
+        <p className="pnb-status" role="status">
+          {availability.state === "loading" && t("booking.loading")}
+          {availability.state === "success" && times.length === 0 && copy("noTimes")}
+        </p>
+        {availability.state==="error"&&<div className="pnb-status"><p role="alert">{copy("calendarError")}</p><button className="pnb-secondary" type="button" onClick={retry}>{t("booking.retry")}</button><a href={emailLink} className="psl-textlink">{copy("contact")}</a></div>}
         {availability.state==="success"&&times.length>0&&<div className="pnb-times" role="group" aria-label={copy("times")}>{times.map(time=><button key={time} type="button" aria-pressed={selectedTime===time} onClick={()=>selectTime(time)}>{formatTime(time)}</button>)}</div>}
       </div>
     </div>
