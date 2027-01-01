@@ -19,3 +19,13 @@ test("reviewed icons retain the approved size and stroke", () => {
     assert.ok(svg.includes('stroke-linejoin="' + join + '"'));
   }
 });
+
+test("studio heat lines and all retreat marks use their intended artwork", () => {
+  const studio = read("src/components/StudioIcons.tsx");
+  assert.match(studio, /M8.1 8.35.*M12 8.35.*M15.9 8.35/);
+  const retreat = read("src/pages/EventsPage.tsx");
+  for (const name of ["Home", "PageStar", "CalendarCheck", "Instagram", "Facebook", "Globe", "Xmark"]) {
+    assert.ok(retreat.includes('"' + name + '"'), name);
+  }
+  assert.doesNotMatch(read("src/styles/events.css"), /stroke-width: 1.65/);
+});

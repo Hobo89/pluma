@@ -108,24 +108,6 @@
   color: var(--psl-ink);
 }
 
-.psl-events__plan-icon svg,
-.psl-events__socials svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.psl-events__plan-icon svg.psl-events__line-icon,
-.psl-events__socials svg.psl-events__line-icon {
-  width: 24px;
-  height: 24px;
-  stroke-width: 1.75;
-}
-
 .psl-events__policy {
   display: inline-block;
   margin-top: 8px;
@@ -192,11 +174,6 @@
 
 .psl-events__socials a:active {
   background: var(--psl-action-secondary-active);
-}
-
-.psl-events__socials svg {
-  width: 21px;
-  height: 21px;
 }
 
 .psl-events__enquire .psl-copy {

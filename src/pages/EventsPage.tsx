@@ -35,17 +35,17 @@ const SOCIALS = [
   {
     href: "https://www.instagram.com/annamichalskaart/",
     labelKey: "events.organiser.instagram",
-    Icon: InstagramIcon,
+    icon: "Instagram",
   },
   {
     href: "https://www.facebook.com/annamichalskaartist/",
     labelKey: "events.organiser.facebook",
-    Icon: FacebookIcon,
+    icon: "Facebook",
   },
   {
     href: "https://www.michalska.co.uk/",
     labelKey: "events.organiser.website",
-    Icon: WebsiteIcon,
+    icon: "Globe",
   },
 ] as const;
 
@@ -175,7 +175,7 @@ export function EventsPage() {
           <div className="psl-events__plan-card">
             <dt>
               <span className="psl-events__plan-icon" aria-hidden="true">
-                <HouseIcon />
+                <LineIcon name="Home" />
               </span>
               <span>{t("events.planning.space.title")}</span>
             </dt>
@@ -184,7 +184,7 @@ export function EventsPage() {
           <div className="psl-events__plan-card">
             <dt>
               <span className="psl-events__plan-icon" aria-hidden="true">
-                <QuoteIcon />
+                <LineIcon name="PageStar" />
               </span>
               <span>{t("events.planning.quote.title")}</span>
             </dt>
@@ -198,7 +198,7 @@ export function EventsPage() {
           <div className="psl-events__plan-card psl-events__plan-card--schedule">
             <dt>
               <span className="psl-events__plan-icon" aria-hidden="true">
-                <CalendarIcon />
+                <LineIcon name="CalendarCheck" />
               </span>
               <span>{t("events.planning.schedule.title")}</span>
             </dt>
@@ -223,7 +223,7 @@ export function EventsPage() {
           <p className="psl-events__host-name">{t("events.organiser.name")}</p>
           <p className="psl-events__host-meta">{t("events.organiser.role")}</p>
           <div className="psl-events__socials">
-            {SOCIALS.map(({ href, labelKey, Icon }) => (
+            {SOCIALS.map(({ href, labelKey, icon }) => (
               <a
                 key={href}
                 href={href}
@@ -232,7 +232,7 @@ export function EventsPage() {
                 aria-label={t(labelKey)}
                 title={t(labelKey)}
               >
-                <Icon />
+                <LineIcon name={icon} />
               </a>
             ))}
           </div>
@@ -279,7 +279,7 @@ export function EventsPage() {
             aria-label={t("events.form.close")}
             onPress={closeForm}
           >
-            ×
+            <LineIcon name="Xmark" size={20} />
           </Button>
         </div>
 
@@ -337,51 +337,5 @@ export function EventsPage() {
         </form>
       </section>
     </div>
-  );
-}
-
-function HouseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 10.5 12 3l9 7.5M5 10v10h14V10M10 20v-6h4v6" />
-      <path d="M9 10h6" />
-    </svg>
-  );
-}
-
-function QuoteIcon() {
-  return <LineIcon name="PageStar" className="psl-events__line-icon" />;
-}
-
-function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3.5" y="5.5" width="17" height="15" rx="2" />
-      <path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M8 15h3l2 2 3-4" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.25" cy="6.75" r=".9" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return <LineIcon name="Facebook" className="psl-events__line-icon" />;
-}
-
-function WebsiteIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <ellipse cx="12" cy="12" rx="4" ry="9" />
-      <path d="M3 12h18" />
-    </svg>
   );
 }
