@@ -55,6 +55,7 @@ export const defaults = {
     feather: 'feather.svg',
     navFeather: 'feather-nav.svg',
     menuIcon: 'menu-01.svg',
+    closeIcon: 'close.svg',
     photoMask: 'massage-mask.svg',
     massage: 'massage-1920.webp',
     massageMedium: 'massage-1280.webp',
@@ -186,7 +187,7 @@ export function heroMarkup(options = {}) {
     <figure class="ph-massage"><img class="ph-massage-photo" src="${a('massage')}" srcset="${a('massageSmall')} 640w, ${a('massageMedium')} 1280w, ${a('massage')} 1920w" sizes="(max-width: 699px) 92vw, min(72vw, 980px)" width="2176" height="1014" alt="${text('photoAlt')}" decoding="async" fetchpriority="high"></figure>
   </div>
   ${c.renderNavigation === false ? '' : `<header class="ph-nav" data-ph-nav>
-    <div class="ph-drawer" hidden><a class="ph-drawer-logo" href="${link('home')}" data-ph-aria="home" aria-label="${text('home')}"><img src="${a('navFeather')}" width="1253" height="132" alt="" aria-hidden="true"></a><button class="ph-close" type="button" data-ph-aria="close" aria-label="${text('close')}">×</button><nav data-ph-aria="navigation" aria-label="${text('navigation')}"><a href="${link('home')}" data-ph-label="navHome">${text('navHome')}</a>${['about', 'prices', 'vouchers'].map((k) => `<a href="${link(k)}" data-ph-label="${k}">${text(k)}</a>`).join('')}</nav></div>
+    <div class="ph-drawer" hidden><a class="ph-drawer-logo" href="${link('home')}" data-ph-aria="home" aria-label="${text('home')}"><img src="${a('navFeather')}" width="1253" height="132" alt="" aria-hidden="true"></a><button class="ph-close" type="button" data-ph-aria="close" aria-label="${text('close')}"><img src="${a('closeIcon')}" width="24" height="24" alt="" aria-hidden="true"></button><nav data-ph-aria="navigation" aria-label="${text('navigation')}"><a href="${link('home')}" data-ph-label="navHome">${text('navHome')}</a>${['about', 'prices', 'vouchers'].map((k) => `<a href="${link(k)}" data-ph-label="${k}">${text(k)}</a>`).join('')}</nav></div>
     <div class="ph-bar"><a class="ph-nav-logo" href="${link('home')}" data-ph-aria="home" aria-label="${text('home')}">${logo}</a>
     <nav class="ph-desktop-links" data-ph-aria="navigation" aria-label="${text('navigation')}"><a href="${link('home')}" data-ph-label="navHome">${text('navHome')}</a>${['about', 'prices', 'vouchers'].map((k) => `<a href="${link(k)}" data-ph-label="${k}">${text(k)}</a>`).join('')}</nav>
     <div class="ph-languages" role="group" data-ph-aria="language" aria-label="${text('language')}">${['en', 'es'].map((l) => `<button type="button" data-ph-language="${l}" lang="${l}" aria-label="${l === 'en' ? 'English' : 'Español'}" aria-pressed="${c.language === l}">${l}</button>`).join('')}</div>
@@ -739,6 +740,7 @@ export function initPlumaHero(root, options = {}) {
     drawer.hidden = true;
     ownNav.dataset.open = 'false';
     menu.setAttribute('aria-expanded', 'false');
+    menu.querySelector('img').src = asset(c.assets.menuIcon);
     if (restore) menu.focus({ preventScroll: true });
   }
 
@@ -749,6 +751,7 @@ export function initPlumaHero(root, options = {}) {
     drawer.hidden = false;
     ownNav.dataset.open = 'true';
     menu.setAttribute('aria-expanded', 'true');
+    menu.querySelector('img').src = asset(c.assets.closeIcon);
     if (!staticMode()) {
       drawer.animate(
         [

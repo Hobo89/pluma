@@ -272,7 +272,7 @@ export const SiteNav = forwardRef<HTMLElement, SiteNavProps>(function SiteNav(
           onPress={() => setOpen((value) => !value)}
         >
           <img
-            src={asset("menu-01.svg")}
+            src={asset(open ? "close.svg" : "menu-01.svg")}
             width="24"
             height="24"
             alt=""

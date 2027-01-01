@@ -1,3 +1,4 @@
+import { LineIcon } from "../LineIcon";
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "react-aria-components";
@@ -315,7 +316,7 @@ export function VoucherFlow() {
       <div className={`vflow pluma-system${gift ? "" : " is-personal"}`}>
         {requestStatus}
         <section className={`vflow-result${result.ok ? "" : " is-error"}`} aria-labelledby="voucher-result-heading" aria-busy={sending}>
-          <div className="vflow-result-mark" aria-hidden="true">{result.ok ? "✓" : "!"}</div>
+          <div className="vflow-result-mark" aria-hidden="true">{result.ok ? <LineIcon name="Check" size={28} /> : "!"}</div>
           <h1 id="voucher-result-heading" tabIndex={-1} ref={headingRef}>
             {result.ok
               ? gift ? t("Gift request received", "Solicitud de regalo recibida") : t("Pass request received", "Solicitud de bono recibida")
@@ -398,9 +399,11 @@ export function VoucherFlow() {
                 {t("Who is it for?", "¿Para quién es?")}
               </span>
               <Button type="button" aria-pressed={gift} onPress={() => chooseKind("gift")}>
+                {gift && <LineIcon name="Check" size={16} />}
                 {t("It’s a gift", "Es un regalo")}
               </Button>
               <Button type="button" aria-pressed={!gift} onPress={() => chooseKind("self")}>
+                {!gift && <LineIcon name="Check" size={16} />}
                 {t("For me", "Para mí")}
               </Button>
             </div>
@@ -600,15 +603,7 @@ function Scene({
       </div>
       {children}
       <Button className="vflow-pause" type="button" aria-label={pauseLabel} onPress={onToggle}>
-        {playing ? (
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M4 3h3v10H4zm5 0h3v10H9z" />
-          </svg>
-        ) : (
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M5 3.5v9l8-4.5z" />
-          </svg>
-        )}
+        <LineIcon name={playing ? "Pause" : "Play"} size={16} />
       </Button>
     </div>
   );

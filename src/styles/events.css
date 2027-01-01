@@ -119,6 +119,13 @@
   stroke-linejoin: round;
 }
 
+.psl-events__plan-icon svg.psl-events__line-icon,
+.psl-events__socials svg.psl-events__line-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.75;
+}
+
 .psl-events__policy {
   display: inline-block;
   margin-top: 8px;

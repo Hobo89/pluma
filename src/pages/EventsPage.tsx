@@ -1,3 +1,4 @@
+import { LineIcon } from "../components/LineIcon";
 import {
   useEffect,
   useId,
@@ -349,12 +350,7 @@ function HouseIcon() {
 }
 
 function QuoteIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM14 3.5V8h4" />
-      <path d="M13.5 11.5a3 3 0 1 0 0 5M9 13h3.5M9 15h3.5" />
-    </svg>
-  );
+  return <LineIcon name="PageStar" className="psl-events__line-icon" />;
 }
 
 function CalendarIcon() {
@@ -377,15 +373,7 @@ function InstagramIcon() {
 }
 
 function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        stroke="none"
-        d="M14.4 22v-9h3l.45-3.5H14.4V7.25c0-1 .28-1.7 1.74-1.7H18V2.42A25 25 0 0 0 15.29 2c-2.7 0-4.55 1.65-4.55 4.68V9.5H7.7V13h3.04v9z"
-      />
-    </svg>
-  );
+  return <LineIcon name="Facebook" className="psl-events__line-icon" />;
 }
 
 function WebsiteIcon() {

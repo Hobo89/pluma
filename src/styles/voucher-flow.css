@@ -64,7 +64,11 @@
   border-color: #c24b00;
   box-shadow: 0 1px 5px #2b282314;
 }
-.vflow-tabs button[aria-pressed="true"]::before { content: "✓ "; }
+.vflow-tabs button svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 4px;
+}
 .vflow-tabs button:focus-visible { outline: 2px solid var(--pluma-focus); outline-offset: 3px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vflow-tabs { background: rgba(251, 250, 245, 0.94); }
