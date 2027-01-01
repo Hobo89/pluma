@@ -16,13 +16,27 @@
   outline-offset: 3px;
 }
 
+@media (max-width: 899px) {
+  .ph-nav--site.pluma-system .ph-bar {
+    justify-content: space-evenly;
+  }
+
+  .ph-nav--site.pluma-system .ph-languages {
+    margin-left: 0;
+  }
+
+  .ph-nav--site.pluma-system .ph-book {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
 @media (max-width: 390px) {
   .ph-nav--site.pluma-system .ph-book {
     flex: 1 1 0;
-    min-width: 0;
     padding-inline: var(--pluma-space-1);
     font-size: .875rem;
     line-height: 1.2;
-    white-space: normal;
   }
 }

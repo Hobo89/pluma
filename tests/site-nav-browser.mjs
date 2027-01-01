@@ -64,6 +64,20 @@ async function exercise(browser, width, language) {
     assert.deepEqual(violations, [], "Navigation accessibility");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await nav.evaluate(node => node.scrollWidth <= node.clientWidth + 1), "Navigation fits");
+    if (mobile) {
+      const gaps = await nav.locator(".ph-bar").evaluate(bar => {
+        const { left, right } = bar.getBoundingClientRect();
+        const { paddingLeft, paddingRight, columnGap } = getComputedStyle(bar);
+        const controls = [...bar.children].map(node => node.getBoundingClientRect()).filter(box => box.width);
+        const spaces = [controls[0].left - left - parseFloat(paddingLeft)];
+        for (let i = 1; i < controls.length; i++) {
+          spaces.push(controls[i].left - controls[i - 1].right - parseFloat(columnGap));
+        }
+        spaces.push(right - controls.at(-1).right - parseFloat(paddingRight));
+        return spaces;
+      });
+      assert.ok(Math.max(...gaps) - Math.min(...gaps) <= 1, `Even spacing at ${width}px: ${gaps}`);
+    }
   };
   const checkLanguage = async code => {
     await page.waitForFunction(code => document.documentElement.lang.startsWith(code), code);
@@ -160,7 +174,7 @@ const browser = await chromium.launch({
   headless: true,
 });
 try {
-  for (const width of [320, 390, 768, 1280]) {
+  for (const width of [320, 390, 428, 699, 700, 768, 899, 900, 1280]) {
     for (const language of ["en", "es"]) await exercise(browser, width, language);
   }
 } finally {
