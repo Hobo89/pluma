@@ -1,3 +1,4 @@
+import { LineIcon } from "./LineIcon";
 import { useEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { rateFor, sessionRates, type PricingDuration } from "../config/pricing";
 import { useLanguage } from "../context/LanguageContext";
@@ -224,7 +225,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
       )}
       {phase === "details" && (
         <>
-          <button type="button" className="pnb-back" onClick={() => { setIssue(undefined); setPhase("choose"); }}>‹ {copy("changeTime")}</button>
+          <button type="button" className="pnb-back" onClick={() => { setIssue(undefined); setPhase("choose"); }}><LineIcon name="NavArrowLeft" size={18} />{copy("changeTime")}</button>
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{copy("detailsTitle")}</h2>
           <div className="pnb-summary"><strong>{durationSummary}</strong><span>{summaryTime}</span><span>{t("booking.payAtStudio")}</span></div>
           <form className="pnb-form" onSubmit={submit} onFocusCapture={revealModalField}>
@@ -259,7 +260,7 @@ export function NativeBooking({ duration: entryDuration, onBooked }: { duration?
       )}
       {phase === "confirmed" && receipt && (
         <div className="pnb-result">
-          <div className="pnb-check" aria-hidden="true">✓</div>
+          <div className="pnb-check" aria-hidden="true"><LineIcon name="Check" /></div>
           <h2 className="pnb-heading" ref={stepHeading} tabIndex={-1}>{copy("confirmedTitle")}</h2>
           <div className="pnb-summary"><strong>{receipt.duration} {copy("minutes")} · {formatPrice(rateFor(receipt.duration).cents, language)}</strong><span>{formatDay(madridDay(receipt.start))} · {formatTime(receipt.start)}</span><span>{receipt.useBono ? copy("bonoPayment") : t("booking.payAtStudio")}</span></div>
           <p role="status">{t(management.mailEnabled ? "booking.calendarInvitation" : "booking.confirmation")}</p>

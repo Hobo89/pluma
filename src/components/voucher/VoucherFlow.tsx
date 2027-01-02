@@ -316,7 +316,7 @@ export function VoucherFlow() {
       <div className={`vflow pluma-system${gift ? "" : " is-personal"}`}>
         {requestStatus}
         <section className={`vflow-result${result.ok ? "" : " is-error"}`} aria-labelledby="voucher-result-heading" aria-busy={sending}>
-          <div className="vflow-result-mark" aria-hidden="true">{result.ok ? <LineIcon name="Check" size={28} /> : "!"}</div>
+          <div className="vflow-result-mark" aria-hidden="true"><LineIcon name={result.ok ? "Check" : "WarningCircle"} size={28} /></div>
           <h1 id="voucher-result-heading" tabIndex={-1} ref={headingRef}>
             {result.ok
               ? gift ? t("Gift request received", "Solicitud de regalo recibida") : t("Pass request received", "Solicitud de bono recibida")
@@ -461,7 +461,8 @@ export function VoucherFlow() {
             >
               {returnToReview
                 ? t("Save changes", "Guardar cambios")
-                : `${gift ? t("Personalize their gift", "Personalizar su regalo") : t("Personalize my pass", "Personalizar mi bono")} →`}
+                : gift ? t("Personalize their gift", "Personalizar su regalo") : t("Personalize my pass", "Personalizar mi bono")}
+              {!returnToReview && <LineIcon name="ArrowRight" size={18} />}
             </ActionButton>
             <p className="vflow-note">
               {t(
@@ -565,7 +566,8 @@ export function VoucherFlow() {
           <ActionButton className="vflow-cta" type="submit" isDisabled={sending}>
             {step === 4
               ? sending ? sendingLabel : gift ? t("Send gift request", "Enviar solicitud de regalo") : t("Send pass request", "Enviar solicitud de bono")
-              : returnToReview ? t("Save changes", "Guardar cambios") : t("Continue →", "Continuar →")}
+              : returnToReview ? t("Save changes", "Guardar cambios") : t("Continue", "Continuar")}
+            {step !== 4 && !returnToReview && <LineIcon name="ArrowRight" size={18} />}
           </ActionButton>
         </form>
       </div>

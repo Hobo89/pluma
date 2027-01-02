@@ -174,7 +174,7 @@
   font: 400 28px/1.2 var(--psl-font-display), Parkinsans, sans-serif;
   color: #2b2823;
 }
-.vflow .vflow-cta { width: 100%; margin-top: var(--pluma-space-4); }
+.vflow .vflow-cta { gap: 8px; width: 100%; margin-top: var(--pluma-space-4); }
 .vflow-note { font-size: 14px; line-height: 21px; text-align: center; margin-top: 12px; color: #595650; }
 .vflow-terms,
 .vflow-hint,

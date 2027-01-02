@@ -47,7 +47,7 @@
 .guest-dialog::backdrop { background: #251d14aa; }
 .guest-dialog img { width: 100%; }
 .guest-dialog :is(h2,p) { margin: 18px 24px 0; }
-.guest-dialog button { position: absolute; top: 12px; right: 12px; background: white; width: 44px; height: 44px; border-radius: 50%; font-size: 26px; }
+.guest-dialog button { display: grid; place-items: center; position: absolute; top: 12px; right: 12px; background: white; width: 44px; height: 44px; border-radius: 50%; font-size: 26px; }
 .guest-flags {
   display: flex;
   justify-content: safe center;
@@ -98,8 +98,7 @@
 .guest-faq details { border-bottom: 1px solid var(--line); }
 .guest-faq summary { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; }
 .guest-faq summary::-webkit-details-marker { display: none; }
-.guest-faq summary::after { content: "+"; color: var(--rust); font-size: 1.5rem; line-height: 1; }
-.guest-faq details[open] summary::after { content: "−"; }
+.guest-faq .psl-faq__icon { color: var(--rust); }
 .guest-faq p { padding-bottom: 20px; font-size: 1rem; }
 .guest-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 @media (max-width: 760px) {

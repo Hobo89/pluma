@@ -58,7 +58,7 @@
 .pnb-language, .pnb-clock { border: 1px solid var(--psl-line); border-radius: 999px; padding: 2px; }
 .pnb-language button, .pnb-clock button, .pnb-month-nav button { border: 0; background: transparent; color: inherit; border-radius: 999px; min-width: 42px; min-height: 40px; font-size: .82rem; }
 .pnb-language button[aria-pressed=true], .pnb-clock button[aria-pressed=true] { background: var(--psl-panel); font-weight: 600; }
-.pnb-month-nav button { font-size: 1.55rem; line-height: 1; }
+.pnb-month-nav button { display: grid; place-items: center; }
 .pnb-month-nav button:disabled { opacity: .35; }
 .pnb-heading { margin: 0; font: 400 clamp(1.3rem, 3vw, 1.8rem) / 1.2 var(--psl-font-display); color: var(--psl-heading); outline: none; }
 
@@ -86,7 +86,7 @@
 .pnb-primary { min-height: 44px; width: fit-content; flex-shrink: 0; }
 .pnb-primary:disabled { opacity: .45; pointer-events: none; }
 .pnb-secondary, .pnb-back { width: fit-content; min-height: 44px; color: var(--psl-heading); background: transparent; border: 1px solid var(--psl-line); border-radius: 999px; padding: .5rem 1rem; }
-.pnb-back { border: 0; padding-left: 0; min-height: 32px; }
+.pnb-back { display: inline-flex; align-items: center; gap: 4px; border: 0; padding-left: 0; min-height: 32px; }
 .pnb-summary { display: grid; gap: .3rem; background: var(--pluma-panel); border-radius: var(--pluma-radius); padding: var(--pluma-space-4); }
 .pnb-summary strong { font-size: 1.1rem; font-weight: 600; }
 .pnb-summary span { font-size: .85rem; }

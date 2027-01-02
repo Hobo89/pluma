@@ -1,3 +1,4 @@
+import { LineIcon } from "./LineIcon";
 import { useLanguage } from "../context/LanguageContext";
 import { bookingLocales, bookingTimezone, monthGrid } from "../lib/bookingCalendar";
 import { mailto } from "../lib/contact";
@@ -28,8 +29,8 @@ export function BookingCalendarPicker({month,currentMonth,lastMonth,availability
         <div className="pnb-month">
           <h3 aria-live="polite">{monthLabel}</h3>
           <div className="pnb-month-nav">
-            <button type="button" aria-label={copy("previousMonth")} disabled={month<=currentMonth} onClick={()=>changeMonth(-1)}>‹</button>
-            <button type="button" aria-label={copy("nextMonth")} disabled={month>=lastMonth} onClick={()=>changeMonth(1)}>›</button>
+            <button type="button" aria-label={copy("previousMonth")} disabled={month<=currentMonth} onClick={()=>changeMonth(-1)}><LineIcon name="NavArrowLeft" size={20} /></button>
+            <button type="button" aria-label={copy("nextMonth")} disabled={month>=lastMonth} onClick={()=>changeMonth(1)}><LineIcon name="NavArrowRight" size={20} /></button>
           </div>
         </div>
         <div className="pnb-grid" role="group" aria-label={copy("calendar")} aria-busy={availability.state==="loading"}>

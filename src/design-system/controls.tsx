@@ -1,3 +1,4 @@
+import { LineIcon } from "../components/LineIcon";
 import { Button, Checkbox, Input, Label, Radio, RadioGroup, Text, TextArea, TextField, type ButtonProps } from "react-aria-components";
 import "./controls.css";
 
@@ -58,7 +59,7 @@ type CheckProps = { label: string; hint?: string; selected: boolean; onChange: (
 export function Check({ label, hint, selected, onChange }: CheckProps) {
   return (
     <Checkbox className="pluma-check" isSelected={selected} onChange={onChange}>
-      <span className="pluma-mark" aria-hidden="true">✓</span>
+      <span className="pluma-mark" aria-hidden="true"><LineIcon name="Check" size={16} /></span>
       <span>{label}{hint && <small className="pluma-help">{hint}</small>}</span>
     </Checkbox>
   );

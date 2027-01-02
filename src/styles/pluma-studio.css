@@ -193,9 +193,9 @@
 .psl-faq details { border-bottom: 1px solid var(--psl-line); }
 .psl-faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--psl-space-6); min-height: 60px; padding-block: var(--psl-space-4); color: var(--psl-heading); list-style: none; cursor: pointer; font-size: var(--psl-type-small); }
 .psl-faq summary::-webkit-details-marker { display: none; }
-.psl-faq__icon { flex: 0 0 16px; text-align: center; font-size: 24px; line-height: 1; font-weight: 400; }
-.psl-faq__icon::before { content: "+"; }
-.psl-faq details[open] .psl-faq__icon::before { content: "−"; }
+.psl-faq__icon { flex: 0 0 20px; }
+details:not([open]) > summary .psl-faq__icon svg:last-child,
+details[open] > summary .psl-faq__icon svg:first-child { display: none; }
 .psl-faq details p { padding-bottom: var(--psl-space-6); color: var(--psl-muted); font-size: var(--psl-type-body); line-height: var(--psl-type-body-lh); }
 .psl-gallery { display: flex; gap: var(--psl-space-4); overflow-x: auto; padding: 4px var(--psl-space-6) 12px; scroll-snap-type: x proximity; }
 .psl-gallery > * { flex: 0 0 clamp(160px,17vw,300px); width: clamp(160px,17vw,300px); aspect-ratio: 4/5; object-fit: cover; border-radius: var(--psl-radius-media); scroll-snap-align: start; }

@@ -1,3 +1,5 @@
+import { FaqIcon } from "../components/FAQ";
+import { LineIcon } from "../components/LineIcon";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { PageContainer } from "../components/PageContainer";
@@ -94,7 +96,7 @@ export function ReviewsPage() {
           </button>
         </div>
         <dialog ref={studio} aria-labelledby="guest-welcome" className="guest-dialog">
-          <button type="button" onClick={() => studio.current?.close()} aria-label={es ? "Cerrar" : "Close"}>×</button>
+          <button type="button" onClick={() => studio.current?.close()} aria-label={es ? "Cerrar" : "Close"}><LineIcon name="Xmark" size={20} /></button>
           <img src="/assets/images/stephen.jpg" alt={es ? "Stephen dando un masaje" : "Stephen giving a massage"} />
           <h2 id="guest-welcome">{es ? "Te doy la bienvenida a mi estudio." : "Welcome to my studio."}</h2>
           <p>{es ? "Cuéntame qué te vendría bien hoy, aunque solo sea un poco de silencio. Podemos ajustar la presión o hacer una pausa cuando quieras."
@@ -132,7 +134,7 @@ export function ReviewsPage() {
           <h2>{es ? "Antes de tu visita" : "Before your visit"}</h2>
           <div>
             {questions.map(([question, answer]) => (
-              <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+              <details key={question}><summary>{question}<FaqIcon /></summary><p>{answer}</p></details>
             ))}
             <div className="guest-actions">
               <Link className="psl-button" to="/book">{es ? "reservar un masaje" : "book a massage"}</Link>

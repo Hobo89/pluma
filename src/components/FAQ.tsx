@@ -1,3 +1,4 @@
+import { LineIcon } from "./LineIcon";
 import { useLanguage } from "../context/LanguageContext";
 import { CopyBlocks } from "./CopyBlocks";
 
@@ -19,12 +20,21 @@ export function FAQ() {
           <details key={id}>
             <summary>
               {t(`faq.${id}.question`)}
-              <span className="psl-faq__icon" aria-hidden="true" />
+              <FaqIcon />
             </summary>
             <CopyBlocks text={t(`faq.${id}.answer`)} />
           </details>
         ))}
       </div>
     </section>
+  );
+}
+
+export function FaqIcon() {
+  return (
+    <span className="psl-faq__icon" aria-hidden="true">
+      <LineIcon name="Plus" size={20} />
+      <LineIcon name="Minus" size={20} />
+    </span>
   );
 }

@@ -1,3 +1,4 @@
+import { LineIcon } from "./LineIcon";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { studioMapEmbedUrl } from "../config/site";
@@ -64,7 +65,7 @@ export function StudioMapPreview() {
         >
           <span className="psl-sr-only">{t("studio.map.open")}</span>
           <span className="psl-studio-map__expand">
-            <ExpandIcon />
+            <LineIcon name="Maximize" size={18} />
           </span>
         </button>
       </div>
@@ -86,7 +87,7 @@ export function StudioMapPreview() {
                   onClick={() => setOpen(false)}
                 >
                   <span className="psl-sr-only">{t("studio.map.close")}</span>
-                  <CloseIcon />
+                  <LineIcon name="Xmark" size={20} />
                 </button>
                 <h2 id={titleId} className="psl-studio-map-dialog__title">
                   {t("studio.map.title")}
@@ -112,34 +113,5 @@ export function StudioMapPreview() {
           )
         : null}
     </>
-  );
-}
-
-function ExpandIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-      <path
-        d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-      <path
-        d="M6 6l12 12M18 6L6 18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }
